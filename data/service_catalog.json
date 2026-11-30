@@ -1,12 +1,12 @@
 {
   "_meta": {
-    "scenario_id": "goae_ophthalmology_v1",
+    "scenario_id": "goae_diagnostics_v5",
     "currency": "EUR",
     "billing_rule": "GOAE Stand 01.01.2002",
     "punktwert_eur": "0.0582873",
-    "source": "GOÄ Anlage, Abschnitt Augenheilkunde, Nummern 1200-1386, plus allgemeine Leistungen 1, 5, 6, 34, 200, 440, 442-445, 491, 2007.",
+    "source": "GOÄ Anlage, Abschnitt Augenheilkunde, Nummern 1200-1386, plus allgemeine Leistungen 1, 5, 6, 34, 200, 440, 442-445, 491, 2007 und Nr. 1403 und 1404 aus Abschnitt J.",
     "specialty": "Augenheilkunde",
-    "coverage": "Every fee code in GOÄ section I is listed. Diagnoses are groups across that section, not the full ICD catalogue."
+    "coverage": "Legacy ophthalmology and selected outpatient diagnostic services in sections F, I and J."
   },
   "diagnoses": [
     {
@@ -1831,6 +1831,196 @@
       "einfachsatz_eur": 75.19,
       "typical_factor": 2.3,
       "max_factor": 3.5,
+      "phase": "exam",
+      "bilateral_qty": false
+    },
+    {
+      "code": "1403",
+      "points": 158,
+      "description": "Tonschwellenaudiometrie mit Luft- und Knochenleitung, auch beidseitig",
+      "einfachsatz_eur": 9.21,
+      "typical_factor": 1.8,
+      "max_factor": 2.5,
+      "phase": "exam",
+      "bilateral_qty": false
+    },
+    {
+      "code": "1404",
+      "points": 158,
+      "description": "Sprachaudiometrische Untersuchung, auch beidseitig",
+      "einfachsatz_eur": 9.21,
+      "typical_factor": 1.8,
+      "max_factor": 2.5,
+      "phase": "exam",
+      "bilateral_qty": false
+    },
+    {
+      "code": "650",
+      "points": 152,
+      "description": "Elektrokardiographische Untersuchung zur Feststellung einer Rhythmusstörung und/oder zur Verlaufskontrolle - gegebenenfalls als Notfall-EKG -",
+      "einfachsatz_eur": 8.86,
+      "typical_factor": 1.0,
+      "max_factor": 1.0,
+      "phase": "exam",
+      "bilateral_qty": false
+    },
+    {
+      "code": "651",
+      "points": 253,
+      "description": "Elektrokardiographische Untersuchung in Ruhe - auch gegebenenfalls nach Belastung - mit Extremitäten- und Brustwandableitungen (mindestens neun Ableitungen)",
+      "einfachsatz_eur": 14.75,
+      "typical_factor": 1.0,
+      "max_factor": 1.0,
+      "phase": "exam",
+      "bilateral_qty": false
+    },
+    {
+      "code": "652",
+      "points": 445,
+      "description": "Elektrokardiographische Untersuchung unter fortschreibender Registrierung (mindestens neun Ableitungen) in Ruhe und bei physikalisch definierter und reproduzierbarer Belastung (Ergometrie) - gegebenenfalls auch Belastungsänderung -",
+      "einfachsatz_eur": 25.94,
+      "typical_factor": 1.0,
+      "max_factor": 1.0,
+      "phase": "exam",
+      "bilateral_qty": false
+    },
+    {
+      "code": "653",
+      "points": 253,
+      "description": "Elektrokardiographische Untersuchung auf telemetrischem Wege",
+      "einfachsatz_eur": 14.75,
+      "typical_factor": 1.0,
+      "max_factor": 1.0,
+      "phase": "exam",
+      "bilateral_qty": false
+    },
+    {
+      "code": "605",
+      "points": 242,
+      "description": "Ruhespirographische Untersuchung (im geschlossenen oder offenen System) mit fortlaufend registrierenden Methoden",
+      "einfachsatz_eur": 14.11,
+      "typical_factor": 1.0,
+      "max_factor": 1.0,
+      "phase": "exam",
+      "bilateral_qty": false
+    },
+    {
+      "code": "606",
+      "points": 379,
+      "description": "Spiroergometrische Untersuchung - einschließlich vorausgegangener Ruhespirographie und gegebenenfalls einschließlich Oxymetrie -",
+      "einfachsatz_eur": 22.09,
+      "typical_factor": 1.0,
+      "max_factor": 1.0,
+      "phase": "exam",
+      "bilateral_qty": false
+    },
+    {
+      "code": "608",
+      "points": 76,
+      "description": "Ruhespirographische Teiluntersuchung (z.B. Bestimmung des Atemgrenzwertes, Atemstoßtest), insgesamt",
+      "einfachsatz_eur": 4.43,
+      "typical_factor": 1.0,
+      "max_factor": 1.0,
+      "phase": "exam",
+      "bilateral_qty": false
+    },
+    {
+      "code": "603",
+      "points": 90,
+      "description": "Bestimmung des Atemwegwiderstandes (Resistance) nach der Oszillationsmethode oder der Verschlußdruckmethode - gegebenenfalls einschließlich fortlaufender Registrierung -",
+      "einfachsatz_eur": 5.25,
+      "typical_factor": 1.0,
+      "max_factor": 1.0,
+      "phase": "exam",
+      "bilateral_qty": false
+    },
+    {
+      "code": "607",
+      "points": 242,
+      "description": "Residualvolumenbestimmung (Fremdgasmethode)",
+      "einfachsatz_eur": 14.11,
+      "typical_factor": 1.0,
+      "max_factor": 1.0,
+      "phase": "exam",
+      "bilateral_qty": false
+    },
+    {
+      "code": "610",
+      "points": 605,
+      "description": "Ganzkörperplethysmographische Untersuchung (Bestimmung des intrathorakalen Gasvolumens und des Atemwegwiderstandes) - gegebenenfalls mit Bestimmung der Lungendurchblutung -",
+      "einfachsatz_eur": 35.26,
+      "typical_factor": 1.0,
+      "max_factor": 1.0,
+      "phase": "exam",
+      "bilateral_qty": false
+    },
+    {
+      "code": "602",
+      "points": 152,
+      "description": "Oxymetrische Untersuchung(en) (Bestimmung der prozentualen Sauerstoffsättigung im Blut) -gegebenenfalls einschließlich Bestimmung(en) nach Belastung -",
+      "einfachsatz_eur": 8.86,
+      "typical_factor": 1.0,
+      "max_factor": 1.0,
+      "phase": "exam",
+      "bilateral_qty": false
+    },
+    {
+      "code": "1400",
+      "points": 76,
+      "description": "Genaue Hörprüfung mit Einschluß des Tongehörs (Umgangs- und Flüstersprache, Luft- und Knochenleitung)",
+      "einfachsatz_eur": 4.43,
+      "typical_factor": 1.0,
+      "max_factor": 1.0,
+      "phase": "exam",
+      "bilateral_qty": false
+    },
+    {
+      "code": "1401",
+      "points": 60,
+      "description": "Hörprüfung mittels einfacher audiologischer Testverfahren (mindestens fünf Frequenzen)",
+      "einfachsatz_eur": 3.5,
+      "typical_factor": 1.0,
+      "max_factor": 1.0,
+      "phase": "exam",
+      "bilateral_qty": false
+    },
+    {
+      "code": "1407",
+      "points": 182,
+      "description": "Impedanzmessung am Trommelfell und/oder an den Binnenohrmuskeln (z.B. Stapedius-Lautheitstest), auch beidseitig",
+      "einfachsatz_eur": 10.61,
+      "typical_factor": 1.0,
+      "max_factor": 1.0,
+      "phase": "exam",
+      "bilateral_qty": false
+    },
+    {
+      "code": "1409",
+      "points": 400,
+      "description": "Messung otoakustischer Emissionen",
+      "einfachsatz_eur": 23.31,
+      "typical_factor": 1.0,
+      "max_factor": 1.0,
+      "phase": "exam",
+      "bilateral_qty": false
+    },
+    {
+      "code": "1412",
+      "points": 91,
+      "description": "Experimentelle Prüfung des statischen Gleichgewichts (Drehversuch, kalorische Prüfung und Lagenystagmus)",
+      "einfachsatz_eur": 5.3,
+      "typical_factor": 1.0,
+      "max_factor": 1.0,
+      "phase": "exam",
+      "bilateral_qty": false
+    },
+    {
+      "code": "1413",
+      "points": 265,
+      "description": "Elektronystagmographische Untersuchung",
+      "einfachsatz_eur": 15.45,
+      "typical_factor": 1.0,
+      "max_factor": 1.0,
       "phase": "exam",
       "bilateral_qty": false
     }

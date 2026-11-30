@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from datetime import datetime, time, timezone
 from decimal import Decimal
 from pathlib import Path
 
@@ -83,12 +84,16 @@ class InvoicePDF(FPDF):
         self.cell(0, 8, f"Seite {self.page_no()}/{{nb}} | Synthetic Data on Demand", align="C")
 
 
-def write_invoice_pdf(invoice: Invoice, path: Path | str) -> Path:
+def write_invoice_pdf(
+    invoice: Invoice, path: Path | str, *, reproducible: bool = False
+) -> Path:
     """Render a German-style GOÄ invoice PDF from the same Invoice model as JSON."""
     out = Path(path)
     out.parent.mkdir(parents=True, exist_ok=True)
 
     pdf = InvoicePDF(format="A4")
+    if reproducible:
+        pdf.set_creation_date(datetime.combine(invoice.issue_date, time.min, tzinfo=timezone.utc))
     pdf.alias_nb_pages()
     pdf.set_auto_page_break(auto=True, margin=18)
     pdf.add_page()

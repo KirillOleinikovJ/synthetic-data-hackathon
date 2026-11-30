@@ -1,15 +1,12 @@
 # Synthetic Data on Demand
 
-Hackathon MVP: synthetic German private invoices (GOÄ, ophthalmology) as JSON and PDF from the same invoice object.
-
-The demo builds **three eyelid pathways** that show up in the sample PDFs and in the official fee schedule. Other diagnoses stay in the catalog and are not offered in the demo. This is not a certified billing engine, not a medical review, and not a privacy proof.
+Generate synthetic German private invoices (GOÄ) for outpatient diagnostics, ophthalmic surgery and selected linked patient groups. Each invoice is exported as JSON and PDF from the same record.
 
 ## Install
 
-PowerShell on this machine blocks `Activate.ps1`. Call the virtualenv Python directly:
+PowerShell on this machine blocks `Activate.ps1`. Run these commands from the project directory:
 
 ```powershell
-cd c:\Users\Асус\synthetic-data-hackathon
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
@@ -44,9 +41,24 @@ Interface:
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-Each run creates `output/run-<timestamp>-<id>/` and leaves older runs in place. Invoice IDs are random. The folder contains JSON, PDF, and `report.json` (model, prompt version, catalog version, timing, check counts).
+### Patient cohorts
 
-Scenarios: `dermatochalasis_bds`, `entropium`, `ptosis_bds`. At most 10 invoices per run. The service period must be at least 21 days.
+The **Specialty** selector opens the named medical area. **Default · Random across specialties** draws from supported scenarios that fit the selected service period in a seeded random order. It shuffles the available scenarios again after all have appeared. Choose **Cardiology**, **Nephrology**, or **Cardiology + nephrology** to build linked synthetic patients, documented conditions and visits. Choose patient counts for heart failure, chronic kidney disease and both conditions, then choose dates, seed and invoice format. The rule-based workspace supports up to 50 patients. LLM planning, when configured, supports up to 10.
+
+Both condition modules in `data/outpatient_modules.json` reuse the same outpatient consultation template. Conditions are recorded as present with an unspecified stage or subtype (ICD-10-GM I50.9 and N18.9). The optional follow-up interval is a synthetic scheduling parameter. The initial visit generates a GOÄ consultation invoice. Follow-up visits are clinical dataset records. This edition records group membership and linked visits for software testing. It does not simulate clinical progression, lab values or medication.
+
+The separate `cohort.json` export links patients, conditions and visits. Patient IDs and billed visit invoice numbers match the invoice exports. The validation report lists the group counts, codes, module version, seed and outcomes of the invoice and linkage checks. Choose **Ophthalmology** or **ENT** for the existing invoice scenarios.
+
+Each run creates `output/run-<timestamp>-<id>/` and leaves older runs in place. The folder contains invoice files in the selected formats and a separate `report.json` with settings, versions, timing and validation results.
+
+A rule-based invoice run supports up to 100 cases. Fixed cohorts support 50 patients and optional LLM runs support 10 cases. In Streamlit, filter by specialty, choose one or more scenarios, and select **PDF**, **JSON** or **PDF + JSON**. The invoice ZIP contains only the selected invoice files. Download the validation report separately. In the CLI the equivalent option is `--format pdf|json|both`, with both formats selected by default.
+
+- Ophthalmology includes `dermatochalasis_bds`, `entropium` and `ptosis_bds` with at least 21 days between the start and end of the service period.
+- Otolaryngology includes `ent_audiometry` for one outpatient consultation and pure-tone audiometry visit (GOÄ Anlage B.I Nr. 1 and J Nr. 1403). A single service day is enough. The scenario describes the reason for the visit and leaves the diagnosis and hearing thresholds unspecified. It uses factor 1.8 for GOÄ 1403 under the standard technical fee threshold. A default synthetic visit totals €27.30, including GOÄ 1 with factor 2.3.
+
+```powershell
+.\.venv\Scripts\python.exe generate_invoice.py --mode rule-based --scenarios dermatochalasis_bds,ent_audiometry --count 4 --seed 42
+```
 
 ## Tests
 
@@ -58,11 +70,11 @@ Tests mock the API. A live call happens only when you run `--mode llm` with a ke
 
 ## What the model is allowed to do
 
-The model returns a case plan: diagnosis id, laterality, relative-day events, material names, and a short summary. Python checks that plan against `data/demo_scenarios.json`, fills fictional identity with Faker, prices every line from `data/service_catalog.json` with `Decimal`, and writes one invoice. The model does not set points or totals.
+The live model selects one configured variant for the requested case. Python validates the selection and plan, fills fictional identity with Faker, calculates amounts with Decimal, and writes the selected invoice formats.
 
 Up to two correction attempts are sent back with the validator errors. After that the run stops with those errors.
 
-The user text is sent as data. A request for another specialty, or for a different one of the three pathways than the one selected, is rejected instead of being swapped.
+The user text is sent as data. Requests that mention a recognized pathway outside the selection are rejected. The selected scenario controls the available services.
 
 ## Pricing
 
@@ -72,11 +84,25 @@ The user text is sent as data. A request for another specialty, or for a differe
 - Rounding: Einfachsatz is half-up to the cent, then the line (Einfachsatz × factor × quantity) is half-up to the cent. Ziffer 34 at 2.3 is 40.23 EUR, which matches the sample invoices. A single multiply of points × point value × factor gives 40.22 and is not used.
 - Materials (`OP-Set`, `Vicryl-Naht 6-0`, `Steri-Set`) are sample-invoice amounts, not GOÄ points.
 
-Demo factor caps are per code in `data/demo_scenarios.json`. GOÄ 1311 may use up to 3.5 because the samples do. GOÄ 1306 stays at most 2.3 in this demo. Suture removal (2007) and dressing (200) are follow-up events only, and only in scenarios that list them. Entropion does not include dressing 200.
+Demo factor caps are per code in `data/demo_scenarios.json`. The eyelid profile includes a synthetic higher-factor example for GOÄ 1311 with a justification. Individual applicability requires review. GOÄ 1306 stays at most 2.3 in this demo. Suture removal (2007) and dressing (200) are follow-up events only, and only in scenarios that list them. Entropion does not include dressing 200.
 
-## Checks shown in the UI
+## Official GOÄ reference
 
-Reported separately, not as one accuracy percentage:
+The source snapshot in `reference/goae-official.zip` comes from the official GOÄ XML download. The importer extracts named positions across sections B–P and retains the source XML build and SHA-256. Positions with context-dependent or unstated points remain visible with a blank value. Section A references positions in other sections.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/import_goae_schedule.py --xml-zip reference/goae-official.zip
+```
+
+The app lets you browse the downloaded positions and shows which ones are configured for generation. To expand generation, add a reviewed case configuration and test its applicable billing rules. The checked-in service catalogue retains scenario-specific descriptions and pricing limits. Every billed line is also checked against the official snapshot during generation.
+
+## Validation results
+
+The interface and `report.json` show requested, passed, failed and unprocessed cases per scenario. The pass rate uses processed cases as its denominator. A rejected response records the case number, stage, attempt and exact errors, including errors that are corrected on retry. If validation stops a batch, the interface and CLI display its diagnostics. Invoice files are saved after all cases pass.
+
+The report gives counts by validation group, including the case scenario, required fields, dates, amounts, implemented GOÄ constraints and base amounts from the official XML. It also reports service rows, distinct GOÄ codes and synthetic patient IDs in the batch. JSON is parsed back into the invoice model and compared to the validated record. The PDF check verifies the file signature and end marker. These checks support invoice ingestion, mapping and arithmetic tests. Clinical realism and full billing compliance require further validation.
+
+Other recorded checks include:
 
 - share of LLM replies that match the schema
 - invoices that passed the implemented rules
@@ -85,14 +111,146 @@ Reported separately, not as one accuracy percentage:
 - how many different service-code sets were produced
 - generation time
 
-A seed changes the rule-based demo and the fictional names. It does not make LLM output reproducible. The report does not claim that the invoices match the statistics of real billing data.
+In Rule-based demo, set **Seed** in the interface or pass `--seed 42` in the CLI. Leaving the field blank or omitting the flag generates a seed and shows it with the results. Use the seed and generation settings recorded in `report.json` with the same catalog and software versions to reproduce the invoice JSON and PDF files, including invoice and patient IDs. The report, run folder and ZIP container can differ between runs. LLM case plans can vary across runs.
 
 `python -m invoice_gen.accuracy` only checks catalog arithmetic against the Anlage and writes a new folder under `output/`. It is not a score for the synthetic cases.
 
 ## Limits
 
-- Three demo pathways, not the full ophthalmology catalog and not ICD.
+- Four demo pathways across two specialties. Clinical accuracy and similarity to real populations require independent reference data.
 - Rules were checked against the Anlage and the sample PDFs. They are not a complete GOÄ commentary.
 - Sample PDFs sometimes bill combinations the Anlage excludes (5 together with 6, or 1240 beside 5/6). The demo follows the Anlage.
 - Personal data is fictional. That is not a formal privacy guarantee.
 - Live LLM behaviour depends on the configured model and was verified only when a key was present.
+
+## Extending configured cases
+
+The specialty selector and default draw discover invoice profiles from
+`data/demo_scenarios.json` and patient groups from `data/outpatient_modules.json`.
+An invoice profile may set its specialty directly. Optional `specialty_labels` provide
+display translations. Each condition module declares its clinical specialty. The
+billing specialty for its consultation comes from the outpatient template.
+
+Each invoice profile has ordered `event_steps`. A step selects one of its
+`choices` using the seeded variation index. Each choice specifies a catalog
+code and day offset. Optional `cycle` and `active` select which variations
+include the step. Explicit factors and justifications may be supplied within
+the profile bounds. Steps describe synthetic scheduling, not clinical recommendations.
+Adding a profile using existing supported services and constraints requires
+configuration and evidence. A new kind of billing constraint requires validation
+logic and tests before enabling affected services.
+
+The report records the generation version, rule provenance, and official tariff
+snapshot hash. Per-rule legal validity dates are currently unknown. Counts of
+observed billed codes, billing specialties, and distinct service sets describe
+the generated batch. No population reference distribution is configured.
+
+
+## Presentation walkthrough
+
+Open **ENT**, select both audiometry scenarios, set the number of invoices to 4,
+enter seed 42 and choose **PDF + JSON**. The standalone speech examination
+uses GOÄ 1404 (158 points, EUR 9.21 base, factor 1.8). The other profile includes
+a consultation and pure-tone testing. At these settings the service sets occur
+twice each. The report distinguishes the selected code denominator from the
+full reference schedule and lists the occurrence count of each set.
+
+The ENT rules file records the official sources, snapshot build, review date,
+unconfirmed validity dates and encounter exclusions. Regenerate the service
+catalog with `python scripts/build_ophthalmology_catalog.py` after reviewing a
+new source build. Clinical indications and measured hearing results remain
+outside the demonstration. The fee profile limits audiometry to the ordinary
+threshold. Historical legal applicability and completeness require further review.
+
+The optional live LLM adapter receives the request and available configured
+variants. Its structured output contains only a variant index or null. Python
+checks the index and the selected plan, then constructs prices, factors and
+invoice records locally. Unmatched requests, unavailable endpoints and invalid
+responses do not switch generation modes. The CLI and Streamlit share this adapter.
+
+## Multi-specialty presentation
+
+Select **Default · Random across specialties**, age 45–85, a service period of at least
+21 days between the start and end, **100 invoices**, seed **42**, consultation
+**Vary by case** and **PDF + JSON**. The previous version exercised 19 fee codes
+in five invoice profiles plus three consultation cohorts. This version adds
+31 priced diagnostic procedures across twelve configurable visit profiles.
+The displayed counts use exported invoices. Repeated service sets ignore line order.
+
+| Billing area | Diagnostic cases | New codes |
+|---|---|---|
+| Cardiology | Resting, rhythm, stress or telemetry ECG | 650–653 |
+| Pulmonology | Spirometry and exercise, lung mechanics and volume, oximetry | 602, 603, 605–608, 610 |
+| ENT | Hearing function and vestibular assessment | 1400, 1401, 1407, 1409, 1412, 1413 |
+| Ophthalmology | Refraction, anterior eye, binocular vision, visual field, colour vision and adaptation | 1200, 1203, 1204, 1209, 1216, 1217, 1225, 1226, 1228, 1229, 1233–1236 |
+
+For a smaller demonstration choose **Cardiology → Invoices**, eight cases and
+**Vary by case**. Each diagnostic profile selects one complete procedure.
+A separate consultation can be included once per independent case. Each new
+profile uses the simple rate (1.0), a project restriction within GOÄ § 5.
+The case purpose and actual services describe the synthetic visit. Results,
+indications, population prevalence and referral decisions are outside this model.
+
+Each case links patient ID, case description, visits, services, dates and invoice
+ID. Download the linked cases JSON, invoice ZIP or validation report. The
+summary distinguishes all supported codes, codes selected for this run, and
+observed codes. The detailed report includes official descriptions, points,
+source build, checked exclusions and profile factor limits.
+
+The bounded live LLM planner maps text to eligible profile IDs within the
+selected specialty and period and then selects a Python-generated variant for
+each invoice. Explicit cohort counts constrain assignment directly. Invalid
+selections stop the run. Rule-based controls work offline. Ordinary text is
+interpreted only in LLM mode.
+
+Fee positions and selected exclusions come from the official GOÄ Anlage,
+sections B, F, I and J. Point value and fee frame come from § 5. The configuration
+pins XML build 20260915215501. Unknown individual validity dates remain null.
+The implemented rules cover the documented combinations. Historical validity,
+other bundles and clinical realism require independent review.
+
+The verified September 1–October 1, 2026 demonstration (100 cases, seed 42,
+ages 45–85) produced 50 observed codes, 20 used profiles/groups, 68 service
+sets and 253 billed lines. Synthetic invoice totals ranged from EUR 1.17
+to EUR 681.37. These are sample statistics for that run.
+
+## Exact procedure counts and replay
+
+In **Batch design → Exact service counts**, select diagnostic GOÄ procedures
+from one or several specialties and enter the number of invoices for each one.
+The total is calculated automatically (1–100). Each patient has exactly one
+targeted primary procedure. The separate consultation setting still applies.
+The generator shuffles the patients using the seed, checks the primary code on
+each assembled invoice before export, and reports requested and observed counts.
+
+Download the generation recipe to retain the procedure counts, age range,
+service period, consultation setting, seed, export formats and catalog versions.
+Choose **Replay saved recipe** and upload the JSON to repeat that batch.
+With the same software and catalog, both invoice formats reproduce byte for byte.
+Recipes contain generation settings only. A different tariff snapshot or
+generator version is rejected. Use the invoice code filter to inspect matching
+invoices in any batch while retaining statistics for the full run.
+
+**Verify invoice ZIP** compares a downloaded invoice archive against the
+SHA-256 fingerprints in its original validation report. It identifies missing,
+changed, unexpected and duplicate files without extracting the archive.
+This checks file integrity relative to the supplied report. Reports from
+earlier versions lack fingerprints.
+
+## Patient timelines
+
+Select **Patient timelines** to generate separate diagnostic invoices for repeat
+visits. Choose 2–8 procedures, their day offsets and the number of fictional
+patients (maximum 100 invoices total). The service period must accommodate the
+final visit. The age range applies at the first visit. Each patient's first
+date is drawn within the available period and the remaining dates follow the
+chosen offsets. The default example uses days 0, 7 and 14.
+
+Each visit bills one supported primary procedure at the simple rate. The visit
+date is also the invoice date. The sequence and intervals are synthetic test
+settings and have no clinical interpretation. The generator retains the full
+patient identity across invoices and validates patient references, visit dates,
+procedure codes and invoice identifiers before exporting the batch.
+Select a patient to inspect the ordered invoices and cumulative billed amount.
+Download all patient timelines as JSON, alongside the existing invoice exports
+and integrity report. Identical settings and seed reproduce the invoice files.

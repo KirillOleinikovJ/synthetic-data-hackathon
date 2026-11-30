@@ -1,12 +1,26 @@
 from __future__ import annotations
 
+import json
+from functools import lru_cache
+from pathlib import Path
 from decimal import Decimal, ROUND_HALF_UP
 
 from invoice_gen.catalog import ServiceCatalog
 from invoice_gen.models import Invoice
+from invoice_gen.pricing import einfachsatz_from_points
 
 MONEY = Decimal("0.01")
-FACTOR = Decimal("0.001")
+
+@lru_cache(maxsize=1)
+def ent_rules() -> dict:
+    path = Path(__file__).resolve().parents[1] / "data" / "ent_audiometry_rules.json"
+    return json.loads(path.read_text("utf8"))
+
+
+@lru_cache(maxsize=1)
+def diagnostic_rules():
+    path = Path(__file__).resolve().parents[1] / "data" / "demo_scenarios.json"
+    return json.loads(path.read_text("utf8"))["diagnostics"]
 
 
 def _money(value: Decimal) -> Decimal:
@@ -127,9 +141,12 @@ def check_goae_constraints(invoice: Invoice, catalog: ServiceCatalog) -> list[st
     """Rules taken from the GOÄ Anlage, not from the sample PDFs."""
     errors: list[str] = []
     by_code = catalog.by_code()
+    rules = ent_rules()
     by_day: dict = {}
+    by_visit: dict = {}
     for item in invoice.line_items:
         by_day.setdefault(item.service_date, set()).add(item.code)
+        by_visit.setdefault((item.service_date, item.encounter_id), set()).add(item.code)
         offering = by_code.get(item.code)
         if offering is None:
             errors.append(f"code {item.code} is not in the GOÄ catalog")
@@ -138,12 +155,31 @@ def check_goae_constraints(invoice: Invoice, catalog: ServiceCatalog) -> list[st
             errors.append(
                 f"code {item.code} factor {item.factor} exceeds max {offering.max_factor}"
             )
+        if item.factor < Decimal("1"):
+            errors.append(f"code {item.code} factor {item.factor} is below 1")
+        if item.code in rules["services"]:
+            threshold = Decimal(rules["threshold"])
+            if item.factor > threshold and not (item.factor_justification or "").strip():
+                errors.append(f"code {item.code} above factor {threshold} requires a line-specific justification")
+            if item.quantity != 1:
+                errors.append(f"GOÄ {item.code} includes bilateral testing. Use one charge per examination.")
         if offering.points is not None:
-            expected = _money(Decimal(offering.points) * Decimal("0.0582873"))
+            expected = einfachsatz_from_points(offering.points)
             if _money(item.einfachsatz_eur) != expected:
                 errors.append(
                     f"code {item.code} einfachsatz {item.einfachsatz_eur} != official {expected}"
                 )
+    for (day, encounter), codes in by_visit.items():
+        for primary, excluded in diagnostic_rules()["encounter_exclusions"]:
+            if codes.intersection(primary) and codes.intersection(excluded):
+                errors.append(f"{day}, visit {encounter}: GOÄ excludes separate charges for "
+                              f"{sorted(codes.intersection(primary) | codes.intersection(excluded))}")
+        for primary, excluded in rules["encounter_exclusions"]:
+            left = sorted(codes.intersection(primary))
+            right = sorted(codes.intersection(excluded))
+            if left and right:
+                context = f"{day}, encounter {encounter}" if encounter else str(day)
+                errors.append(f"{context}: GOÄ Anlage J excludes {right} alongside {left}")
     for day, codes in by_day.items():
         if "5" in codes and "6" in codes:
             errors.append(f"{day}: GOÄ 5 and 6 are mutually exclusive")
@@ -176,14 +212,18 @@ def validate_invoice(
     catalog: ServiceCatalog | None = None,
     *,
     raise_on_error: bool = True,
+    check_results: dict[str, list[str]] | None = None,
 ) -> list[str]:
-    errors = (
-        check_required_fields(invoice)
-        + check_date_order(invoice)
-        + check_amounts(invoice)
-    )
+    results = {
+        "required_fields": check_required_fields(invoice),
+        "chronology": check_date_order(invoice),
+        "invoice_amounts": check_amounts(invoice),
+    }
     if catalog is not None:
-        errors += check_goae_constraints(invoice, catalog)
+        results["goae_catalog_and_rules"] = check_goae_constraints(invoice, catalog)
+    if check_results is not None:
+        check_results.update(results)
+    errors = [error for group in results.values() for error in group]
     if errors and raise_on_error:
         raise ValidationError(errors)
     return errors

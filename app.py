@@ -10,11 +10,17 @@ from pathlib import Path
 
 import streamlit as st
 
-from invoice_gen.catalog import load_catalog
+from invoice_gen.catalog import ServiceCatalog, load_catalog
+from invoice_gen.cohorts import Cohort, load_outpatient_modules
 from invoice_gen.llm_client import LLMGenerationError, LLMUnavailable, client_from_env
-from invoice_gen.pipeline import UnsupportedScenarioRequest, run_batch
+from invoice_gen.pipeline import UnsupportedScenarioRequest, diagnostic_profiles_by_code, run_batch
+from invoice_gen.official_schedule import official_schedule
 from invoice_gen.plans import PlanRejected
-from invoice_gen.scenarios import load_scenarios
+from invoice_gen.recipes import DiagnosticRecipe
+from invoice_gen.timelines import PatientTimeline, VisitStep
+from invoice_gen.integrity import verify_invoice_zip
+from invoice_gen.scenarios import ScenarioLibrary, load_scenarios
+from invoice_gen.validators import ValidationError, ent_rules
 
 ROOT = Path(__file__).resolve().parent
 
@@ -33,57 +39,337 @@ def _zip_run(run_dir: Path) -> bytes:
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
         for path in sorted(run_dir.iterdir()):
-            if path.is_file():
+            if path.is_file() and path.name not in {"report.json", "cohort.json"}:
                 archive.write(path, arcname=path.name)
     return buffer.getvalue()
+
+
+def _show_quality(quality: dict) -> None:
+    st.subheader("Validation by scenario")
+    rows = []
+    for scenario_id, row in quality["by_scenario"].items():
+        rate = row["pass_rate"]
+        rows.append({
+            "Scenario": scenario_id,
+            "Requested": row["requested"],
+            "Passed": row["passed"],
+            "Failed": row["failed"],
+            "Not processed": row["not_processed"],
+            "Pass rate": f"{rate:.1%}" if rate is not None else "—",
+        })
+    st.dataframe(rows, hide_index=True)
+    st.caption(f"Invoices exported: {quality['invoices_exported']}. {quality['note']}")
+    st.caption(f"Rejected cases: {quality['rejected_cases']}. Issues include rejected planning attempts.")
+    if quality["issues_by_stage"]:
+        st.table([{"Stage": stage, "Issues": n} for stage, n in quality["issues_by_stage"].items()])
+    check_labels = {
+        "timeline_links": "Patient identity and scheduled visit dates",
+        "service_target": "Requested diagnostic service",
+        "batch_links": "Unique invoice numbers and consistent patient references",
+        "scenario_rules": "Scenario constraints",
+        "required_fields": "Required fields",
+        "chronology": "Dates and chronology",
+        "invoice_amounts": "Line amounts and totals",
+        "goae_catalog_and_rules": "Implemented GOÄ billing checks",
+        "official_source": "Base amounts vs official Anlage points",
+        "json_export": "JSON round trip",
+        "pdf_export": "PDF file structure",
+        "cohort_links": "Unique patient IDs and linked encounters",
+    }
+    if quality.get("validation_checks"):
+        st.table([
+            {"Check": check_labels[key], **result}
+            for key, result in quality["validation_checks"].items()
+        ])
+    stage_labels = {
+        "llm_schema": "LLM response format",
+        "timeline_links": "Patient identity and scheduled visit dates",
+        "service_target": "Requested diagnostic service",
+        "batch_links": "Batch identifiers and references",
+        "scenario_rules": "Scenario rules",
+        "catalog": "Service catalog",
+        "invoice_rules": "Invoice validation",
+        "official_source": "Official GOÄ points",
+    }
+    if any(case["issues"] for case in quality["cases"]):
+        with st.expander("Validation issues and retries"):
+            for case in quality["cases"]:
+                for issue in case["issues"]:
+                    stage = stage_labels[issue["stage"]]
+                    attempt = f" · Attempt {issue['attempt']}" if "attempt" in issue else ""
+                    st.write(f"Case {case['case_number']} · {case['scenario_id']} · {stage}{attempt}")
+                    for error in issue["errors"]:
+                        st.text(error)
+
+
+def _show_coverage(report):
+    coverage = report["coverage"]
+    st.subheader("Coverage of selected profiles")
+    st.write(f"{len(coverage['used_codes'])} of {len(coverage['configured_codes'])} configured GOÄ codes occurred in this batch.")
+    st.table([{"Service set": ", ".join(row["codes"]), "Invoices": row["invoices"]}
+              for row in coverage["service_sets"]])
+    if coverage["unused_codes"]:
+        st.caption("Configured codes absent from this batch: " + ", ".join(coverage["unused_codes"]))
+    with st.expander("Rules and gaps for these services"):
+        for entry in coverage["services"]:
+            st.write(f"GOÄ {entry['code']} · {entry['name']} · {entry['official_points']} points · €{entry['base_eur']} base")
+            st.caption(f"Combination checks: {entry['combination_review']}. Source build: {entry['tariff_build']}.")
+        st.caption("Individual rule validity periods are unverified. The profiles cover selected billing combinations.")
+    st.caption("There is no verified reference distribution for clinical realism.")
+
+
+def _show_catalog(library) -> None:
+    schedule = official_schedule()
+    supported_codes = set().union(*(scenario.allowed_codes() for scenario in library.scenarios))
+    with st.expander("Official GOÄ catalogue"):
+        st.caption(
+            f"{len(schedule['services']):,} positions in the imported Anlage. "
+            f"Current scenarios use {len(supported_codes)} configured codes across "
+            f"{len(library.scenarios)} scenarios. XML build {schedule['source']['xml_build']}."
+        )
+        section = st.selectbox(
+            "GOÄ section",
+            [None, *schedule["sections"]],
+            format_func=lambda key: f"{key} · {schedule['sections'][key]}" if key else "All sections",
+        )
+        query = st.text_input("Find a GOÄ code or description").strip().casefold()
+        results = [
+            {"Code": entry["code"], "Section": entry["section"], "Description": entry["description"],
+             "Points": entry["points"], "Used by a scenario": entry["code"] in supported_codes}
+            for entry in schedule["services"]
+            if (section is None or section == entry["section"])
+            and (query in entry["code"].casefold() or query in entry["description"].casefold())
+        ]
+        if results:
+            st.caption(f"Showing {min(len(results), 100)} of {len(results)} results.")
+            st.dataframe(results[:100], hide_index=True)
+        else:
+            st.info("No fee positions match. Section A lists special rules for codes in other sections.")
+        st.caption("Blank points in the source can indicate a context-dependent value. The catalogue is a reference for expanding scenarios.")
+
+
+def _show_cohort(
+    catalog: ServiceCatalog, library: ScenarioLibrary, *,
+    llm_ready: bool, specialty: str, group_ids: tuple[str, ...],
+) -> None:
+    config = load_outpatient_modules()
+    groups = {key: config["groups"][key] for key in group_ids}
+    state_key = f"cohort_report_{specialty}"
+    st.subheader(specialty)
+    st.caption("Generate linked synthetic patients, documented conditions, visits, and GOÄ invoices.")
+    mode = "rule-based"
+    if llm_ready:
+        mode = st.radio("Cohort planning mode", ["rule-based", "llm"], horizontal=True)
+    columns = st.columns(len(groups))
+    counts = {
+        group: column.number_input(
+            info["label"], min_value=0, max_value=50, value=2 if len(info["modules"]) == 1 else 1,
+        )
+        for (group, info), column in zip(groups.items(), columns, strict=True)
+    }
+    st.caption(f"{sum(counts.values())} synthetic patients selected.")
+    dates, ages = st.columns(2)
+    start = dates.date_input("First visit date", value=date.today())
+    age_min, age_max = ages.slider("Patient age range", 18, 95, (45, 85))
+    add_follow_up = st.checkbox("Include a follow-up visit", value=True)
+    follow_up = st.number_input(
+        "Days until follow-up", min_value=1, max_value=365, value=config["template"]["default_follow_up_days"],
+        help="Synthetic spacing for testing the timeline.",
+    ) if add_follow_up else None
+    st.caption("The initial consultation is billed under GOÄ. Optional follow-up visits are included in the clinical dataset.")
+    seed_text = st.text_input("Cohort seed (optional)") if mode == "rule-based" else ""
+    formats = {"PDF": ("pdf",), "JSON": ("json",), "PDF + JSON": ("pdf", "json")}
+    export = st.radio("Cohort invoice format", list(formats), index=2, horizontal=True)
+
+    if st.button("Generate cohort", type="primary"):
+        st.session_state.pop(state_key, None)
+        try:
+            seed = int(seed_text) if seed_text.strip() else None
+            cohort = Cohort(config, counts, follow_up)
+            client = client_from_env() if mode == "llm" else None
+            with st.spinner("Building patient records and validating invoices…"):
+                st.session_state[state_key] = run_batch(
+                    mode=mode,
+                    scenario_id=cohort.assignment[0],
+                    user_request="Generate the selected synthetic outpatient consultation.",
+                    count=sum(counts.values()),
+                    period_start=start,
+                    period_end=start,
+                    age_min=age_min,
+                    age_max=age_max,
+                    seed=seed,
+                    catalog=catalog,
+                    library=library,
+                    output_root=ROOT / "output",
+                    client=client,
+                    model_name=os.environ.get("OPENAI_MODEL") if client else None,
+                    export_formats=formats[export],
+                    cohort=cohort,
+                )
+        except (ValueError, PlanRejected, ValidationError, LLMGenerationError, LLMUnavailable) as exc:
+            st.error(str(exc))
+            if getattr(exc, "quality", None):
+                _show_quality(exc.quality)
+
+    report = st.session_state.get(state_key)
+    if not report:
+        return
+    summary = report["cohort"]
+    patient_metric, condition_metric, visit_metric = st.columns(3)
+    patient_metric.metric("Patients", summary["patients"])
+    condition_metric.metric("Documented conditions", summary["conditions"])
+    visit_metric.metric("Visits", summary["encounters"])
+    st.write({config["groups"][group]["label"]: count for group, count in summary["by_group"].items()})
+    if report["seed"] is not None:
+        st.caption(f"Seed: {report['seed']}")
+    _show_quality(report["quality"])
+    _show_coverage(report)
+    run_dir = Path(report["run_dir"])
+    dataset, invoices, validation = st.columns(3)
+    dataset.download_button("Download cohort JSON", (run_dir / summary["file"]).read_bytes(),
+                            file_name="cohort.json", mime="application/json")
+    invoices.download_button("Download invoices ZIP", _zip_run(run_dir),
+                             file_name=f"{run_dir.name}.zip", mime="application/zip")
+    validation.download_button("Download validation report", (run_dir / "report.json").read_bytes(),
+                               file_name="report.json", mime="application/json")
+
+
+def specialty_options(catalog, library, modules):
+    invoices = {}
+    for scenario in library.scenarios:
+        name = scenario.specialty or catalog.specialty
+        label = library.specialty_labels.get(name, name)
+        invoices.setdefault(label, []).append(scenario.id)
+
+    areas = {
+        key: tuple(dict.fromkeys(modules["modules"][module]["specialty"] for module in group["modules"]))
+        for key, group in modules["groups"].items()
+    }
+    cohorts = {}
+    for names in areas.values():
+        label = " + ".join([names[0], *(name.lower() for name in names[1:])])
+        cohorts[label] = tuple(key for key, members in areas.items() if set(members) <= set(names))
+    return invoices, cohorts
 
 
 def main() -> None:
     _load_env()
     st.set_page_config(page_title="Synthetic GOÄ invoices", layout="wide")
-    st.title("Synthetic German medical invoices")
+    st.title("Synthetic medical data")
     st.caption("Hackathon MVP. Prices are calculated from the GOÄ catalog. This is not a certified billing engine.")
 
     catalog = load_catalog(ROOT / "data" / "service_catalog.json")
     library = load_scenarios(ROOT / "data" / "demo_scenarios.json")
     llm_ready = bool(os.environ.get("OPENAI_API_KEY", "").strip() and os.environ.get("OPENAI_MODEL", "").strip())
 
-    st.subheader("Request")
-    user_request = st.text_area(
-        "What kind of synthetic case do you want?",
-        value="Outpatient eyelid surgery for a private invoice demo.",
-        height=100,
-    )
-    batch_kind = st.radio("What to generate", ["One scenario", "Mixed set of supported scenarios"])
-    if batch_kind == "One scenario":
-        scenario_id = st.selectbox(
-            "Supported scenario",
-            library.ids(),
-            format_func=lambda item: library.by_id(item).label,
-        )
-        selected_ids = [scenario_id]
-        st.info(library.by_id(scenario_id).note)
+    random_option = "Default · Random across specialties"
+    invoice_specialties, cohort_specialties = specialty_options(catalog, library, load_outpatient_modules())
+    specialties = list(dict.fromkeys([*invoice_specialties, *cohort_specialties]))
+    supported = set().union(*(s.allowed_codes() for s in library.scenarios))
+    st.caption(f"{len(supported)} GOÄ codes available across {len(library.scenarios)} invoice profiles and "
+               f"{len(load_outpatient_modules()['groups'])} linked patient groups.")
+    design = st.radio("Batch design", ["By specialty", "Exact service counts", "Patient timelines", "Replay saved recipe", "Verify invoice ZIP"], horizontal=True)
+    if design == "Patient timelines":
+        _timeline_builder(catalog, library)
+        return
+    if design == "Verify invoice ZIP":
+        _verify_download()
+        return
+    if design == "Replay saved recipe":
+        _replay_recipe(catalog, library)
+        return
+    target_mode = design == "Exact service counts"
+    specialty = "Exact service counts" if target_mode else st.selectbox("Specialty", [random_option, *specialties])
+    show_cohort = specialty in cohort_specialties
+    if show_cohort and specialty in invoice_specialties:
+        show_cohort = st.radio("Dataset", ["Invoices", "Linked patient cohort"]) == "Linked patient cohort"
+    if show_cohort:
+        _show_cohort(catalog, library, llm_ready=llm_ready, specialty=specialty,
+                     group_ids=cohort_specialties[specialty])
+        return
+    random_scenarios = specialty == random_option
+    state_key = f"invoice_report_{specialty}"
+
+    def scenario_label(item: str) -> str:
+        scenario = library.by_id(item)
+        return f"{scenario.specialty or catalog.specialty} · {scenario.label}"
+
+    user_request = "Synthetic outpatient case for a private GOÄ invoice."
+    selected_ids = []
+    targets = {}
+    if target_mode:
+        profiles = diagnostic_profiles_by_code(library)
+        offerings = catalog.by_code()
+        st.caption("Choose the primary procedure for each independent diagnostic invoice. A separate consultation can be included below.")
+        def service_label(code):
+            scenario = library.by_id(profiles[code])
+            area = library.specialty_labels.get(scenario.specialty, scenario.specialty)
+            return f"{code} · {area} · {offerings[code].description}"
+        examples = [c for c in ("651", "605", "1409") if c in profiles]
+        selected_codes = st.multiselect("Target GOÄ procedures", sorted(profiles, key=int),
+                                        default=examples, format_func=service_label)
+        for code in selected_codes:
+            targets[code] = st.number_input(f"Invoices with GOÄ {code}", 1, 100, 2, key=f"target_{code}")
+        st.write(f"Requested batch: **{sum(targets.values())} invoices** across {len(targets)} procedures.")
+    elif random_scenarios:
+        st.caption("Each run draws from all configured specialties and patient groups eligible for the selected service period.")
     else:
+        available_ids = invoice_specialties[specialty]
         selected_ids = st.multiselect(
-            "Scenarios to cover",
-            library.ids(),
-            default=library.ids(),
-            format_func=lambda item: library.by_id(item).label,
+            "Scenarios", available_ids, default=available_ids,
+            format_func=scenario_label, max_selections=10,
         )
-        scenario_id = selected_ids[0] if selected_ids else library.ids()[0]
-        st.caption("If the number of invoices is at least the number of selected scenarios, each selected scenario is used at least once.")
-    count = st.slider("Number of invoices", 1, 10, 2)
+        if len(selected_ids) == 1:
+            st.info(library.by_id(selected_ids[0]).note)
+        if any(library.by_id(key).allowed_codes().intersection(ent_rules()["services"]) for key in selected_ids):
+            st.caption("Audiometry profiles bill each examination once, including bilateral testing. The demo limits the examination factor to 1.8. Test findings and clinical indications are outside its scope.")
+    if not target_mode:
+        user_request = st.text_area("Describe the synthetic case", value=user_request, height=80)
+    minimum = max(1, len(selected_ids))
+    st.caption("Text guides optional LLM planning. In rule-based mode the specialty, profiles and structured settings control generation.")
     start_default = date.today() - timedelta(days=60)
     period = st.date_input("Service period", value=(start_default, date.today()))
     age_min, age_max = st.slider("Age range used for fictional dates of birth", 18, 95, (45, 85))
 
-    if llm_ready:
-        mode = st.radio("Generation mode", ["llm", "rule-based"], format_func=lambda item: "LLM" if item == "llm" else "Rule-based demo")
+    if target_mode:
+        mode = "rule-based"
+    elif llm_ready:
+        mode = st.radio(
+            "Generation mode", ["llm", "rule-based"], index=1,
+            format_func=lambda item: "LLM" if item == "llm" else "Rule-based demo",
+        )
     else:
         mode = "rule-based"
-        st.warning("No OPENAI_API_KEY and OPENAI_MODEL. Only the Rule-based demo is available. LLM mode was not silently replaced after a failed call; it is unavailable.")
+        st.caption("Rule-based generation is available offline. Optional LLM planning requires both OPENAI_API_KEY and OPENAI_MODEL.")
 
-    if st.button("Generate", type="primary"):
+    consultation = "vary"
+    if mode == "rule-based" and (target_mode or random_scenarios or any(library.by_id(key).diagnostic for key in selected_ids)):
+        consultation = st.radio("Separate consultation in diagnostic visits", ["vary", "with", "without"],
+                                format_func={"vary": "Vary by case", "with": "Include", "without": "Omit"}.get,
+                                horizontal=True)
+    limit = 10 if mode == "llm" else 100
+    if target_mode:
+        count = sum(targets.values())
+        if not 1 <= count <= limit:
+            st.warning(f"Select procedures totalling between 1 and {limit} invoices.")
+    else:
+        count = limit if minimum == limit else st.slider(
+            "Number of invoices", minimum, limit, min(limit, 24) if random_scenarios else max(2, minimum),
+        )
+    seed_text = ""
+    if mode == "rule-based" or random_scenarios:
+        seed_text = st.text_input("Seed (optional)", help="Leave blank for a new draw. The seed is shown after generation.")
+
+    formats = {"PDF": ("pdf",), "JSON": ("json",), "PDF + JSON": ("pdf", "json")}
+    format_label = st.radio("Invoice format", list(formats), index=2, horizontal=True)
+    _show_catalog(library)
+    if st.button("Generate", type="primary", disabled=not 1 <= count <= limit):
+        st.session_state.pop(state_key, None)
+        try:
+            seed = int(seed_text) if seed_text.strip() else None
+        except ValueError:
+            st.error("Enter a whole number for the seed.")
+            return
         if not isinstance(period, tuple) or len(period) != 2:
             st.error("Choose both the start and the end of the service period.")
             return
@@ -91,7 +377,7 @@ def main() -> None:
         if period_end < period_start:
             st.error("The service period ends before it starts.")
             return
-        if not selected_ids:
+        if not target_mode and not random_scenarios and not selected_ids:
             st.error("Select at least one supported scenario.")
             return
         client = None
@@ -107,78 +393,207 @@ def main() -> None:
             try:
                 report = run_batch(
                     mode=mode,
-                    scenario_id=scenario_id,
+                    scenario_id=selected_ids[0] if selected_ids else library.ids()[0],
                     user_request=user_request,
                     count=count,
                     period_start=period_start,
                     period_end=period_end,
                     age_min=age_min,
                     age_max=age_max,
-                    seed=None,
+                    seed=seed,
                     catalog=catalog,
                     library=library,
                     output_root=ROOT / "output",
                     client=client,
                     model_name=model_name,
-                    scenario_ids=selected_ids,
+                    scenario_ids=selected_ids or None,
+                    random_scenarios=random_scenarios,
+                    diagnostic_consultation=consultation,
+                    service_targets=targets if target_mode else None,
+                    export_formats=formats[format_label],
                 )
             except UnsupportedScenarioRequest as exc:
                 st.error(str(exc))
                 return
-            except LLMGenerationError as exc:
+            except (LLMGenerationError, PlanRejected, ValidationError) as exc:
                 st.error(str(exc))
-                for item in exc.errors:
-                    st.write(f"- {item}")
-                st.write(exc.stats)
-                return
-            except PlanRejected as exc:
-                st.error(str(exc))
+                if getattr(exc, "quality", None):
+                    _show_quality(exc.quality)
                 return
             except Exception as exc:
                 st.error(f"Generation stopped: {exc}")
                 return
-        st.session_state["report"] = report
+        st.session_state[state_key] = report
 
-    report = st.session_state.get("report")
+    report = st.session_state.get(state_key)
     if not report:
         st.caption("Generated files stay in output/. A new run gets its own folder.")
         return
+    _show_invoice_results(report)
+
+
+def _timeline_builder(catalog, library):
+    st.subheader("Diagnostic visits per patient")
+    st.caption("Choose the sequence and spacing for a synthetic billing dataset. Each visit produces one invoice at the simple rate. The schedule is a test parameter.")
+    profiles = diagnostic_profiles_by_code(library)
+    offerings = catalog.by_code()
+    options = sorted(profiles, key=int)
+    patients_col, visits_col = st.columns(2)
+    patients = patients_col.number_input("Patients", 1, 50, 3)
+    length = visits_col.number_input("Visits per patient", 2, 8, 3)
+    steps = []
+    defaults = ["651", "605", "1409"]
+    for index in range(length):
+        procedure, offset = st.columns([3, 1])
+        default = defaults[index % len(defaults)]
+        code = procedure.selectbox(
+            f"Procedure at visit {index + 1}", options, index=options.index(default) if default in options else 0,
+            format_func=lambda c: f"{c} · {offerings[c].description}",
+        )
+        day = offset.number_input(f"Day of visit {index + 1}", 0, 3650, index * 7, disabled=index == 0)
+        steps.append(VisitStep(code=code, day_offset=day))
+    period = st.date_input("Service period", (date.today() - timedelta(days=60), date.today()))
+    ages = st.slider("Age at first visit", 18, 95, (45, 85))
+    seed_text = st.text_input("Seed (optional)")
+    formats = {"PDF + JSON": ("pdf", "json"), "PDF": ("pdf",), "JSON": ("json",)}
+    output_format = st.radio("Invoice format", list(formats), horizontal=True)
+    count = patients * length
+    st.caption(f"{patients} patients × {length} visits = {count} invoices")
+    if st.button("Generate patient timelines", type="primary"):
+        st.session_state.pop("timeline_result", None)
+        try:
+            if len(period) != 2:
+                raise ValueError("Choose both ends of the service period")
+            seed = int(seed_text.strip()) if seed_text.strip() else None
+            timeline = PatientTimeline(patients=patients, steps=tuple(steps))
+            with st.spinner("Generating and checking linked invoices…"):
+                st.session_state["timeline_result"] = run_batch(
+                    mode="rule-based", scenario_id="", user_request="", count=count,
+                    timeline=timeline, diagnostic_consultation="without", seed=seed,
+                    period_start=period[0], period_end=period[1], age_min=ages[0], age_max=ages[1],
+                    catalog=catalog, library=library, output_root=ROOT / "output",
+                    export_formats=formats[output_format],
+                )
+        except (ValueError, ValidationError, PlanRejected) as exc:
+            st.error(str(exc))
+            if getattr(exc, "quality", None):
+                _show_quality(exc.quality)
+    if report := st.session_state.get("timeline_result"):
+        _show_invoice_results(report)
+
+
+def _verify_download():
+    st.caption("Compare each PDF and JSON in the downloaded invoice ZIP with the SHA-256 fingerprint in its original report.")
+    archive = st.file_uploader("Invoice ZIP", type=["zip"])
+    report = st.file_uploader("Original validation report", type=["json"])
+    if archive is None or report is None:
+        return
+    try:
+        archive.seek(0)
+        rows = verify_invoice_zip(archive, json.loads(report.getvalue()))
+    except (ValueError, RuntimeError, OSError, zipfile.BadZipFile, NotImplementedError, EOFError) as exc:
+        st.error(f"Could not verify these files: {exc}")
+        return
+    differences = [row for row in rows if row["Status"] != "Matches report"]
+    if differences:
+        st.error(f"{len(differences)} file entries differ from the report.")
+        st.dataframe(differences, hide_index=True)
+    else:
+        st.success(f"All {len(rows)} invoice files match the report.")
+
+
+def _replay_recipe(catalog, library):
+    upload = st.file_uploader("Saved diagnostic recipe", type=["json"])
+    if upload is None:
+        st.caption("Generate an exact-count batch and download its recipe to repeat it here.")
+        return
+    try:
+        recipe = DiagnosticRecipe.model_validate_json(upload.getvalue())
+        st.write(f"{sum(recipe.service_targets.values())} invoices · seed {recipe.seed} · {recipe.period_start} to {recipe.period_end}")
+        st.json(recipe.service_targets)
+        if st.button("Replay batch", type="primary"):
+            st.session_state["replayed_batch"] = recipe.generate(catalog, library, ROOT / "output")
+        previous = st.session_state.get("replayed_batch")
+        if previous and previous["recipe"] == recipe.model_dump(mode="json"):
+            _show_invoice_results(previous)
+    except (ValueError, PlanRejected, ValidationError) as exc:
+        st.error(str(exc))
+
+
+def _show_invoice_results(report):
     st.success(f"Mode: {report['mode']}")
     checks = report["checks"]
-    st.subheader("Checks")
-    st.write(
-        {
-            "Passed on the first attempt": checks.get("passed_on_first_attempt"),
-            "Corrected after a retry": checks.get("corrected_after_retry"),
-            "Rejected results": checks["rejected_results"],
-            "Distinct scenarios": checks.get("distinct_scenarios"),
-            "Distinct service sets": checks["distinct_service_sets"],
-            "Invoice totals EUR": checks.get("gross_eur_values"),
-            "LLM responses matching the schema": checks["llm_schema_pass_rate"],
-            "Invoices passing the implemented rules": f"{checks['invoices_passing_implemented_rules']} of {checks['invoices_requested']}",
-            "Correction attempts": checks["correction_attempts"],
-            "Invoice IDs unique": checks["invoice_ids_unique"],
-            "Seconds": report["elapsed_seconds"],
-            "Model": report["model"],
-            "Request ids": report.get("request_ids"),
-            "Prompt version": report["prompt_version"],
-            "Catalog version": report["catalog_version"],
-        }
-    )
+    columns = st.columns(4)
+    columns[0].metric("Invoices exported", report["quality"]["invoices_exported"])
+    columns[1].metric("Scenarios used", checks["distinct_scenarios"])
+    columns[2].metric("Codes used / supported", f"{checks['distinct_goae_codes']} / {len(report['coverage']['all_profile_codes'])}")
+    columns[3].metric("Different service sets", checks["distinct_service_sets"])
+    selected_patient = None
+    if "patient_timelines" in report:
+        histories = {row["patient_id"]: row for row in report["patient_timelines"]}
+        st.subheader(f"Visit history · {len(histories)} patients")
+        selected_patient = st.selectbox("Inspect a patient", list(histories))
+        history = histories[selected_patient]
+        st.caption(f"{len(history['visits'])} visits · total billed €{history['total_eur']}")
+        st.table([{"Date": visit["date"], "Specialty": visit["specialty"],
+                   "Procedure": visit["services"][0]["description"], "GOÄ": visit["services"][0]["code"],
+                   "Invoice": visit["invoice_id"], "EUR": visit["gross_eur"]} for visit in history["visits"]])
+        st.download_button("Download all patient timelines", json.dumps(report["patient_timelines"], ensure_ascii=False, indent=2),
+                           file_name="patient-timelines.json", mime="application/json")
+    if "service_targets" in report:
+        st.subheader("Requested and generated")
+        st.download_button("Download generation recipe", json.dumps(report["recipe"], indent=2),
+                           file_name="diagnostic-recipe.json", mime="application/json")
+        st.dataframe([{"GOÄ": row["code"], "Requested invoices": row["requested"],
+                       "Generated invoices": row["observed"]} for row in report["service_targets"]], hide_index=True)
+    amounts = checks["gross_eur_summary"]
+    st.caption(f"Invoice totals range from €{amounts['min']} to €{amounts['max']}. Batch total €{amounts['sum']}.")
+    st.bar_chart([{"Specialty": k, "Invoices": v} for k, v in checks["invoice_counts_by_specialty"].items()], x="Specialty", y="Invoices")
+    st.dataframe([{"Invoice": i["invoice_number"], "Patient": i["patient_id"], "Case": i["diagnosis"],
+                   "Visits": len(i["visits"]), "Codes": ", ".join(i["codes"]), "Total EUR": float(i["gross_eur"])}
+                  for i in report["invoices"]], hide_index=True)
+    if report.get("seed") is not None:
+        st.caption(f"Seed: {report['seed']}")
+    if "quality" in report:
+        _show_quality(report["quality"])
+    _show_coverage(report)
     st.caption(report["seed_note"])
     st.caption(report["disclaimer"])
+    st.caption("Use PDF samples to test document ingestion and JSON samples to test field mapping, totals and reproducible imports.")
     run_dir = Path(report["run_dir"])
-    st.download_button("Download ZIP of this run", data=_zip_run(run_dir), file_name=f"{run_dir.name}.zip")
+    batch, evidence = st.columns(2)
+    batch.download_button("Download invoices ZIP", data=_zip_run(run_dir), file_name=f"{run_dir.name}.zip", mime="application/zip")
+    evidence.download_button("Download validation report", data=(run_dir / "report.json").read_bytes(), file_name="report.json", mime="application/json")
+    if "cohort" in report:
+        cohort_file = run_dir / report["cohort"]["file"]
+        st.download_button("Download cohort JSON", cohort_file.read_bytes(),
+                           file_name=cohort_file.name, mime="application/json")
+    mime_types = {"pdf": "application/pdf", "json": "application/json"}
+    cases = [{"patient_id": i["patient_id"], "birth_date": i["birth_date"], "case": i["diagnosis"],
+              "visits": i["visits"], "invoice_id": i["invoice_number"]} for i in report["invoices"]]
+    st.download_button("Download linked cases JSON", json.dumps(cases, ensure_ascii=False, indent=2),
+                       file_name="cases.json", mime="application/json")
+    inspectable = [i for i in report["invoices"] if selected_patient is None or i["patient_id"] == selected_patient]
+    codes = sorted({code for i in inspectable for code in i["codes"]})
+    code_filter = st.selectbox("Filter invoices by GOÄ code", [None, *codes],
+                               format_func=lambda c: c or "All codes")
+    matches = [i["invoice_number"] for i in inspectable if not code_filter or code_filter in i["codes"]]
+    selected = st.selectbox(f"Inspect an invoice ({len(matches)} available)", matches)
     for item in report["invoices"]:
+        if item["invoice_number"] != selected:
+            continue
+        st.dataframe(item["visits"], hide_index=True)
         st.markdown(f"### {item['invoice_number']} — {item['gross_eur']} EUR")
         st.write(item["case_summary"])
         st.write("Codes:", ", ".join(item["codes"]))
-        json_bytes = Path(item["json"]).read_bytes()
-        pdf_bytes = Path(item["pdf"]).read_bytes()
-        left, right = st.columns(2)
-        left.download_button("JSON", data=json_bytes, file_name=Path(item["json"]).name, key=f"json-{item['invoice_number']}")
-        right.download_button("PDF", data=pdf_bytes, file_name=Path(item["pdf"]).name, mime="application/pdf", key=f"pdf-{item['invoice_number']}")
-        st.json(json.loads(json_bytes.decode("utf-8")))
+        available = [(kind, Path(item[kind])) for kind in mime_types if kind in item]
+        for (kind, path), column in zip(available, st.columns(len(available)), strict=True):
+            column.download_button(
+                kind.upper(), data=path.read_bytes(), file_name=path.name,
+                mime=mime_types[kind], key=f"{kind}-{item['invoice_number']}",
+            )
+        if "json" in item:
+            st.json(json.loads(Path(item["json"]).read_text(encoding="utf-8")))
 
 
 if __name__ == "__main__":

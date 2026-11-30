@@ -132,15 +132,49 @@ def main() -> None:
             }
         )
 
+    rules = json.loads((ROOT / "data/ent_audiometry_rules.json").read_text("utf8"))
+    schedule = json.loads((ROOT / "data/goae_schedule.json").read_text("utf8"))
+    if schedule["source"]["xml_build"] != rules["source_build"]:
+        raise ValueError("Review ENT rules against the updated tariff snapshot")
+    official = {row["code"]: row for row in schedule["services"]}
+    for code, description in rules["services"].items():
+        row = official[code]
+        if row["section"] != rules["section"] or not isinstance(row["points"], int):
+            raise ValueError(f"Missing verified ENT points for {code}")
+        services.append({
+            "code": code, "points": row["points"], "description": description,
+            "einfachsatz_eur": euro(row["points"]), "typical_factor": float(rules["threshold"]),
+            "max_factor": float(rules["maximum"]), "phase": "exam", "bilateral_qty": False,
+        })
+
+    profiles = json.loads((ROOT / "data/demo_scenarios.json").read_text("utf8"))
+    diagnostics = profiles["diagnostics"]
+    if diagnostics["source_build"] != schedule["source"]["xml_build"]:
+        raise ValueError("Diagnostic services require review against this source build")
+    existing = {row["code"] for row in services}
+    for group in diagnostics["groups"]:
+        for code in group["codes"]:
+            if code in existing:
+                continue
+            row = official[code]
+            if row["points"] is None:
+                raise ValueError(f"No directly priced official service for {code}")
+            services.append({
+                "code": code, "points": row["points"], "description": row["description"],
+                "einfachsatz_eur": euro(row["points"]), "typical_factor": 1.0, "max_factor": 1.0,
+                "phase": "exam", "bilateral_qty": False,
+            })
+            existing.add(code)
+
     catalog = {
         "_meta": {
-            "scenario_id": "goae_ophthalmology_v1",
+            "scenario_id": profiles["catalog_version"],
             "currency": "EUR",
             "billing_rule": "GOAE Stand 01.01.2002",
             "punktwert_eur": "0.0582873",
-            "source": "GOÄ Anlage, Abschnitt Augenheilkunde, Nummern 1200-1386, plus allgemeine Leistungen 1, 5, 6, 34, 200, 440, 442-445, 491, 2007.",
+            "source": "GOÄ Anlage, Abschnitt Augenheilkunde, Nummern 1200-1386, plus allgemeine Leistungen 1, 5, 6, 34, 200, 440, 442-445, 491, 2007 und Nr. 1403 und 1404 aus Abschnitt J.",
             "specialty": "Augenheilkunde",
-            "coverage": "Every fee code in GOÄ section I is listed. Diagnoses are groups across that section, not the full ICD catalogue.",
+            "coverage": "Legacy ophthalmology and selected outpatient diagnostic services in sections F, I and J.",
         },
         "diagnoses": [
             {

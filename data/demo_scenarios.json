@@ -1,16 +1,172 @@
 {
-  "catalog_version": "goae_ophthalmology_v1",
-  "prompt_version": "case-plan-v2",
+  "catalog_version": "goae_diagnostics_v5",
+  "generation_version": "configured-events-v3",
+  "unsupported_request_terms": ["zahn", "dental", "herzinfarkt", "orthop", "gynäk", "gynaek", "schwanger", "radiolog", "laborwert"],
+  "specialty_labels": {"Augenheilkunde": "Ophthalmology", "Hals-Nasen-Ohrenheilkunde": "ENT", "Kardiologie": "Cardiology", "Pneumologie": "Pulmonology"},
+  "prompt_version": "configured-choice-v1",
+  "rule_provenance": {
+    "profile_version": "configured-events-v3",
+    "scope": "Synthetic case construction using the documented project profiles",
+    "billing_source": "https://www.gesetze-im-internet.de/go__1982/anlage.html",
+    "effective_from": null,
+    "effective_until": null,
+    "date_status": "Individual rule validity periods have not been verified. XML build identifies the tariff snapshot only."
+  },
   "sources": [
     "https://www.gesetze-im-internet.de/go__1982/anlage.html",
     "https://www.gesetze-im-internet.de/go__1982/__4.html",
     "https://www.gesetze-im-internet.de/go__1982/__5.html",
     "Allianz Archiv-Invoices sample PDFs in reference/invoices (eyelid surgery pathways only)"
   ],
-  "disclaimer": "Rules below are a hackathon check set for three pathways that appear in the sample invoices and in the GOÄ fee schedule. They are not a medical certification and they are not a complete billing manual.",
+  "disclaimer": "Checks cover the implemented GOÄ scenarios. The ophthalmology pathways also use the sample invoices. Clinical accuracy and population realism require independent reference data.",
+  "diagnostics": {
+    "source_build": "20260915215501",
+    "review_date": "2026-11-30",
+    "effective_from": null,
+    "effective_until": null,
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html",
+    "factor_source": "https://www.gesetze-im-internet.de/go__1982/__5.html",
+    "scope": "One listed outpatient diagnostic procedure per independent adult case at the simple rate. A separately provided consultation may be billed once (Anlage B, general provision 2). No measured findings or additional procedures are generated.",
+    "encounter_exclusions": [
+      [["650"], ["651", "652", "653"]], [["651"], ["652", "653"]], [["652"], ["653"]],
+      [["603"], ["608"]], [["610"], ["605", "608"]], [["606"], ["605", "602"]],
+      [["1233"], ["1234"]]
+    ],
+    "groups": [
+      {
+        "id": "ecg",
+        "specialty": "Kardiologie",
+        "label": "Elektrokardiographische Funktionsdiagnostik",
+        "codes": [
+          "650",
+          "651",
+          "652",
+          "653"
+        ]
+      },
+      {
+        "id": "lung_function",
+        "specialty": "Pneumologie",
+        "label": "Spirographie und Belastungsdiagnostik",
+        "codes": [
+          "605",
+          "606",
+          "608"
+        ]
+      },
+      {
+        "id": "lung_mechanics",
+        "specialty": "Pneumologie",
+        "label": "Atemmechanik und Lungenvolumen",
+        "codes": [
+          "603",
+          "607",
+          "610"
+        ]
+      },
+      {
+        "id": "oxygen",
+        "specialty": "Pneumologie",
+        "label": "Messung der Sauerstoffsättigung",
+        "codes": [
+          "602"
+        ]
+      },
+      {
+        "id": "hearing",
+        "specialty": "Hals-Nasen-Ohrenheilkunde",
+        "label": "Hörfunktionsdiagnostik",
+        "codes": [
+          "1400",
+          "1401",
+          "1407",
+          "1409"
+        ]
+      },
+      {
+        "id": "balance",
+        "specialty": "Hals-Nasen-Ohrenheilkunde",
+        "label": "Vestibuläre Funktionsdiagnostik",
+        "codes": [
+          "1412",
+          "1413"
+        ]
+      },
+      {
+        "id": "refraction",
+        "specialty": "Augenheilkunde",
+        "label": "Refraktions- und Akkommodationsdiagnostik",
+        "codes": [
+          "1200",
+          "1203"
+        ]
+      },
+      {
+        "id": "anterior_eye",
+        "specialty": "Augenheilkunde",
+        "label": "Diagnostik des vorderen Augenabschnitts",
+        "codes": [
+          "1204",
+          "1209"
+        ]
+      },
+      {
+        "id": "binocular",
+        "specialty": "Augenheilkunde",
+        "label": "Binokulare Sehfunktion",
+        "codes": [
+          "1216",
+          "1217"
+        ]
+      },
+      {
+        "id": "field",
+        "specialty": "Augenheilkunde",
+        "label": "Gesichtsfelddiagnostik",
+        "codes": [
+          "1225",
+          "1226"
+        ]
+      },
+      {
+        "id": "colour",
+        "specialty": "Augenheilkunde",
+        "label": "Farbsinndiagnostik",
+        "codes": [
+          "1228",
+          "1229"
+        ]
+      },
+      {
+        "id": "adaptation",
+        "specialty": "Augenheilkunde",
+        "label": "Adaptations- und Dämmerungssehdiagnostik",
+        "codes": [
+          "1233",
+          "1234",
+          "1235",
+          "1236"
+        ]
+      }
+    ]
+  },
   "scenarios": [
     {
       "id": "dermatochalasis_bds",
+      "request_aliases": ["dermatochalasis", "schlupflid"],
+      "event_steps": [
+        {"choices": [{"code": "1", "day": 0}]},
+        {"choices": [{"code": "5", "day": 0}, {"code": "6", "day": 0}]},
+        {"choices": [{"code": "1201", "day": 0}, {"code": "1202", "day": 0}, {"code": "1227", "day": 0}, {"code": "1240", "day": 2}]},
+        {"choices": [{"code": "34", "day": 7}]},
+        {"choices": [{"code": "1311", "day": 14}], "cycle": 2, "active": [0]},
+        {"choices": [{"code": "1311", "day": 14, "factor": "3.5", "justification": "Die beidseitige Hautlappenverschiebung bei Dermatochalasis dauerte 75 Minuten wegen ausgepraegter Hautfalten, laenger als der einfache Regelfall."}], "cycle": 2, "active": [1]},
+        {"choices": [{"code": "491", "day": 14}]},
+        {"choices": [{"code": "440", "day": 14}]},
+        {"choices": [{"code": "444", "day": 14}]},
+        {"choices": [{"code": "2007", "day": 21}], "cycle": 3, "active": [1, 2]},
+        {"choices": [{"code": "200", "day": 21}], "cycle": 2, "active": [1]}
+      ],
       "diagnosis_id": "dermatochalasis_bds",
       "label": "Dermatochalasis bds. Oberlid",
       "allowed_laterality": ["both"],
@@ -59,6 +215,19 @@
     },
     {
       "id": "entropium",
+      "request_aliases": ["entropium", "ektropium"],
+      "event_steps": [
+        {"choices": [{"code": "1", "day": 0}]},
+        {"choices": [{"code": "5", "day": 0}, {"code": "6", "day": 0}]},
+        {"choices": [{"code": "1227", "day": 0}, {"code": "1240", "day": 2}]},
+        {"choices": [{"code": "34", "day": 7}]},
+        {"choices": [{"code": "1304", "day": 14}]},
+        {"choices": [{"code": "491", "day": 14}]},
+        {"choices": [{"code": "440", "day": 14}]},
+        {"choices": [{"code": "444", "day": 14}]},
+        {"choices": [{"code": "1303", "day": 14}], "cycle": 2, "active": [0]},
+        {"choices": [{"code": "2007", "day": 21}], "cycle": 3, "active": [1, 2]}
+      ],
       "diagnosis_id": "entropium",
       "label": "Entropium oder Ektropium",
       "allowed_laterality": ["right", "left"],
@@ -103,6 +272,19 @@
     },
     {
       "id": "ptosis_bds",
+      "request_aliases": ["ptosis"],
+      "event_steps": [
+        {"choices": [{"code": "1", "day": 0}]},
+        {"choices": [{"code": "5", "day": 0}, {"code": "6", "day": 0}]},
+        {"choices": [{"code": "1201", "day": 0}, {"code": "1227", "day": 0}, {"code": "1240", "day": 2}]},
+        {"choices": [{"code": "34", "day": 7}]},
+        {"choices": [{"code": "1306", "day": 14}]},
+        {"choices": [{"code": "491", "day": 14}]},
+        {"choices": [{"code": "440", "day": 14}]},
+        {"choices": [{"code": "444", "day": 14}]},
+        {"choices": [{"code": "2007", "day": 21}], "cycle": 3, "active": [1, 2]},
+        {"choices": [{"code": "200", "day": 21}], "cycle": 2, "active": [1]}
+      ],
       "diagnosis_id": "ptosis_bds",
       "label": "Ptosis bds. Oberlid",
       "allowed_laterality": ["both"],
@@ -146,6 +328,102 @@
         "200": ["1.0", "2.3"]
       },
       "note": "Sample invoices for bilateral ptosis use GOÄ 1306 at factor 2.3. GOÄ 1311 is a different lid operation and is not an optional add-on here. Suture removal is optional and only after surgery."
+    },
+    {
+      "id": "ent_speech_audiometry",
+      "event_steps": [
+        {
+          "choices": [
+            {
+              "code": "1404",
+              "day": 0
+            }
+          ]
+        }
+      ],
+      "diagnosis_id": "ent_speech_audiometry",
+      "label": "Sprachaudiometrie (Untersuchungsanlass)",
+      "specialty": "Hals-Nasen-Ohrenheilkunde",
+      "request_aliases": [
+        "speech audiometry",
+        "sprachaudiometr"
+      ],
+      "single_encounter": true,
+      "allowed_laterality": [
+        "not_applicable"
+      ],
+      "min_period_days": 0,
+      "required_codes": [
+        "1404"
+      ],
+      "one_of_codes": [],
+      "optional_codes": [],
+      "allows_suture_removal": false,
+      "allows_dressing": false,
+      "bilateral_quantity_codes": [],
+      "forbidden_same_day": [],
+      "materials": [],
+      "roles": {
+        "1404": "exam"
+      },
+      "factors": {
+        "1404": [
+          "1.0",
+          "1.8"
+        ]
+      },
+      "note": "One speech audiometry examination under GOÄ 1404. The visit purpose is documented. No separate consultation or measured test result is generated."
+    },
+    {
+      "id": "ent_audiometry",
+      "event_steps": [
+        {"choices": [{"code": "1", "day": 0}]},
+        {"choices": [{"code": "1403", "day": 0}]}
+      ],
+      "diagnosis_id": "ent_audiometry",
+      "label": "Audiometrische Abklärung (keine Diagnose angegeben)",
+      "specialty": "Hals-Nasen-Ohrenheilkunde",
+      "request_aliases": [
+        "tonschwellenaudiometr",
+        "hno",
+        "hörtest",
+        "hearing test",
+        "hearing assessment",
+        "аудиометр",
+        "слуха"
+      ],
+      "single_encounter": true,
+      "allowed_laterality": [
+        "not_applicable"
+      ],
+      "min_period_days": 0,
+      "required_codes": [
+        "1"
+      ],
+      "one_of_codes": [
+        "1403"
+      ],
+      "optional_codes": [],
+      "allows_suture_removal": false,
+      "allows_dressing": false,
+      "bilateral_quantity_codes": [],
+      "forbidden_same_day": [],
+      "materials": [],
+      "roles": {
+        "1": "consult",
+        "1403": "exam"
+      },
+      "factors": {
+        "1": [
+          "1.0",
+          "2.3"
+        ],
+        "1403": [
+          "1.0",
+          "1.8"
+        ]
+      },
+      "note": "Synthetic outpatient consultation and pure-tone audiometry (GOÄ Anlage B.I Nr. 1 and J Nr. 1403, 158 points). The scenario records the purpose of the visit without assigning a diagnosis or simulating hearing thresholds."
     }
   ]
 }

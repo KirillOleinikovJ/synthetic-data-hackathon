@@ -1,0 +1,49 @@
+{
+  "version": "outpatient-monitoring-v1",
+  "template": {
+    "specialty": "Allgemeinmedizin",
+    "consultation_code": "1",
+    "consultation_day": 0,
+    "default_follow_up_days": 30,
+    "factor_min": "1.0",
+    "factor_max": "2.3",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  "modules": {
+    "heart_failure": {
+      "specialty": "Cardiology",
+      "code": "I50.9",
+      "label": "Herzinsuffizienz, nicht näher bezeichnet",
+      "coding_source": "https://klassifikationen.bfarm.de/icd-10-gm/kode-suche/htmlgm2026/block-i30-i52.htm#I50",
+      "clinical_source": "https://www.awmf.org/aktuelles/awmf-aktuell/nationale-versorgungsleitlinie-chronische-herzinsuffizienz-2"
+    },
+    "chronic_kidney_disease": {
+      "specialty": "Nephrology",
+      "code": "N18.9",
+      "label": "Chronische Nierenkrankheit, nicht näher bezeichnet",
+      "coding_source": "https://klassifikationen.bfarm.de/icd-10-gm/kode-suche/htmlgm2026/block-n17-n19.htm#N18",
+      "clinical_source": "https://www.awmf.org/aktuelles/awmf-aktuell/versorgung-von-patientinnen-mit-chronischer-nicht-nierenersatztherapiepflichtiger-nierenkrankheit-in-der-hausarztpraxis-chronisch-eingeschraenkte-nierenfunktion-in-der-hausarztpraxis"
+    }
+  },
+  "groups": {
+    "heart_failure_only": {
+      "label": "Heart failure only",
+      "modules": [
+        "heart_failure"
+      ]
+    },
+    "kidney_disease_only": {
+      "label": "Chronic kidney disease only",
+      "modules": [
+        "chronic_kidney_disease"
+      ]
+    },
+    "heart_and_kidney": {
+      "label": "Both conditions",
+      "modules": [
+        "heart_failure",
+        "chronic_kidney_disease"
+      ]
+    }
+  }
+}

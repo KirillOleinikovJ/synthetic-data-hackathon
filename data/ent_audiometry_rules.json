@@ -1,0 +1,65 @@
+{
+  "version": "ent-audiometry-v2",
+  "source_build": "20260915215501",
+  "reviewed_on": "2026-11-30",
+  "effective_from": null,
+  "effective_until": null,
+  "sources": {
+    "services_and_exclusions": "https://www.gesetze-im-internet.de/go__1982/anlage.html",
+    "fee_range": "https://www.gesetze-im-internet.de/go__1982/__5.html",
+    "invoice_justification": "https://www.gesetze-im-internet.de/go__1982/__12.html"
+  },
+  "section": "J",
+  "factor_section": "A",
+  "threshold": "1.8",
+  "maximum": "2.5",
+  "services": {
+    "1403": "Tonschwellenaudiometrie mit Luft- und Knochenleitung, auch beidseitig",
+    "1404": "Sprachaudiometrische Untersuchung, auch beidseitig"
+  },
+  "encounter_exclusions": [
+    [
+      [
+        "1403",
+        "1404"
+      ],
+      [
+        "1400",
+        "1401"
+      ]
+    ],
+    [
+      [
+        "1406"
+      ],
+      [
+        "1400",
+        "1401",
+        "1403",
+        "1404"
+      ]
+    ],
+    [
+      [
+        "1409"
+      ],
+      [
+        "827",
+        "828",
+        "829"
+      ]
+    ],
+    [
+      [
+        "1418"
+      ],
+      [
+        "1466"
+      ]
+    ]
+  ],
+  "limitations": [
+    "Individual effective dates have not been established.",
+    "Hearing thresholds, test findings and medical indications are not simulated."
+  ]
+}

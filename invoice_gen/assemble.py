@@ -54,8 +54,13 @@ def assemble_invoice(
     age_max: int,
     seed: int | None,
     mode: str,
+    stable_ids: bool = False,
+    returning_patient: Patient | None = None,
+    check_results: dict[str, list[str]] | None = None,
 ) -> Invoice:
     errors = validate_plan(plan, scenario, period_start=period_start, period_end=period_end)
+    if check_results is not None:
+        check_results["scenario_rules"] = errors
     if errors:
         raise PlanRejected(errors)
 
@@ -72,14 +77,15 @@ def assemble_invoice(
     for event in sorted(plan.events, key=lambda item: (item.day_offset, item.code)):
         service = by_code.get(event.code)
         if service is None or service.points is None:
-            raise PlanRejected([f"code {event.code} is not in the priced catalog"])
+            raise PlanRejected([f"code {event.code} is not in the priced catalog"], stage="catalog")
         einfach = einfachsatz_from_points(service.points)
         if einfach != service.einfachsatz_eur:
             raise PlanRejected(
                 [
                     f"catalog einfachsatz for {event.code} is {service.einfachsatz_eur}, "
                     f"official points give {einfach}"
-                ]
+                ],
+                stage="catalog",
             )
         factor = event.factor if event.factor is not None else _default_factor(scenario, event.code)
         low, high = scenario.factor_bounds(event.code)
@@ -104,7 +110,7 @@ def assemble_invoice(
     for name in plan.materials:
         offering = materials_by_name.get(name)
         if offering is None:
-            raise PlanRejected([f"material {name!r} has no catalog price"])
+            raise PlanRejected([f"material {name!r} has no catalog price"], stage="catalog")
         materials.append(
             MaterialItem(
                 description=offering.description,
@@ -124,24 +130,37 @@ def assemble_invoice(
     full_name = display_name(person)
     salutation = "Frau" if female else "Herr"
     age_years = rng.randint(age_min, age_max)
-    birth_year = issue_date.year - age_years
+    first_visit = min(item.service_date for item in line_items)
+    birth_year = first_visit.year - age_years
     birth_date = date(birth_year, rng.randint(1, 12), rng.randint(1, 28))
-    if birth_date > issue_date:
+    if (birth_date.month, birth_date.day) > (first_visit.month, first_visit.day):
         birth_date = birth_date.replace(year=birth_date.year - 1)
-    invoice_number = f"RE-{uuid.uuid4().hex[:10].upper()}"
-    patient_number = f"P-{uuid.uuid4().hex[:8].upper()}"
+    if stable_ids:
+        invoice_number = f"RE-{rng.getrandbits(40):010X}"
+        patient_number = f"P-{rng.getrandbits(32):08X}"
+    else:
+        invoice_number = f"RE-{uuid.uuid4().hex[:10].upper()}"
+        patient_number = f"P-{uuid.uuid4().hex[:8].upper()}"
     period_dates = [item.service_date for item in line_items]
+
+    if scenario.diagnostic:
+        examination = next(line for line in line_items if line.code in scenario.one_of_codes)
+        summary = f"{scenario.label}. GOÄ {examination.code}: {examination.description}"
+        if any(line.code == "1" for line in line_items):
+            summary += " Separate ärztliche Beratung durchgeführt."
+    else:
+        summary = plan.case_summary
 
     invoice = Invoice(
         scenario_id=scenario.id,
         billing_rule=catalog.billing_rule,
         invoice_number=invoice_number,
-        patient_number=patient_number,
+        patient_number=returning_patient.patient_number if returning_patient else patient_number,
         issue_date=issue_date,
         service_until=max(period_dates),
         payment_due_date=issue_date + timedelta(days=14),
         diagnosis=scenario.label,
-        patient=Patient(
+        patient=returning_patient or Patient(
             salutation=salutation,
             full_name=full_name,
             first_name=person.first_name,
@@ -153,7 +172,7 @@ def assemble_invoice(
         ),
         provider=Provider(
             physician_name=f"Dr. {fake.last_name()}",
-            specialty=catalog.specialty,
+            specialty=scenario.specialty or catalog.specialty,
             address=_address(fake),
         ),
         bank=BankDetails(bank_name=f"{fake.city()} Bank", iban=fake.iban(), bic=fake.swift()),
@@ -168,10 +187,10 @@ def assemble_invoice(
             tax_eur=Decimal("0.00"),
         ),
         notes=(
-            f"Mode: {mode}. {plan.case_summary} "
+            f"Mode: {mode}. {summary} "
             "Prices and totals were calculated in Python from the GOÄ catalog, not by the text model. "
             "Personal data is fictional."
         ),
     )
-    validate_invoice(invoice, catalog)
+    validate_invoice(invoice, catalog, check_results=check_results)
     return invoice

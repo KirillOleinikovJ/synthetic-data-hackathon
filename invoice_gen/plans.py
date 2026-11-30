@@ -11,21 +11,6 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from invoice_gen.scenarios import DemoScenario
 
-_BLOCKED_WORDS = (
-    "zahn",
-    "dental",
-    "kardio",
-    "cardio",
-    "herzinfarkt",
-    "orthop",
-    "gynäk",
-    "gynaek",
-    "schwanger",
-    "radiolog",
-    "laborwert",
-)
-
-
 _GENERIC_JUSTIFICATION = {
     "erschwerte bedingungen",
     "erhoehter zeitaufwand",
@@ -75,8 +60,9 @@ class CasePlan(BaseModel):
 
 
 class PlanRejected(Exception):
-    def __init__(self, errors: list[str]) -> None:
+    def __init__(self, errors: list[str], *, stage: str = "scenario_rules") -> None:
         self.errors = errors
+        self.stage = stage
         super().__init__("; ".join(errors))
 
 
@@ -84,21 +70,19 @@ def unsupported_request(
     query: str,
     scenario: DemoScenario,
     selected_ids: set[str] | None = None,
+    scenarios: tuple[DemoScenario, ...] = (),
+    unsupported_terms: tuple[str, ...] = (),
 ) -> str | None:
     """Explain a request that is outside the selected demo scenario."""
     text = query.lower()
     chosen = selected_ids or {scenario.id}
-    if any(word in text for word in _BLOCKED_WORDS):
+    if any(word in text for word in unsupported_terms):
         return (
-            "This demo only builds German GOÄ ophthalmology invoices for "
+            "This demo builds German GOÄ invoices for selected scenarios, including "
             f"{scenario.label}. The request mentions a different specialty, "
             "so no invoice was generated."
         )
-    aliases = {
-        "dermatochalasis_bds": ("dermatochalasis", "schlupflid"),
-        "entropium": ("entropium", "ektropium"),
-        "ptosis_bds": ("ptosis",),
-    }
+    aliases = {item.id: item.request_aliases for item in scenarios}
     mentioned = [name for name, words in aliases.items() if any(word in text for word in words)]
     outside = [name for name in mentioned if name not in chosen]
     if outside:
@@ -145,6 +129,11 @@ def validate_plan(
     allowed = scenario.allowed_codes()
     codes = [event.code for event in plan.events]
     seen = set(codes)
+    if scenario.single_encounter:
+        if len({event.encounter_id for event in plan.events}) != 1:
+            errors.append("this scenario requires one encounter")
+        if len(codes) != len(seen):
+            errors.append("this scenario allows each service at most once in that encounter")
     for code in codes:
         if code not in allowed:
             errors.append(f"code {code} is not allowed in scenario {scenario.id}")
