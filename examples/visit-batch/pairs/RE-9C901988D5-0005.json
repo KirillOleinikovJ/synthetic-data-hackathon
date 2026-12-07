@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.1",
+  "scenario_id": "resistance_series",
+  "billing_rule": "GOAE Stand 01.01.2002",
+  "invoice_number": "RE-9C901988D5-0005",
+  "patient_number": "P-9C901988D5-0005",
+  "issue_date": "2026-02-06",
+  "service_until": "2026-01-22",
+  "payment_due_date": "2026-02-20",
+  "currency": "EUR",
+  "diagnosis": "Serielle Messung des Atemwegwiderstands",
+  "patient": {
+    "salutation": "Frau",
+    "full_name": "Dr. Stilla Gutknecht, MBA.",
+    "birth_date": "1980-04-16",
+    "address": {
+      "street": "Nohlmansallee 7/3",
+      "postal_code": "78570",
+      "city": "Badoberan",
+      "country": "DE"
+    },
+    "patient_number": "P-9C901988D5-0005",
+    "first_name": "Stilla",
+    "last_name": "Gutknecht",
+    "academic_title": "Dr. MBA.",
+    "insurance_number": null
+  },
+  "provider": {
+    "physician_name": "Dr. Heinz",
+    "specialty": "Pneumologie",
+    "address": {
+      "street": "Emilie-Christoph-Ring 74",
+      "postal_code": "34281",
+      "city": "Eckernförde",
+      "country": "DE"
+    },
+    "tax_id": null,
+    "lanr": null,
+    "bsnr": null
+  },
+  "bank": {
+    "bank_name": "Bruchsal Bank",
+    "iban": "DE58640399543192989164",
+    "bic": "JUTWDE6Z6SC"
+  },
+  "service_period_start": "2026-01-12",
+  "service_period_end": "2026-01-22",
+  "line_items": [
+    {
+      "service_date": "2026-01-12",
+      "code": "1",
+      "description": "Beratung, auch mittels Fernsprecher",
+      "encounter_id": "V1",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "4.66",
+      "line_total_eur": "4.66"
+    },
+    {
+      "service_date": "2026-01-12",
+      "code": "603",
+      "description": "Bestimmung des Atemwegwiderstandes (Resistance) nach der Oszillationsmethode oder der Verschlußdruckmethode - gegebenenfalls einschließlich fortlaufender Registrierung -",
+      "encounter_id": "V1",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "5.25",
+      "line_total_eur": "5.25"
+    },
+    {
+      "service_date": "2026-01-22",
+      "code": "603",
+      "description": "Bestimmung des Atemwegwiderstandes (Resistance) nach der Oszillationsmethode oder der Verschlußdruckmethode - gegebenenfalls einschließlich fortlaufender Registrierung -",
+      "encounter_id": "V2",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "5.25",
+      "line_total_eur": "5.25"
+    }
+  ],
+  "materials": [],
+  "totals": {
+    "services_eur": "15.16",
+    "materials_eur": "0.00",
+    "gross_eur": "15.16",
+    "tax_eur": "0.00"
+  },
+  "notes": "Synthetisches Trainingsdokument."
+}

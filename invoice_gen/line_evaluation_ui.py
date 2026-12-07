@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 
 import streamlit as st
-from invoice_gen.batch_review import save_score, score_summary_path
+from invoice_gen.batch_review import save_score, score_summary_path, selection_digest
 
 from invoice_gen.line_evaluation import FIELDS, decode, evaluate
 
@@ -13,10 +13,14 @@ DEMO = Path(__file__).resolve().parents[1] / "examples/line_evaluation"
 
 def show_line_evaluation():
     st.subheader("Оценка строк счёта")
+    st.caption("Оценщик сопоставляет строки JSON. В примере Qwen использован текст цифрового PDF. Распознавание сканов здесь не выполняется.")
     current = st.session_state.get("training_report")
     sources = ["Пример Qwen", "Загрузить эталоны"]
     root = DEMO.parents[1]/"output"
     batches = sorted(root.glob("training-*/report.json"), reverse=True)
+    example_report = DEMO.parent/"visit-batch"/"report.json"
+    if example_report.is_file():
+        batches.append(example_report)
     if batches:
         sources.append("Сохранённая партия")
     if current:
@@ -116,11 +120,20 @@ def show_line_evaluation():
                 st.json(json.dumps(doc, ensure_ascii=False, default=str))
         right.caption("Эталон → предсказание")
         right.dataframe(visible, hide_index=True)
+    errors = [r for r in rows if r["status"] != "correct"]
+    st.download_button(f"Скачать ошибки по фильтрам ({len(errors)})", json.dumps(errors, ensure_ascii=False, default=str),
+                       file_name="line-errors.json", mime="application/json")
+    if errors:
+        from collections import Counter
+        counts = Counter((row["specialty"],row["scenario"],field) for row in errors for field in row["errors"])
+        st.dataframe([{"Специальность":area,"Случай":case,"Поле":LABELS[field],"Ошибок":n}
+                      for (area,case,field),n in counts.most_common()], hide_index=True)
     model = st.text_input("Название модели", value="Qwen2.5:3B" if source=="Пример Qwen" and not uploaded else "")
     if st.button("Сохранить оценку", disabled=not model.strip()):
         path = save_score(root, model, batch_name, refs, metadata, report)
         st.success(f"Оценка сохранена · {path.stem}")
-    st.download_button("Скачать отчёт оценки", json.dumps(report, ensure_ascii=False, indent=2, default=str),
+    export = {**report, "cohort": selection_digest(refs,metadata), "batch": batch_name, "model": model.strip()}
+    st.download_button("Скачать отчёт оценки", json.dumps(export, ensure_ascii=False, indent=2, default=str),
                        file_name="line-evaluation.json", mime="application/json")
 
 def show_history(root):
@@ -140,6 +153,8 @@ def show_history(root):
                    "F1 кодов":r["code_f1"], "Точные строки":r["exact_lines"],"Точные счета":r["exact_invoices"],
                    "Допуск EUR":r["parameters"]["amount_tolerance_eur"]}
                   for k in selected for r in [runs[k]]], hide_index=True)
+    st.dataframe([{"Запуск":k, "Модель":runs[k]["model"], **{LABELS[f]:v for f,v in runs[k]["field_accuracy"].items()}}
+                  for k in selected], hide_index=True)
     st.write("**Результаты по сценариям**")
     st.dataframe([{"Запуск":k,"Модель":runs[k]["model"],"Случай":name,
                    **{STATUS[s]:counts.get(s,0) for s in STATUS}}

@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.1",
+  "scenario_id": "pleth_spiro_followup",
+  "billing_rule": "GOAE Stand 01.01.2002",
+  "invoice_number": "RE-9C901988D5-0002",
+  "patient_number": "P-9C901988D5-0002",
+  "issue_date": "2026-02-06",
+  "service_until": "2026-02-03",
+  "payment_due_date": "2026-02-20",
+  "currency": "EUR",
+  "diagnosis": "Plethysmographie und zwei Ruhespirographien",
+  "patient": {
+    "salutation": "Herr",
+    "full_name": "Aleksej auch Schlauchin",
+    "birth_date": "1987-01-28",
+    "address": {
+      "street": "Carstenstraße 4-4",
+      "postal_code": "27497",
+      "city": "Cottbus",
+      "country": "DE"
+    },
+    "patient_number": "P-9C901988D5-0002",
+    "first_name": "Aleksej auch",
+    "last_name": "Schlauchin",
+    "academic_title": "",
+    "insurance_number": null
+  },
+  "provider": {
+    "physician_name": "Dr. Junck",
+    "specialty": "Pneumologie",
+    "address": {
+      "street": "Wagnerweg 3",
+      "postal_code": "70487",
+      "city": "Viechtach",
+      "country": "DE"
+    },
+    "tax_id": null,
+    "lanr": null,
+    "bsnr": null
+  },
+  "bank": {
+    "bank_name": "Deggendorf Bank",
+    "iban": "DE14689453099495853450",
+    "bic": "JAHODE3IE3Z"
+  },
+  "service_period_start": "2026-01-13",
+  "service_period_end": "2026-02-03",
+  "line_items": [
+    {
+      "service_date": "2026-01-13",
+      "code": "610",
+      "description": "Ganzkörperplethysmographische Untersuchung (Bestimmung des intrathorakalen Gasvolumens und des Atemwegwiderstandes) - gegebenenfalls mit Bestimmung der Lungendurchblutung -",
+      "encounter_id": "V1",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "35.26",
+      "line_total_eur": "35.26"
+    },
+    {
+      "service_date": "2026-01-20",
+      "code": "605",
+      "description": "Ruhespirographische Untersuchung (im geschlossenen oder offenen System) mit fortlaufend registrierenden Methoden",
+      "encounter_id": "V2",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "14.11",
+      "line_total_eur": "14.11"
+    },
+    {
+      "service_date": "2026-02-03",
+      "code": "605",
+      "description": "Ruhespirographische Untersuchung (im geschlossenen oder offenen System) mit fortlaufend registrierenden Methoden",
+      "encounter_id": "V3",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "14.11",
+      "line_total_eur": "14.11"
+    }
+  ],
+  "materials": [],
+  "totals": {
+    "services_eur": "63.48",
+    "materials_eur": "0.00",
+    "gross_eur": "63.48",
+    "tax_eur": "0.00"
+  },
+  "notes": "Synthetisches Trainingsdokument."
+}

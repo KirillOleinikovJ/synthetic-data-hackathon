@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.1",
+  "scenario_id": "residual_volume",
+  "billing_rule": "GOAE Stand 01.01.2002",
+  "invoice_number": "RE-9C901988D5-000B",
+  "patient_number": "P-9C901988D5-000B",
+  "issue_date": "2026-02-06",
+  "service_until": "2026-02-04",
+  "payment_due_date": "2026-02-20",
+  "currency": "EUR",
+  "diagnosis": "Residualvolumenbestimmung",
+  "patient": {
+    "salutation": "Herr",
+    "full_name": "Eggert Koch II",
+    "birth_date": "1981-06-10",
+    "address": {
+      "street": "Nohlmansweg 250",
+      "postal_code": "12801",
+      "city": "Grimmen",
+      "country": "DE"
+    },
+    "patient_number": "P-9C901988D5-000B",
+    "first_name": "Eggert Koch",
+    "last_name": "II",
+    "academic_title": "",
+    "insurance_number": null
+  },
+  "provider": {
+    "physician_name": "Dr. Trapp",
+    "specialty": "Pneumologie",
+    "address": {
+      "street": "Friedrich-Börner-Allee 23-11",
+      "postal_code": "95759",
+      "city": "Günzburg",
+      "country": "DE"
+    },
+    "tax_id": null,
+    "lanr": null,
+    "bsnr": null
+  },
+  "bank": {
+    "bank_name": "Saulgau Bank",
+    "iban": "DE06044419959387659145",
+    "bic": "CRIKDEGO"
+  },
+  "service_period_start": "2026-02-04",
+  "service_period_end": "2026-02-04",
+  "line_items": [
+    {
+      "service_date": "2026-02-04",
+      "code": "1",
+      "description": "Beratung, auch mittels Fernsprecher",
+      "encounter_id": "V1",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "4.66",
+      "line_total_eur": "4.66"
+    },
+    {
+      "service_date": "2026-02-04",
+      "code": "607",
+      "description": "Residualvolumenbestimmung (Fremdgasmethode)",
+      "encounter_id": "V1",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "14.11",
+      "line_total_eur": "14.11"
+    }
+  ],
+  "materials": [],
+  "totals": {
+    "services_eur": "18.77",
+    "materials_eur": "0.00",
+    "gross_eur": "18.77",
+    "tax_eur": "0.00"
+  },
+  "notes": "Synthetisches Trainingsdokument."
+}

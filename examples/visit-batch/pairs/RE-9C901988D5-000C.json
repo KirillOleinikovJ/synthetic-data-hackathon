@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.1",
+  "scenario_id": "rest_ecg_series",
+  "billing_rule": "GOAE Stand 01.01.2002",
+  "invoice_number": "RE-9C901988D5-000C",
+  "patient_number": "P-9C901988D5-000C",
+  "issue_date": "2026-02-06",
+  "service_until": "2026-02-06",
+  "payment_due_date": "2026-02-20",
+  "currency": "EUR",
+  "diagnosis": "Serielle Ruhe-EKG",
+  "patient": {
+    "salutation": "Herr",
+    "full_name": "Hans-Jörg Bloch",
+    "birth_date": "1993-07-26",
+    "address": {
+      "street": "Trommlerstraße 8972",
+      "postal_code": "53628",
+      "city": "Oranienburg",
+      "country": "DE"
+    },
+    "patient_number": "P-9C901988D5-000C",
+    "first_name": "Hans-Jörg",
+    "last_name": "Bloch",
+    "academic_title": "",
+    "insurance_number": null
+  },
+  "provider": {
+    "physician_name": "Dr. Fechner",
+    "specialty": "Kardiologie",
+    "address": {
+      "street": "Köhlerring 21-38",
+      "postal_code": "48854",
+      "city": "Hechingen",
+      "country": "DE"
+    },
+    "tax_id": null,
+    "lanr": null,
+    "bsnr": null
+  },
+  "bank": {
+    "bank_name": "Hohenmölsen Bank",
+    "iban": "DE47237546645319720680",
+    "bic": "UFOSDEAM6WJ"
+  },
+  "service_period_start": "2026-01-23",
+  "service_period_end": "2026-02-06",
+  "line_items": [
+    {
+      "service_date": "2026-01-23",
+      "code": "651",
+      "description": "Elektrokardiographische Untersuchung in Ruhe - auch gegebenenfalls nach Belastung - mit Extremitäten- und Brustwandableitungen (mindestens neun Ableitungen)",
+      "encounter_id": "V1",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "14.75",
+      "line_total_eur": "14.75"
+    },
+    {
+      "service_date": "2026-01-26",
+      "code": "651",
+      "description": "Elektrokardiographische Untersuchung in Ruhe - auch gegebenenfalls nach Belastung - mit Extremitäten- und Brustwandableitungen (mindestens neun Ableitungen)",
+      "encounter_id": "V2",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "14.75",
+      "line_total_eur": "14.75"
+    },
+    {
+      "service_date": "2026-02-06",
+      "code": "651",
+      "description": "Elektrokardiographische Untersuchung in Ruhe - auch gegebenenfalls nach Belastung - mit Extremitäten- und Brustwandableitungen (mindestens neun Ableitungen)",
+      "encounter_id": "V3",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "14.75",
+      "line_total_eur": "14.75"
+    }
+  ],
+  "materials": [],
+  "totals": {
+    "services_eur": "44.25",
+    "materials_eur": "0.00",
+    "gross_eur": "44.25",
+    "tax_eur": "0.00"
+  },
+  "notes": "Synthetisches Trainingsdokument."
+}

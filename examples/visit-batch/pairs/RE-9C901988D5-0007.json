@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.1",
+  "scenario_id": "twilight_series",
+  "billing_rule": "GOAE Stand 01.01.2002",
+  "invoice_number": "RE-9C901988D5-0007",
+  "patient_number": "P-9C901988D5-0007",
+  "issue_date": "2026-02-06",
+  "service_until": "2026-02-04",
+  "payment_due_date": "2026-02-20",
+  "currency": "EUR",
+  "diagnosis": "Serielle Untersuchungen des Daemmerungssehens",
+  "patient": {
+    "salutation": "Herr",
+    "full_name": "Adalbert Dörschner",
+    "birth_date": "2007-02-11",
+    "address": {
+      "street": "Ditschleringasse 22/94",
+      "postal_code": "75365",
+      "city": "Greifswald",
+      "country": "DE"
+    },
+    "patient_number": "P-9C901988D5-0007",
+    "first_name": "Adalbert",
+    "last_name": "Dörschner",
+    "academic_title": "",
+    "insurance_number": null
+  },
+  "provider": {
+    "physician_name": "Dr. van der Dussen",
+    "specialty": "Augenheilkunde",
+    "address": {
+      "street": "Bauerring 4/4",
+      "postal_code": "45547",
+      "city": "Lübz",
+      "country": "DE"
+    },
+    "tax_id": null,
+    "lanr": null,
+    "bsnr": null
+  },
+  "bank": {
+    "bank_name": "Neunburg vorm Wald Bank",
+    "iban": "DE43779289352302137827",
+    "bic": "KXSRDEZJ"
+  },
+  "service_period_start": "2026-01-14",
+  "service_period_end": "2026-02-04",
+  "line_items": [
+    {
+      "service_date": "2026-01-14",
+      "code": "1",
+      "description": "Beratung, auch mittels Fernsprecher",
+      "encounter_id": "V1",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "4.66",
+      "line_total_eur": "4.66"
+    },
+    {
+      "service_date": "2026-01-14",
+      "code": "1234",
+      "description": "Untersuchung des Dämmerungssehens ohne Blendung",
+      "encounter_id": "V1",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "5.30",
+      "line_total_eur": "5.30"
+    },
+    {
+      "service_date": "2026-01-17",
+      "code": "1235",
+      "description": "Untersuchung des Dämmerungssehens während der Blendung",
+      "encounter_id": "V2",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "5.30",
+      "line_total_eur": "5.30"
+    },
+    {
+      "service_date": "2026-01-21",
+      "code": "1236",
+      "description": "Untersuchung des Dämmerungssehens nach der Blendung (Readaptation)",
+      "encounter_id": "V3",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "5.30",
+      "line_total_eur": "5.30"
+    },
+    {
+      "service_date": "2026-01-28",
+      "code": "1234",
+      "description": "Untersuchung des Dämmerungssehens ohne Blendung",
+      "encounter_id": "V4",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "5.30",
+      "line_total_eur": "5.30"
+    },
+    {
+      "service_date": "2026-02-04",
+      "code": "1235",
+      "description": "Untersuchung des Dämmerungssehens während der Blendung",
+      "encounter_id": "V5",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "5.30",
+      "line_total_eur": "5.30"
+    }
+  ],
+  "materials": [],
+  "totals": {
+    "services_eur": "31.16",
+    "materials_eur": "0.00",
+    "gross_eur": "31.16",
+    "tax_eur": "0.00"
+  },
+  "notes": "Synthetisches Trainingsdokument."
+}

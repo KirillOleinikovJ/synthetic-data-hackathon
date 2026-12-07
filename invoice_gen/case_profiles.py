@@ -1,5 +1,8 @@
 import json
 from pathlib import Path
+from decimal import Decimal
+from typing import Literal
+from invoice_gen.pricing import einfachsatz_from_points
 from random import Random
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -19,14 +22,86 @@ def read_plan(data):
     return TrainingPlan.model_validate(payload)
 
 
+class ProfileModel(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True, str_strip_whitespace=True)
+
+
+class LegacyProfile(ProfileModel):
+    id: str = Field(pattern=r"^[a-z][a-z0-9_]+$")
+    title: str = Field(min_length=1)
+    label: str = Field(min_length=1)
+    specialty: str = Field(min_length=1)
+    days: list[int] = Field(min_length=1, max_length=8)
+    codes: list[str] = Field(min_length=1, max_length=8)
+    consult: bool
+
+
+class Service(ProfileModel):
+    code: str = Field(pattern=r"^[0-9]+$")
+    quantity: int = Field(ge=1, le=1)
+    factor: str = Field(pattern=r"^(1|1[.]0|1[.]8|2[.]3)$")
+
+
+class Visit(ProfileModel):
+    day: int = Field(ge=0, le=180)
+    services: list[Service] = Field(min_length=1, max_length=2)
+
+
+class VisitProfile(ProfileModel):
+    id: str = Field(pattern=r"^[a-z][a-z0-9_]+$")
+    title: str = Field(min_length=1)
+    label: str = Field(min_length=1)
+    description: str = Field(min_length=1)
+    specialty: str = Field(min_length=1)
+    visits: list[Visit] = Field(min_length=1, max_length=8)
+
+
+class VisitLibrary(ProfileModel):
+    version: Literal[2]
+    cases: list[VisitProfile] = Field(min_length=1)
+
+
+def compile_visits(profile, catalog, offerings):
+    days = [v.day for v in profile.visits]
+    if days[0] != 0 or days != sorted(set(days)):
+        raise ValueError(f"{profile.id}: expected distinct increasing days starting at zero")
+    services = catalog.by_code()
+    exams = []
+    consult = False
+    for visit in profile.visits:
+        codes = [line.code for line in visit.services]
+        diagnostic = [code for code in codes if code != "1"]
+        # The reviewed diagnostic pools allow one examination per encounter
+        # and a single accompanying consultation in the first encounter.
+        if len(diagnostic) != 1 or ("1" in codes and visit.day != 0):
+            raise ValueError(f"{profile.id}: unsupported service combination on day {visit.day}")
+        for line in visit.services:
+            item = services.get(line.code)
+            if (not item or not item.description or not item.points or
+                    einfachsatz_from_points(item.points) != item.einfachsatz_eur):
+                raise ValueError(f"{profile.id}: incomplete tariff for {line.code}")
+            if line.code != "1" and (line.code not in offerings.get(profile.specialty,{})
+                                     or Decimal(line.factor) != 1):
+                raise ValueError(f"{profile.id}: unsupported examination or factor: {line.code}")
+            if Decimal(line.factor) > item.max_factor:
+                raise ValueError(f"{profile.id}: factor exceeds catalog limit")
+        exams.extend(diagnostic)
+        consult |= "1" in codes
+    return dict(**profile.model_dump(), days=days, codes=exams, consult=consult)
+
+
 def case_profiles(catalog, library, offerings):
-    path = Path(__file__).resolve().parents[1] / "data/training_cases.json"
-    records = json.loads(path.read_text(encoding="utf-8"))
+    folder = Path(__file__).resolve().parents[1] / "data"
+    records = json.loads((folder/"training_cases.json").read_bytes())
+    records = [LegacyProfile.model_validate(row).model_dump() for row in records]
     for row in records:
         days = row["days"]
-        if (not days or days != sorted(set(days)) or days[0] != 0
-                or len(days) != len(row["codes"]) or set(row["codes"]) - offerings[row["specialty"]].keys()):
+        if (not days or any(type(d) is not int or not 0 <= d <= 180 for d in days)
+                or days != sorted(set(days)) or days[0] != 0 or len(days) > 8
+                or len(days) != len(row["codes"]) or set(row["codes"]) - offerings.get(row["specialty"], {}).keys()):
             raise ValueError(f"Invalid visit profile {row['id']}")
+    expanded = VisitLibrary.model_validate_json((folder/"diagnostic_visits.json").read_bytes())
+    records.extend(compile_visits(p, catalog, offerings) for p in expanded.cases)
     for profile in library.scenarios:
         if profile.materials:
             days = sorted({c.day for step in profile.event_steps for c in step.choices})

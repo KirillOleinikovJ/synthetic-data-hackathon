@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.1",
+  "scenario_id": "impedance_emissions",
+  "billing_rule": "GOAE Stand 01.01.2002",
+  "invoice_number": "RE-9C901988D5-0006",
+  "patient_number": "P-9C901988D5-0006",
+  "issue_date": "2026-02-06",
+  "service_until": "2026-01-22",
+  "payment_due_date": "2026-02-20",
+  "currency": "EUR",
+  "diagnosis": "Otoakustische Emissionen und Impedanzmessung",
+  "patient": {
+    "salutation": "Herr",
+    "full_name": "Erich Bohnbach",
+    "birth_date": "1978-02-05",
+    "address": {
+      "street": "Wellerstraße 7901",
+      "postal_code": "72706",
+      "city": "Konstanz",
+      "country": "DE"
+    },
+    "patient_number": "P-9C901988D5-0006",
+    "first_name": "Erich",
+    "last_name": "Bohnbach",
+    "academic_title": "",
+    "insurance_number": null
+  },
+  "provider": {
+    "physician_name": "Dr. Schleich",
+    "specialty": "Hals-Nasen-Ohrenheilkunde",
+    "address": {
+      "street": "Torsten-Pölitz-Ring 25",
+      "postal_code": "00725",
+      "city": "Parsberg",
+      "country": "DE"
+    },
+    "tax_id": null,
+    "lanr": null,
+    "bsnr": null
+  },
+  "bank": {
+    "bank_name": "Burglengenfeld Bank",
+    "iban": "DE41531973301619717158",
+    "bic": "KDCRDEA7UVW"
+  },
+  "service_period_start": "2026-01-12",
+  "service_period_end": "2026-01-22",
+  "line_items": [
+    {
+      "service_date": "2026-01-12",
+      "code": "1409",
+      "description": "Messung otoakustischer Emissionen",
+      "encounter_id": "V1",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "23.31",
+      "line_total_eur": "23.31"
+    },
+    {
+      "service_date": "2026-01-16",
+      "code": "1407",
+      "description": "Impedanzmessung am Trommelfell und/oder an den Binnenohrmuskeln (z.B. Stapedius-Lautheitstest), auch beidseitig",
+      "encounter_id": "V2",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "10.61",
+      "line_total_eur": "10.61"
+    },
+    {
+      "service_date": "2026-01-22",
+      "code": "1409",
+      "description": "Messung otoakustischer Emissionen",
+      "encounter_id": "V3",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "23.31",
+      "line_total_eur": "23.31"
+    }
+  ],
+  "materials": [],
+  "totals": {
+    "services_eur": "57.23",
+    "materials_eur": "0.00",
+    "gross_eur": "57.23",
+    "tax_eur": "0.00"
+  },
+  "notes": "Synthetisches Trainingsdokument."
+}

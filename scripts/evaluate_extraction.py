@@ -1,6 +1,9 @@
 """Compare PDF-to-code extraction with and without synthetic augmentation."""
 
 import argparse
+import hashlib
+from io import BytesIO
+from importlib.metadata import version
 import json
 import re
 import warnings
@@ -19,12 +22,18 @@ from sklearn.preprocessing import MultiLabelBinarizer
 def load_examples(folder):
     examples = []
     for row in map(json.loads, (folder / "manifest.jsonl").read_text(encoding="utf-8").splitlines()):
-        record = json.loads((folder / "pairs" / row["files"]["json"]).read_bytes())
+        blobs = {}
+        for kind in ("pdf","json"):
+            blob = (folder/"pairs"/row["files"][kind]).read_bytes()
+            if hashlib.sha256(blob).hexdigest() != row["sha256"][kind]:
+                raise ValueError(f"{row['invoice_number']}: {kind} differs from study manifest")
+            blobs[kind] = blob
+        record = json.loads(blobs["json"])
         codes = sorted({line["code"] for line in record["line_items"]})
         group = tuple(sorted(line["code"] for line in record["line_items"]))
-        pdf = PdfReader(folder / "pairs" / row["files"]["pdf"])
+        pdf = PdfReader(BytesIO(blobs["pdf"]))
         text = "\n".join(page.extract_text() for page in pdf.pages)
-        examples.append((text, codes, group, row["layout"], bool(record["materials"])))
+        examples.append((text, codes, group, row["layout"], bool(record["materials"]), row["invoice_number"]))
     return examples
 
 
@@ -57,6 +66,14 @@ def main():
               "test_layout": "statement", "test_documents": len(test), "surgical_test_documents": int(mask.sum()),
               "split": "Test layout and full service-code multisets excluded from training",
               "catalog_token_baseline": score(y, predictions, mask), "runs": []}
+    batch = json.loads((args.run/"report.json").read_bytes())
+    result["dataset"] = {k:batch[k] for k in ("count","seed","period_start","period_end","age_min","age_max",
+                                          "catalog_version","balance_specialties","complex_pathway_invoices")}
+    result["dataset"]["manifest_sha256"] = hashlib.sha256((args.run/"manifest.jsonl").read_bytes()).hexdigest()
+    result["test_ids"] = [row[5] for row in test]
+    result["software"] = {name:version(name) for name in ("pypdf","numpy","scikit-learn")}
+    result["classifier"] = {"features":"word TF-IDF, sublinear_tf", "estimator":"one-vs-rest logistic regression",
+                            "C":8, "class_weight":"balanced","max_iter":500}
     for seed in (11, 23, 47):
         baseline = Random(seed).sample(simple, 24)
         remaining = [row for row in train if row not in baseline]
@@ -73,7 +90,7 @@ def main():
                 warnings.filterwarnings("ignore", category=UserWarning, module="sklearn.multiclass")
                 model.fit(x, encoder.transform([r[1] for r in dataset]))
             predicted = model.predict(vectorizer.transform([r[0] for r in test]))
-            result["runs"].append({"seed": seed, "arm": name, "train_documents": len(dataset),
+            result["runs"].append({"seed": seed, "arm": name, "train_documents": len(dataset), "train_ids": [row[5] for row in dataset],
                                    **score(y, predicted, mask)})
     result["means"] = {name: {metric: round(float(np.mean([r[metric] for r in result["runs"]
                          if r["arm"] == name])), 4) for metric in ("micro_f1", "exact_code_set")}

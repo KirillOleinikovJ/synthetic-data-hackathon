@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.1",
+  "scenario_id": "colour_tests",
+  "billing_rule": "GOAE Stand 01.01.2002",
+  "invoice_number": "RE-9C901988D5-0003",
+  "patient_number": "P-9C901988D5-0003",
+  "issue_date": "2026-02-06",
+  "service_until": "2026-01-22",
+  "payment_due_date": "2026-02-20",
+  "currency": "EUR",
+  "diagnosis": "Pigmentproben und Anomaloskopie",
+  "patient": {
+    "salutation": "Herr",
+    "full_name": "Luciano Plath-Kranz",
+    "birth_date": "1970-10-28",
+    "address": {
+      "street": "Wähnerring 92-40",
+      "postal_code": "45532",
+      "city": "Heinsberg",
+      "country": "DE"
+    },
+    "patient_number": "P-9C901988D5-0003",
+    "first_name": "Luciano",
+    "last_name": "Plath-Kranz",
+    "academic_title": "",
+    "insurance_number": null
+  },
+  "provider": {
+    "physician_name": "Dr. Fröhlich",
+    "specialty": "Augenheilkunde",
+    "address": {
+      "street": "Trappstraße 50-36",
+      "postal_code": "38763",
+      "city": "Jessen",
+      "country": "DE"
+    },
+    "tax_id": null,
+    "lanr": null,
+    "bsnr": null
+  },
+  "bank": {
+    "bank_name": "Jüterbog Bank",
+    "iban": "DE76341301491727901107",
+    "bic": "IRCNDE6BX97"
+  },
+  "service_period_start": "2026-01-18",
+  "service_period_end": "2026-01-22",
+  "line_items": [
+    {
+      "service_date": "2026-01-18",
+      "code": "1",
+      "description": "Beratung, auch mittels Fernsprecher",
+      "encounter_id": "V1",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "4.66",
+      "line_total_eur": "4.66"
+    },
+    {
+      "service_date": "2026-01-18",
+      "code": "1228",
+      "description": "Farbsinnprüfung mit Pigmentproben (z.B. Farbtafeln)",
+      "encounter_id": "V1",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "3.56",
+      "line_total_eur": "3.56"
+    },
+    {
+      "service_date": "2026-01-22",
+      "code": "1229",
+      "description": "Farbsinnprüfung mit Anomaloskop",
+      "encounter_id": "V2",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "10.61",
+      "line_total_eur": "10.61"
+    }
+  ],
+  "materials": [],
+  "totals": {
+    "services_eur": "18.83",
+    "materials_eur": "0.00",
+    "gross_eur": "18.83",
+    "tax_eur": "0.00"
+  },
+  "notes": "Synthetisches Trainingsdokument."
+}

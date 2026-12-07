@@ -281,15 +281,42 @@ def main() -> None:
     workspaces = {"Основной генератор": "Training dataset", "Библиотека случаев": "Library", "Партии и качество": "Quality", "Документы": "Documents", "Оценка строк счёта": "Line evaluation", "История оценок": "Scores", "Счета по специальности": "By specialty",
                   "Точное число процедур": "Exact service counts", "Повторные визиты пациента": "Patient timelines",
                   "Повторить сохранённую конфигурацию": "Replay saved recipe", "Проверить архив": "Verify invoice ZIP"}
-    selected = st.selectbox("Рабочий раздел", list(workspaces))
+    selected = st.selectbox("Рабочий раздел", list(workspaces), key="workspace")
     primary = st.container()
     design = workspaces[selected]
     if design == "Library":
         profiles = case_profiles(catalog, library, training_offerings(catalog, library))
         st.subheader("Библиотека случаев")
         st.caption("Дни отсчитываются от первого визита. У хирургических профилей показаны возможные дни и услуги.")
-        st.dataframe([{"Специальность": p["specialty"], "Случай": p["title"], "Дни": p["days"],
-                       "Коды профиля": p["codes"], "ID": k} for k,p in profiles.items()], hide_index=True)
+        area = st.multiselect("Специальности", sorted({p["specialty"] for p in profiles.values()}))
+        kind = st.radio("Тип визитов", ["Все","Один визит","Повторные визиты","Хирургия"], horizontal=True)
+        visible = {k:p for k,p in profiles.items() if (not area or p["specialty"] in area)
+                   and (kind=="Все" or kind=="Один визит" and len(p["days"])==1
+                        or kind=="Повторные визиты" and len(p["days"])>1 or kind=="Хирургия" and p.get("surgery"))}
+        if visible:
+            key = st.selectbox("Профиль", list(visible), format_func=lambda k: visible[k]["title"])
+            profile = visible[key]
+            st.write(profile.get("description",profile["title"]))
+            st.caption(f"{key} · {profile['specialty']} · дни {profile['days']}")
+            def start_from_profile():
+                st.session_state["workspace"] = "Основной генератор"
+                st.session_state["batch_cases"] = [key]
+            st.button("Создать партию с этим случаем", on_click=start_from_profile)
+            if profile.get("visits"):
+                st.dataframe([{"День": v["day"], **line} for v in profile["visits"] for line in v["services"]])
+                demo = ROOT/"examples/visit-batch"
+                if (demo/"report.json").is_file():
+                    item = next((r for r in _report(demo/"report.json")["invoices"] if r["scenario"]==key), None)
+                    if item is None:
+                        return
+                    with st.expander("Открыть готовый PDF и эталон"):
+                        left,right = st.columns(2)
+                        left.pdf(str(demo/"pairs"/item["files"]["pdf"]), height=480)
+                        right.json(json.loads((demo/"pairs"/item["files"]["json"]).read_bytes()))
+            else:
+                st.write("Коды профиля · " + ", ".join(profile["codes"]))
+        else:
+            st.info("Под выбранные условия нет профилей.")
         return
     if design == "Scores":
         from invoice_gen.line_evaluation_ui import show_history
@@ -494,6 +521,9 @@ def _batches():
 
 def _pick_batch():
     batches = _batches()
+    example = ROOT/"examples/visit-batch"
+    if (example/"report.json").is_file():
+        batches.append(example)
     if not batches:
         st.info("Создайте первую партию в основном генераторе.")
         return None
@@ -529,15 +559,22 @@ def _dashboard():
         st.caption("Сохранённых оценок моделей пока нет.")
 
 
+def _quality_path(folder):
+    if folder == ROOT/"examples/visit-batch":
+        return ROOT/"output/example-audits/visit-batch.json"
+    return folder/"quality.json"
+
+
 def _quality(folder, report):
-    return _report(folder/"quality.json") if (folder/"quality.json").exists() else report.get("quality")
+    path = _quality_path(folder)
+    return _report(path) if path.exists() else report.get("quality")
 
 
 def _quality_page(folder, report, catalog):
     st.subheader("Проверка качества")
     if st.button("Проверить файлы партии"):
         with st.spinner("Читаем PDF и проверяем разметку и суммы"):
-            write_json(folder/"quality.json", audit_batch(folder, report, catalog))
+            write_json(_quality_path(folder), audit_batch(folder, report, catalog))
     q = _quality(folder, report)
     if q:
         st.write(f"Проверка {q['at']} · проверено пар {q['checked']}")
@@ -623,7 +660,13 @@ def _training_builder(catalog, library, llm_ready):
             eligible = [k for k in eligible if profiles[k].get("consult") or profiles[k].get("surgery")]
         elif difficulty == "Операции с материалами":
             eligible = [k for k in eligible if profiles[k].get("surgery")]
-        case_ids = st.multiselect("Случаи в партии", eligible, default=eligible, format_func=lambda k: profiles[k]["title"])
+        if "batch_cases" in st.session_state and set(st.session_state["batch_cases"]) - set(eligible):
+            st.session_state["batch_cases"] = [k for k in st.session_state["batch_cases"] if k in eligible]
+        st.session_state.setdefault("batch_cases", eligible)
+        case_ids = st.multiselect("Случаи в партии", eligible, key="batch_cases", format_func=lambda k: profiles[k]["title"])
+        with st.expander("Последовательности выбранных случаев"):
+            st.dataframe([{"Профиль":profiles[k]["title"], "Дни":profiles[k]["days"],
+                           "Коды":profiles[k]["codes"], "Консультация":profiles[k].get("consult")} for k in case_ids])
     elif mode == "Quick demo":
         complex_visits = st.checkbox("Добавить сложные офтальмологические визиты")
     if preset == "Свободные комбинации":
@@ -683,9 +726,12 @@ def _training_results(report):
     folder = Path(report["run_dir"])
     example, diversity = st.tabs(["Счёт и разметка", "Разнообразие набора"])
     with example:
-        index = st.number_input("Показать счёт №", 1, report["count"], 1,
-                                key=f"example_{folder.name}")
-        item = report["invoices"][index - 1]
+        cases = sorted({row["scenario"] for row in report["invoices"] if row.get("scenario")})
+        choice = st.selectbox("Показать случай", ["Все", *cases], key=f"case_{folder.name}")
+        items = [r for r in report["invoices"] if choice=="Все" or r.get("scenario")==choice]
+        index = st.number_input("Показать счёт №", 1, len(items), 1,
+                                key=f"example_{folder.name}_{choice}")
+        item = items[index - 1]
         pair = folder / "pairs"
         pdf = pair / item["files"]["pdf"]
         label = json.loads((pair / item["files"]["json"]).read_bytes())

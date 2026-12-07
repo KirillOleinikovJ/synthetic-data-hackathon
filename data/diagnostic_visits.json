@@ -1,0 +1,453 @@
+{
+  "version": 2,
+  "cases": [
+    {
+      "id": "rest_ecg_series",
+      "title": "Серия ЭКГ в покое",
+      "label": "Serielle Ruhe-EKG",
+      "specialty": "Kardiologie",
+      "description": "Серия ЭКГ в покое. Строки по визитам: 651 → 651 → 651.",
+      "visits": [
+        {
+          "day": 0,
+          "services": [
+            {
+              "code": "651",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "services": [
+            {
+              "code": "651",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        },
+        {
+          "day": 14,
+          "services": [
+            {
+              "code": "651",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rhythm_stress_followup",
+      "title": "Регистрация ритма до и после отдельной нагрузочной пробы",
+      "label": "Rhythmusaufzeichnungen und Belastungs-EKG",
+      "specialty": "Kardiologie",
+      "description": "Регистрация ритма до и после отдельной нагрузочной пробы. Консультация на первом визите. Строки по визитам: 1 + 650 → 652 → 650.",
+      "visits": [
+        {
+          "day": 0,
+          "services": [
+            {
+              "code": "1",
+              "quantity": 1,
+              "factor": "1.0"
+            },
+            {
+              "code": "650",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        },
+        {
+          "day": 7,
+          "services": [
+            {
+              "code": "652",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        },
+        {
+          "day": 21,
+          "services": [
+            {
+              "code": "650",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "telemetry_series",
+      "title": "Две телеметрические регистрации",
+      "label": "Zwei telemetrische EKG",
+      "specialty": "Kardiologie",
+      "description": "Две телеметрические регистрации. Строки по визитам: 653 → 653.",
+      "visits": [
+        {
+          "day": 0,
+          "services": [
+            {
+              "code": "653",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        },
+        {
+          "day": 14,
+          "services": [
+            {
+              "code": "653",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resistance_series",
+      "title": "Повторное измерение сопротивления дыхательных путей",
+      "label": "Serielle Messung des Atemwegwiderstands",
+      "specialty": "Pneumologie",
+      "description": "Повторное измерение сопротивления дыхательных путей. Консультация на первом визите. Строки по визитам: 1 + 603 → 603.",
+      "visits": [
+        {
+          "day": 0,
+          "services": [
+            {
+              "code": "1",
+              "quantity": 1,
+              "factor": "1.0"
+            },
+            {
+              "code": "603",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        },
+        {
+          "day": 10,
+          "services": [
+            {
+              "code": "603",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "residual_volume",
+      "title": "Первичная регистрация остаточного объёма лёгких",
+      "label": "Residualvolumenbestimmung",
+      "specialty": "Pneumologie",
+      "description": "Первичная регистрация остаточного объёма лёгких. Консультация на первом визите. Строки по визитам: 1 + 607.",
+      "visits": [
+        {
+          "day": 0,
+          "services": [
+            {
+              "code": "1",
+              "quantity": 1,
+              "factor": "1.0"
+            },
+            {
+              "code": "607",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pleth_spiro_followup",
+      "title": "Плетизмография и две спирографии в разные дни",
+      "label": "Plethysmographie und zwei Ruhespirographien",
+      "specialty": "Pneumologie",
+      "description": "Плетизмография и две спирографии в разные дни. Строки по визитам: 610 → 605 → 605.",
+      "visits": [
+        {
+          "day": 0,
+          "services": [
+            {
+              "code": "610",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        },
+        {
+          "day": 7,
+          "services": [
+            {
+              "code": "605",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        },
+        {
+          "day": 21,
+          "services": [
+            {
+              "code": "605",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hearing_emissions",
+      "title": "Проверка слуха и регистрация отоакустической эмиссии",
+      "label": "Hoerpruefung und otoakustische Emissionen",
+      "specialty": "Hals-Nasen-Ohrenheilkunde",
+      "description": "Проверка слуха и регистрация отоакустической эмиссии. Консультация на первом визите. Строки по визитам: 1 + 1400 → 1409.",
+      "visits": [
+        {
+          "day": 0,
+          "services": [
+            {
+              "code": "1",
+              "quantity": 1,
+              "factor": "1.0"
+            },
+            {
+              "code": "1400",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        },
+        {
+          "day": 4,
+          "services": [
+            {
+              "code": "1409",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "audiology_series",
+      "title": "Серия простых аудиологических исследований",
+      "label": "Serielle einfache Hoerpruefungen",
+      "specialty": "Hals-Nasen-Ohrenheilkunde",
+      "description": "Серия простых аудиологических исследований. Строки по визитам: 1401 → 1401 → 1401.",
+      "visits": [
+        {
+          "day": 0,
+          "services": [
+            {
+              "code": "1401",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        },
+        {
+          "day": 5,
+          "services": [
+            {
+              "code": "1401",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        },
+        {
+          "day": 14,
+          "services": [
+            {
+              "code": "1401",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "impedance_emissions",
+      "title": "Импедансометрия между двумя регистрациями эмиссии",
+      "label": "Otoakustische Emissionen und Impedanzmessung",
+      "specialty": "Hals-Nasen-Ohrenheilkunde",
+      "description": "Импедансометрия между двумя регистрациями эмиссии. Строки по визитам: 1409 → 1407 → 1409.",
+      "visits": [
+        {
+          "day": 0,
+          "services": [
+            {
+              "code": "1409",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        },
+        {
+          "day": 4,
+          "services": [
+            {
+              "code": "1407",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        },
+        {
+          "day": 10,
+          "services": [
+            {
+              "code": "1409",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "colour_tests",
+      "title": "Два метода проверки цветового зрения",
+      "label": "Pigmentproben und Anomaloskopie",
+      "specialty": "Augenheilkunde",
+      "description": "Два метода проверки цветового зрения. Консультация на первом визите. Строки по визитам: 1 + 1228 → 1229.",
+      "visits": [
+        {
+          "day": 0,
+          "services": [
+            {
+              "code": "1",
+              "quantity": 1,
+              "factor": "1.0"
+            },
+            {
+              "code": "1228",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        },
+        {
+          "day": 4,
+          "services": [
+            {
+              "code": "1229",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "corneal_curve",
+      "title": "Повторная кератометрия",
+      "label": "Wiederholte Hornhautradienmessung",
+      "specialty": "Augenheilkunde",
+      "description": "Повторная кератометрия. Строки по визитам: 1204 → 1204.",
+      "visits": [
+        {
+          "day": 0,
+          "services": [
+            {
+              "code": "1204",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        },
+        {
+          "day": 14,
+          "services": [
+            {
+              "code": "1204",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "twilight_series",
+      "title": "Пять регистраций сумеречного зрения в разные дни",
+      "label": "Serielle Untersuchungen des Daemmerungssehens",
+      "specialty": "Augenheilkunde",
+      "description": "Пять регистраций сумеречного зрения в разные дни. Консультация на первом визите. Строки по визитам: 1 + 1234 → 1235 → 1236 → 1234 → 1235.",
+      "visits": [
+        {
+          "day": 0,
+          "services": [
+            {
+              "code": "1",
+              "quantity": 1,
+              "factor": "1.0"
+            },
+            {
+              "code": "1234",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "services": [
+            {
+              "code": "1235",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        },
+        {
+          "day": 7,
+          "services": [
+            {
+              "code": "1236",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        },
+        {
+          "day": 14,
+          "services": [
+            {
+              "code": "1234",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        },
+        {
+          "day": 21,
+          "services": [
+            {
+              "code": "1235",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

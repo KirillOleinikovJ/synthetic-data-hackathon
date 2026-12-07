@@ -1,7 +1,8 @@
 """Review exported documents and keep small, persistent evaluation summaries."""
 import hashlib
 import json
-from collections import defaultdict
+import re
+from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from io import BytesIO
 from pathlib import Path
@@ -14,6 +15,51 @@ from pypdf.errors import PdfReadError
 from invoice_gen.models import Invoice
 from invoice_gen.official_schedule import check_official_positions
 from invoice_gen.validators import validate_invoice
+
+
+# Printed headers locate the columns even when a layout changes their order.
+_HEADERS = {
+    "letter": ("Datum / Sitzung","Nr.","Anz.","Faktor","Betrag"),
+    "practice": ("Erbracht am","GOAE","Menge","Satz","EUR"),
+    "statement": ("Datum","Ziffer","Anzahl","Steigerung","Einzelbetrag"),
+}
+
+
+def printed_lines(reader, layout):
+    headers = _HEADERS[layout]
+    result = []
+    columns = {}
+    for page in reader.pages:
+        cells = []
+        def capture(text, cm, tm, font, size):
+            if text.strip():
+                cells.append((round(tm[4]), round(tm[5]), text.strip()))
+        page.extract_text(visitor_text=capture)
+        for _,header_y,t in cells:
+            if t == headers[1]:
+                candidate = {value:x for x,y,value in cells if y == header_y and value in headers}
+                if len(candidate) == len(headers):
+                    columns = candidate
+                    break
+        if len(columns) != len(headers):
+            continue
+        by_position = {(x,y):t for x,y,t in cells}
+        for x,y,t in cells:
+            if x != columns[headers[1]] or not re.fullmatch(r"[0-9]+",t):
+                continue
+            values = [by_position.get((columns[h],y),"") for h in headers]
+            # Encounter identifiers occupy the second line of the date cell.
+            visit = next((v for cx,cy,v in cells if cx == columns[headers[0]]
+                          and 0 < y-cy <= 16), "")
+            result.append((*values,visit))
+    return result
+
+
+def expected_lines(invoice, layout):
+    fmt = {"letter":"%d.%m.%y", "practice":"%Y-%m-%d", "statement":"%d.%m.%Y"}[layout]
+    return [(line.service_date.strftime(fmt), line.code, format(line.quantity.normalize(),"f"),
+             f"{line.factor:.3f}".replace(".",","), f"{line.line_total_eur:.2f}".replace(".",","),
+             line.encounter_id) for line in invoice.line_items]
 
 
 def inspect_pair(record, pdf, label, catalog, seen_patients):
@@ -40,6 +86,9 @@ def inspect_pair(record, pdf, label, catalog, seen_patients):
             errors.append(f"{kind}: контрольная сумма отличается.")
     reader = PdfReader(BytesIO(pdf))
     body = " ".join(page.extract_text() for page in reader.pages)
+    if record.get("line_audit_version") == 1:
+        if printed_lines(reader, record["layout"]) != expected_lines(invoice, record["layout"]):
+            errors.append("Печатные строки PDF отличаются от JSON (дата, код, количество, коэффициент, сумма или визит).")
     total = f"{invoice.totals.gross_eur:.2f}".replace(".", ",") + " EUR"
     if ident not in body or "Rechnungsbetrag gesamt: " + total not in body:
         errors.append("Номер или итог PDF отличается от JSON.")
@@ -49,7 +98,13 @@ def inspect_pair(record, pdf, label, catalog, seen_patients):
 def audit_batch(folder, report, catalog):
     errors, warnings = [], []
     patients, ids = set(), set()
-    rows = report["invoices"]
+    rows = report.get("invoices")
+    if (not isinstance(rows,list) or not rows or not isinstance(report.get("coverage"),dict)
+            or any(not isinstance(row,dict) or not isinstance(row.get("invoice_number"),str)
+                   or not isinstance(row.get("files"),dict) or not isinstance(row.get("sha256"),dict)
+                   or not {"layout","specialty","line_count"} <= row.keys() for row in rows)):
+        return {"checked":0, "errors":[{"invoice":"—", "issue":"Неверная структура отчёта партии."}],
+                "warnings":[], "at":datetime.now(timezone.utc).isoformat(timespec="seconds")}
     for row in rows:
         ident = row["invoice_number"]
         try:
@@ -65,7 +120,7 @@ def audit_batch(folder, report, catalog):
         except (ValueError, KeyError, OSError, PdfReadError) as exc:
             errors.append({"invoice": ident, "issue": str(exc)})
     expected = {name for row in rows for name in row["files"].values()}
-    if report["count"] != len(rows) or expected != {p.name for p in (folder/"pairs").glob("*")}:
+    if report.get("count") != len(rows) or expected != {p.name for p in (folder/"pairs").glob("*")}:
         errors.append({"invoice": "—", "issue": "Состав каталога или число счетов отличается от отчёта."})
     try:
         with (folder/"manifest.jsonl").open(encoding="utf-8") as manifest:
@@ -82,10 +137,40 @@ def audit_batch(folder, report, catalog):
                             errors.append({"invoice":row["invoice_number"], "issue":f"ZIP: изменён {name}"})
     except (OSError, ValueError, BadZipFile, KeyError) as exc:
         errors.append({"invoice":"—", "issue":str(exc)})
+    if any(row.get("line_audit_version") != 1 for row in rows):
+        warnings.append("Архивная партия: построчная проверка печатной таблицы не заявлена.")
+    counts = defaultdict(int)
+    for row in rows:
+        counts[row.get("scenario")] += 1
+    coverage = report["coverage"]
+    if "cases" in coverage and dict(counts) != coverage["cases"]:
+        errors.append({"invoice":"—", "issue":"Частоты случаев в отчёте отличаются от манифеста."})
+    for item in coverage.get("missing_combinations", []):
+        warnings.append(f"{item['case']}: отсутствует заданная последовательность {item['visits']}")
+    if all("service_codes_by_visit" in row for row in rows):
+        structures = Counter((row["specialty"],tuple(tuple(v) for v in row["service_codes_by_visit"])) for row in rows)
+        observed = {
+            "specialties": Counter(row["specialty"] for row in rows),
+            "layouts": Counter(row["layout"] for row in rows),
+            "billed_codes": Counter(code for row in rows for visit in row["service_codes_by_visit"] for code in visit),
+            "visits": Counter(str(len(row["service_codes_by_visit"])) for row in rows),
+            "lines": Counter(str(row["line_count"]) for row in rows),
+        }
+        for field, counts_by_value in observed.items():
+            published = {str(k):v for k,v in coverage.get(field,{}).items()}
+            if published != counts_by_value:
+                errors.append({"invoice":"—", "issue":f"Распределение {field} отличается от состава партии."})
+        if "combinations" in coverage:
+            published = {(r["specialty"],tuple(tuple(v) for v in r["visits"])):r["count"]
+                         for r in coverage["combinations"]}
+            if published != structures or coverage.get("unique_structures") != len(structures):
+                errors.append({"invoice":"—", "issue":"Частоты последовательностей визитов не совпадают."})
     matrix = report["coverage"].get("case_matrix", [])
     if not matrix:
         warnings.append("В этом формате отчёта отсутствует матрица случаев.")
     for row in matrix:
+        if row["count"] != counts[row["case"]]:
+            errors.append({"invoice":"—", "issue":f"{row['case']}: неверное число счетов в матрице."})
         if row["selected"] and row["count"] < 2:
             warnings.append(f"{row['case']}: {row['count']} счетов в партии.")
     return {"checked": len(rows), "errors": errors, "warnings": warnings,
@@ -104,12 +189,16 @@ def score_summary_path(path):
     return summary if summary.is_file() else path
 
 
+def selection_digest(refs, metadata):
+    cohort = sorted([(ref["invoice_number"], ref, metadata.get(ref["invoice_number"],{}).get("sha256",{}).get("pdf"))
+                     for ref in refs], key=lambda x:x[0])
+    return hashlib.sha256(json.dumps(cohort, sort_keys=True, default=str).encode()).hexdigest()
+
+
 def save_score(root, model, batch, refs, metadata, report):
     if not model.strip():
         raise ValueError("Введите название модели.")
-    cohort = sorted([(ref["invoice_number"], ref, metadata.get(ref["invoice_number"],{}).get("sha256",{}).get("pdf"))
-                     for ref in refs], key=lambda x:x[0])
-    digest = hashlib.sha256(json.dumps(cohort, sort_keys=True, default=str).encode()).hexdigest()
+    digest = selection_digest(refs, metadata)
     result = dict(model=model.strip(), batch=batch, cohort=digest, at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
                   **report)
     path = root/"evaluations"/(datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S-")+uuid4().hex[:8]+".json")

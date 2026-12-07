@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.1",
+  "scenario_id": "telemetry_series",
+  "billing_rule": "GOAE Stand 01.01.2002",
+  "invoice_number": "RE-9C901988D5-0004",
+  "patient_number": "P-9C901988D5-0004",
+  "issue_date": "2026-02-06",
+  "service_until": "2026-01-28",
+  "payment_due_date": "2026-02-20",
+  "currency": "EUR",
+  "diagnosis": "Zwei telemetrische EKG",
+  "patient": {
+    "salutation": "Frau",
+    "full_name": "Univ.Prof. Rosalie Zimmer, B.Sc.",
+    "birth_date": "1996-11-25",
+    "address": {
+      "street": "Yasmin-Benthin-Weg 639",
+      "postal_code": "79062",
+      "city": "Ahaus",
+      "country": "DE"
+    },
+    "patient_number": "P-9C901988D5-0004",
+    "first_name": "Rosalie",
+    "last_name": "Zimmer",
+    "academic_title": "Univ.Prof. B.Sc.",
+    "insurance_number": null
+  },
+  "provider": {
+    "physician_name": "Dr. Schulz",
+    "specialty": "Kardiologie",
+    "address": {
+      "street": "Alois-Lange-Platz 127",
+      "postal_code": "34380",
+      "city": "Kitzingen",
+      "country": "DE"
+    },
+    "tax_id": null,
+    "lanr": null,
+    "bsnr": null
+  },
+  "bank": {
+    "bank_name": "Anklam Bank",
+    "iban": "DE39152644812855154847",
+    "bic": "ZYKLDEWH"
+  },
+  "service_period_start": "2026-01-14",
+  "service_period_end": "2026-01-28",
+  "line_items": [
+    {
+      "service_date": "2026-01-14",
+      "code": "653",
+      "description": "Elektrokardiographische Untersuchung auf telemetrischem Wege",
+      "encounter_id": "V1",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "14.75",
+      "line_total_eur": "14.75"
+    },
+    {
+      "service_date": "2026-01-28",
+      "code": "653",
+      "description": "Elektrokardiographische Untersuchung auf telemetrischem Wege",
+      "encounter_id": "V2",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "14.75",
+      "line_total_eur": "14.75"
+    }
+  ],
+  "materials": [],
+  "totals": {
+    "services_eur": "29.50",
+    "materials_eur": "0.00",
+    "gross_eur": "29.50",
+    "tax_eur": "0.00"
+  },
+  "notes": "Synthetisches Trainingsdokument."
+}

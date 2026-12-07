@@ -1,0 +1,886 @@
+{
+  "dataset_version": "training-pools-v1",
+  "count": 12,
+  "seed": 123,
+  "balance_specialties": false,
+  "max_visits": 5,
+  "requested_cases": [
+    "rest_ecg_series",
+    "rhythm_stress_followup",
+    "telemetry_series",
+    "resistance_series",
+    "residual_volume",
+    "pleth_spiro_followup",
+    "hearing_emissions",
+    "audiology_series",
+    "impedance_emissions",
+    "colour_tests",
+    "corneal_curve",
+    "twilight_series"
+  ],
+  "planned_cases": [
+    "rest_ecg_series",
+    "rhythm_stress_followup",
+    "telemetry_series",
+    "resistance_series",
+    "residual_volume",
+    "pleth_spiro_followup",
+    "hearing_emissions",
+    "audiology_series",
+    "impedance_emissions",
+    "colour_tests",
+    "corneal_curve",
+    "twilight_series"
+  ],
+  "selected_layouts": [
+    "statement"
+  ],
+  "complex_pathway_invoices": 0,
+  "source": "rule-based",
+  "model": null,
+  "planning_calls": 0,
+  "catalog_version": "goae_diagnostics_v5",
+  "official_snapshot": {
+    "document": "BJNR015220982",
+    "xml_build": "20260915215501",
+    "url": "https://www.gesetze-im-internet.de/go__1982/xml.zip",
+    "sha256": "72ae14b98d883da904b7258f15fe0733a3a1762627a41c26804473e249243ae4"
+  },
+  "period_start": "2026-01-06",
+  "period_end": "2026-02-06",
+  "age_min": 18,
+  "age_max": 90,
+  "coverage": {
+    "cases": {
+      "audiology_series": 1,
+      "pleth_spiro_followup": 1,
+      "colour_tests": 1,
+      "telemetry_series": 1,
+      "resistance_series": 1,
+      "impedance_emissions": 1,
+      "twilight_series": 1,
+      "corneal_curve": 1,
+      "hearing_emissions": 1,
+      "rhythm_stress_followup": 1,
+      "residual_volume": 1,
+      "rest_ecg_series": 1
+    },
+    "missing_combinations": [],
+    "case_matrix": [
+      {
+        "specialty": "Kardiologie",
+        "case": "rhythm_review",
+        "count": 0,
+        "selected": false
+      },
+      {
+        "specialty": "Kardiologie",
+        "case": "rest_stress",
+        "count": 0,
+        "selected": false
+      },
+      {
+        "specialty": "Kardiologie",
+        "case": "telemetry_review",
+        "count": 0,
+        "selected": false
+      },
+      {
+        "specialty": "Pneumologie",
+        "case": "rest_spirometry",
+        "count": 0,
+        "selected": false
+      },
+      {
+        "specialty": "Pneumologie",
+        "case": "oxygen_series",
+        "count": 0,
+        "selected": false
+      },
+      {
+        "specialty": "Pneumologie",
+        "case": "exercise_review",
+        "count": 0,
+        "selected": false
+      },
+      {
+        "specialty": "Hals-Nasen-Ohrenheilkunde",
+        "case": "middle_ear",
+        "count": 0,
+        "selected": false
+      },
+      {
+        "specialty": "Hals-Nasen-Ohrenheilkunde",
+        "case": "vestibular_stages",
+        "count": 0,
+        "selected": false
+      },
+      {
+        "specialty": "Augenheilkunde",
+        "case": "visual_field_review",
+        "count": 0,
+        "selected": false
+      },
+      {
+        "specialty": "Augenheilkunde",
+        "case": "refraction_accommodation",
+        "count": 0,
+        "selected": false
+      },
+      {
+        "specialty": "Kardiologie",
+        "case": "rest_ecg_series",
+        "count": 1,
+        "selected": true
+      },
+      {
+        "specialty": "Kardiologie",
+        "case": "rhythm_stress_followup",
+        "count": 1,
+        "selected": true
+      },
+      {
+        "specialty": "Kardiologie",
+        "case": "telemetry_series",
+        "count": 1,
+        "selected": true
+      },
+      {
+        "specialty": "Pneumologie",
+        "case": "resistance_series",
+        "count": 1,
+        "selected": true
+      },
+      {
+        "specialty": "Pneumologie",
+        "case": "residual_volume",
+        "count": 1,
+        "selected": true
+      },
+      {
+        "specialty": "Pneumologie",
+        "case": "pleth_spiro_followup",
+        "count": 1,
+        "selected": true
+      },
+      {
+        "specialty": "Hals-Nasen-Ohrenheilkunde",
+        "case": "hearing_emissions",
+        "count": 1,
+        "selected": true
+      },
+      {
+        "specialty": "Hals-Nasen-Ohrenheilkunde",
+        "case": "audiology_series",
+        "count": 1,
+        "selected": true
+      },
+      {
+        "specialty": "Hals-Nasen-Ohrenheilkunde",
+        "case": "impedance_emissions",
+        "count": 1,
+        "selected": true
+      },
+      {
+        "specialty": "Augenheilkunde",
+        "case": "colour_tests",
+        "count": 1,
+        "selected": true
+      },
+      {
+        "specialty": "Augenheilkunde",
+        "case": "corneal_curve",
+        "count": 1,
+        "selected": true
+      },
+      {
+        "specialty": "Augenheilkunde",
+        "case": "twilight_series",
+        "count": 1,
+        "selected": true
+      },
+      {
+        "specialty": "Augenheilkunde",
+        "case": "dermatochalasis_bds",
+        "count": 0,
+        "selected": false
+      },
+      {
+        "specialty": "Augenheilkunde",
+        "case": "entropium",
+        "count": 0,
+        "selected": false
+      },
+      {
+        "specialty": "Augenheilkunde",
+        "case": "ptosis_bds",
+        "count": 0,
+        "selected": false
+      }
+    ],
+    "combinations": [
+      {
+        "specialty": "Hals-Nasen-Ohrenheilkunde",
+        "visits": [
+          [
+            "1401"
+          ],
+          [
+            "1401"
+          ],
+          [
+            "1401"
+          ]
+        ],
+        "count": 1
+      },
+      {
+        "specialty": "Pneumologie",
+        "visits": [
+          [
+            "610"
+          ],
+          [
+            "605"
+          ],
+          [
+            "605"
+          ]
+        ],
+        "count": 1
+      },
+      {
+        "specialty": "Augenheilkunde",
+        "visits": [
+          [
+            "1",
+            "1228"
+          ],
+          [
+            "1229"
+          ]
+        ],
+        "count": 1
+      },
+      {
+        "specialty": "Kardiologie",
+        "visits": [
+          [
+            "653"
+          ],
+          [
+            "653"
+          ]
+        ],
+        "count": 1
+      },
+      {
+        "specialty": "Pneumologie",
+        "visits": [
+          [
+            "1",
+            "603"
+          ],
+          [
+            "603"
+          ]
+        ],
+        "count": 1
+      },
+      {
+        "specialty": "Hals-Nasen-Ohrenheilkunde",
+        "visits": [
+          [
+            "1409"
+          ],
+          [
+            "1407"
+          ],
+          [
+            "1409"
+          ]
+        ],
+        "count": 1
+      },
+      {
+        "specialty": "Augenheilkunde",
+        "visits": [
+          [
+            "1",
+            "1234"
+          ],
+          [
+            "1235"
+          ],
+          [
+            "1236"
+          ],
+          [
+            "1234"
+          ],
+          [
+            "1235"
+          ]
+        ],
+        "count": 1
+      },
+      {
+        "specialty": "Augenheilkunde",
+        "visits": [
+          [
+            "1204"
+          ],
+          [
+            "1204"
+          ]
+        ],
+        "count": 1
+      },
+      {
+        "specialty": "Hals-Nasen-Ohrenheilkunde",
+        "visits": [
+          [
+            "1",
+            "1400"
+          ],
+          [
+            "1409"
+          ]
+        ],
+        "count": 1
+      },
+      {
+        "specialty": "Kardiologie",
+        "visits": [
+          [
+            "1",
+            "650"
+          ],
+          [
+            "652"
+          ],
+          [
+            "650"
+          ]
+        ],
+        "count": 1
+      },
+      {
+        "specialty": "Pneumologie",
+        "visits": [
+          [
+            "1",
+            "607"
+          ]
+        ],
+        "count": 1
+      },
+      {
+        "specialty": "Kardiologie",
+        "visits": [
+          [
+            "651"
+          ],
+          [
+            "651"
+          ],
+          [
+            "651"
+          ]
+        ],
+        "count": 1
+      }
+    ],
+    "unique_structures": 12,
+    "repeated_structures": 0,
+    "largest_structure_count": 1,
+    "largest_structure_share": 0.08333333333333333,
+    "unique_compositions_ignoring_visit_order": 12,
+    "largest_composition_share_ignoring_visit_order": 0.08333333333333333,
+    "layouts": {
+      "statement": 12
+    },
+    "visits": {
+      "3": 5,
+      "2": 5,
+      "5": 1,
+      "1": 1
+    },
+    "lines": {
+      "3": 7,
+      "2": 3,
+      "6": 1,
+      "4": 1
+    },
+    "specialties": {
+      "Hals-Nasen-Ohrenheilkunde": 3,
+      "Pneumologie": 3,
+      "Augenheilkunde": 3,
+      "Kardiologie": 3
+    },
+    "billed_codes": {
+      "1401": 3,
+      "610": 1,
+      "605": 2,
+      "1": 6,
+      "1228": 1,
+      "1229": 1,
+      "653": 2,
+      "603": 2,
+      "1409": 3,
+      "1407": 1,
+      "1234": 2,
+      "1235": 2,
+      "1236": 1,
+      "1204": 2,
+      "1400": 1,
+      "650": 2,
+      "652": 1,
+      "607": 1,
+      "651": 3
+    },
+    "layout_and_visit_count": [
+      {
+        "layout": "statement",
+        "visits": 1,
+        "consultation": true,
+        "count": 1
+      },
+      {
+        "layout": "statement",
+        "visits": 2,
+        "consultation": false,
+        "count": 2
+      },
+      {
+        "layout": "statement",
+        "visits": 2,
+        "consultation": true,
+        "count": 3
+      },
+      {
+        "layout": "statement",
+        "visits": 3,
+        "consultation": false,
+        "count": 4
+      },
+      {
+        "layout": "statement",
+        "visits": 3,
+        "consultation": true,
+        "count": 1
+      },
+      {
+        "layout": "statement",
+        "visits": 5,
+        "consultation": true,
+        "count": 1
+      }
+    ]
+  },
+  "composition_scope": "Configured diagnostic visits and, when selected, configured ophthalmic pathways.",
+  "structure_definition": "Specialty and ordered visits, each with its billed service codes.",
+  "invoices": [
+    {
+      "invoice_number": "RE-9C901988D5-0001",
+      "specialty": "Hals-Nasen-Ohrenheilkunde",
+      "layout": "statement",
+      "line_audit_version": 1,
+      "primary_codes_by_visit": [
+        "1401",
+        "1401",
+        "1401"
+      ],
+      "consultation": false,
+      "service_codes_by_visit": [
+        [
+          "1401"
+        ],
+        [
+          "1401"
+        ],
+        [
+          "1401"
+        ]
+      ],
+      "scenario": "audiology_series",
+      "line_count": 3,
+      "files": {
+        "pdf": "RE-9C901988D5-0001.pdf",
+        "json": "RE-9C901988D5-0001.json"
+      },
+      "sha256": {
+        "pdf": "9795b6eae72b34a366a28bf370a2f893bbfbc3fc087840240127e03bcde39c07",
+        "json": "3bc1feb04339cebc4d82c2956266a9c66344fe46a2e2f45482503e0af5b79266"
+      }
+    },
+    {
+      "invoice_number": "RE-9C901988D5-0002",
+      "specialty": "Pneumologie",
+      "layout": "statement",
+      "line_audit_version": 1,
+      "primary_codes_by_visit": [
+        "610",
+        "605",
+        "605"
+      ],
+      "consultation": false,
+      "service_codes_by_visit": [
+        [
+          "610"
+        ],
+        [
+          "605"
+        ],
+        [
+          "605"
+        ]
+      ],
+      "scenario": "pleth_spiro_followup",
+      "line_count": 3,
+      "files": {
+        "pdf": "RE-9C901988D5-0002.pdf",
+        "json": "RE-9C901988D5-0002.json"
+      },
+      "sha256": {
+        "pdf": "b082309d17c95644711675c10c59c50789db1c63a72ef264f2a24d70afd9f992",
+        "json": "0013a92a612ed5004847a10388f623b937ff92a3d5d951a46c5bb2fdf5672db5"
+      }
+    },
+    {
+      "invoice_number": "RE-9C901988D5-0003",
+      "specialty": "Augenheilkunde",
+      "layout": "statement",
+      "line_audit_version": 1,
+      "primary_codes_by_visit": [
+        "1228",
+        "1229"
+      ],
+      "consultation": true,
+      "service_codes_by_visit": [
+        [
+          "1",
+          "1228"
+        ],
+        [
+          "1229"
+        ]
+      ],
+      "scenario": "colour_tests",
+      "line_count": 3,
+      "files": {
+        "pdf": "RE-9C901988D5-0003.pdf",
+        "json": "RE-9C901988D5-0003.json"
+      },
+      "sha256": {
+        "pdf": "6fb0a4e9bcc850a6a86555fbb6d0817737d158ca7b800bcd15c4ab70d44ef5d5",
+        "json": "45f1f73ee11b3a76807cd59542ea1c59aeba637c032c670e2add9c146ba6fdc7"
+      }
+    },
+    {
+      "invoice_number": "RE-9C901988D5-0004",
+      "specialty": "Kardiologie",
+      "layout": "statement",
+      "line_audit_version": 1,
+      "primary_codes_by_visit": [
+        "653",
+        "653"
+      ],
+      "consultation": false,
+      "service_codes_by_visit": [
+        [
+          "653"
+        ],
+        [
+          "653"
+        ]
+      ],
+      "scenario": "telemetry_series",
+      "line_count": 2,
+      "files": {
+        "pdf": "RE-9C901988D5-0004.pdf",
+        "json": "RE-9C901988D5-0004.json"
+      },
+      "sha256": {
+        "pdf": "2f2d70ce6afd42ff21891abf6432652171624042db3e89855ec426c226b090f0",
+        "json": "deaf76604c8f604cbfbceb4d1f32fe15df3b8762fc6c741cb760ca89062f0fe2"
+      }
+    },
+    {
+      "invoice_number": "RE-9C901988D5-0005",
+      "specialty": "Pneumologie",
+      "layout": "statement",
+      "line_audit_version": 1,
+      "primary_codes_by_visit": [
+        "603",
+        "603"
+      ],
+      "consultation": true,
+      "service_codes_by_visit": [
+        [
+          "1",
+          "603"
+        ],
+        [
+          "603"
+        ]
+      ],
+      "scenario": "resistance_series",
+      "line_count": 3,
+      "files": {
+        "pdf": "RE-9C901988D5-0005.pdf",
+        "json": "RE-9C901988D5-0005.json"
+      },
+      "sha256": {
+        "pdf": "652476c959c3645c59983f610fc7ded42d825c1de6c31d4e104bb01a53c886ff",
+        "json": "993a62e76ffd3183bf1306317011447188f5bd18a980fd37692cf178b5d497f8"
+      }
+    },
+    {
+      "invoice_number": "RE-9C901988D5-0006",
+      "specialty": "Hals-Nasen-Ohrenheilkunde",
+      "layout": "statement",
+      "line_audit_version": 1,
+      "primary_codes_by_visit": [
+        "1409",
+        "1407",
+        "1409"
+      ],
+      "consultation": false,
+      "service_codes_by_visit": [
+        [
+          "1409"
+        ],
+        [
+          "1407"
+        ],
+        [
+          "1409"
+        ]
+      ],
+      "scenario": "impedance_emissions",
+      "line_count": 3,
+      "files": {
+        "pdf": "RE-9C901988D5-0006.pdf",
+        "json": "RE-9C901988D5-0006.json"
+      },
+      "sha256": {
+        "pdf": "de88810291e56094d047b9c0d4a15de523dae6c2447e216118d9390a4a1ef34c",
+        "json": "05a45ca3dac596611f61b92f23ea778f5a25cbb50e05a174161f5cf7b7511108"
+      }
+    },
+    {
+      "invoice_number": "RE-9C901988D5-0007",
+      "specialty": "Augenheilkunde",
+      "layout": "statement",
+      "line_audit_version": 1,
+      "primary_codes_by_visit": [
+        "1234",
+        "1235",
+        "1236",
+        "1234",
+        "1235"
+      ],
+      "consultation": true,
+      "service_codes_by_visit": [
+        [
+          "1",
+          "1234"
+        ],
+        [
+          "1235"
+        ],
+        [
+          "1236"
+        ],
+        [
+          "1234"
+        ],
+        [
+          "1235"
+        ]
+      ],
+      "scenario": "twilight_series",
+      "line_count": 6,
+      "files": {
+        "pdf": "RE-9C901988D5-0007.pdf",
+        "json": "RE-9C901988D5-0007.json"
+      },
+      "sha256": {
+        "pdf": "a0d8299fe7b1bdce76cc57f0a618d01ca2447f0aa39f3ab6a7f0f38716f1d45e",
+        "json": "decb20b9e9ae47e9e5137c84d4e44d6d2fd89ac03fef198e320a08b14ab49a82"
+      }
+    },
+    {
+      "invoice_number": "RE-9C901988D5-0008",
+      "specialty": "Augenheilkunde",
+      "layout": "statement",
+      "line_audit_version": 1,
+      "primary_codes_by_visit": [
+        "1204",
+        "1204"
+      ],
+      "consultation": false,
+      "service_codes_by_visit": [
+        [
+          "1204"
+        ],
+        [
+          "1204"
+        ]
+      ],
+      "scenario": "corneal_curve",
+      "line_count": 2,
+      "files": {
+        "pdf": "RE-9C901988D5-0008.pdf",
+        "json": "RE-9C901988D5-0008.json"
+      },
+      "sha256": {
+        "pdf": "e98292a647231044b76d5043293fe37c443765c7f66f5e3b84d311be2abe719b",
+        "json": "d76f21f5d84f487a0282a835ec69528a71ea8d48139e9ec8c178f9d82186bdb8"
+      }
+    },
+    {
+      "invoice_number": "RE-9C901988D5-0009",
+      "specialty": "Hals-Nasen-Ohrenheilkunde",
+      "layout": "statement",
+      "line_audit_version": 1,
+      "primary_codes_by_visit": [
+        "1400",
+        "1409"
+      ],
+      "consultation": true,
+      "service_codes_by_visit": [
+        [
+          "1",
+          "1400"
+        ],
+        [
+          "1409"
+        ]
+      ],
+      "scenario": "hearing_emissions",
+      "line_count": 3,
+      "files": {
+        "pdf": "RE-9C901988D5-0009.pdf",
+        "json": "RE-9C901988D5-0009.json"
+      },
+      "sha256": {
+        "pdf": "3ed3666e99d9c0e1487b8b747503dd8f32d65b35d73dc46cd7e1331f1457769b",
+        "json": "606071ac4ae1dc55e88ded9a1a8878211ed9a622ddb36c9d47a5979faad31a9a"
+      }
+    },
+    {
+      "invoice_number": "RE-9C901988D5-000A",
+      "specialty": "Kardiologie",
+      "layout": "statement",
+      "line_audit_version": 1,
+      "primary_codes_by_visit": [
+        "650",
+        "652",
+        "650"
+      ],
+      "consultation": true,
+      "service_codes_by_visit": [
+        [
+          "1",
+          "650"
+        ],
+        [
+          "652"
+        ],
+        [
+          "650"
+        ]
+      ],
+      "scenario": "rhythm_stress_followup",
+      "line_count": 4,
+      "files": {
+        "pdf": "RE-9C901988D5-000A.pdf",
+        "json": "RE-9C901988D5-000A.json"
+      },
+      "sha256": {
+        "pdf": "e0bd9133ff648dc9883def57bdc99698092aab3898e2aa01071ce96b159e5b07",
+        "json": "3862bcd42d9ba641ffa6db06dfb8b7e7d3f60b475c647c2a1f222f8c387a7455"
+      }
+    },
+    {
+      "invoice_number": "RE-9C901988D5-000B",
+      "specialty": "Pneumologie",
+      "layout": "statement",
+      "line_audit_version": 1,
+      "primary_codes_by_visit": [
+        "607"
+      ],
+      "consultation": true,
+      "service_codes_by_visit": [
+        [
+          "1",
+          "607"
+        ]
+      ],
+      "scenario": "residual_volume",
+      "line_count": 2,
+      "files": {
+        "pdf": "RE-9C901988D5-000B.pdf",
+        "json": "RE-9C901988D5-000B.json"
+      },
+      "sha256": {
+        "pdf": "5f307e3610c1ce3db6331c29ce00180fe785bb1b89ff6fc65edaca9550e96061",
+        "json": "e4f5c927f93537ff99260f549959c9a1d7a548f9c6b94719d0ca576c0f1f3a58"
+      }
+    },
+    {
+      "invoice_number": "RE-9C901988D5-000C",
+      "specialty": "Kardiologie",
+      "layout": "statement",
+      "line_audit_version": 1,
+      "primary_codes_by_visit": [
+        "651",
+        "651",
+        "651"
+      ],
+      "consultation": false,
+      "service_codes_by_visit": [
+        [
+          "651"
+        ],
+        [
+          "651"
+        ],
+        [
+          "651"
+        ]
+      ],
+      "scenario": "rest_ecg_series",
+      "line_count": 3,
+      "files": {
+        "pdf": "RE-9C901988D5-000C.pdf",
+        "json": "RE-9C901988D5-000C.json"
+      },
+      "sha256": {
+        "pdf": "ae730bdc81a61cb77a2dc66b74d8c0f8d23ff65ce4752838f4802a7ef89cbc64",
+        "json": "84dcabb114e0000fad52533f65483e6c0e80d57aa8e1b0261fbe5144ae84f4b0"
+      }
+    }
+  ],
+  "quality": {
+    "checked": 12,
+    "errors": [],
+    "warnings": [
+      "rest_ecg_series: 1 счетов в партии.",
+      "rhythm_stress_followup: 1 счетов в партии.",
+      "telemetry_series: 1 счетов в партии.",
+      "resistance_series: 1 счетов в партии.",
+      "residual_volume: 1 счетов в партии.",
+      "pleth_spiro_followup: 1 счетов в партии.",
+      "hearing_emissions: 1 счетов в партии.",
+      "audiology_series: 1 счетов в партии.",
+      "impedance_emissions: 1 счетов в партии.",
+      "colour_tests: 1 счетов в партии.",
+      "corneal_curve: 1 счетов в партии.",
+      "twilight_series: 1 счетов в партии."
+    ],
+    "at": "2026-12-07T12:12:27+00:00"
+  }
+}

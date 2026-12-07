@@ -104,7 +104,7 @@ def _composition_scenario(specialty: str, codes: dict[str, str]) -> DemoScenario
     )
 
 
-def _compose(scenario, codes, consultation, start, end, rng, catalog, age_min, age_max, fake, days=None):
+def _compose(scenario, codes, consultation, start, end, rng, catalog, age_min, age_max, fake, days=None, visits=None):
     if days is not None:
         shift = rng.randrange((end-start).days - max(days) + 1)
         offsets = [day + shift for day in days]
@@ -112,7 +112,11 @@ def _compose(scenario, codes, consultation, start, end, rng, catalog, age_min, a
         offsets = sorted(rng.sample(range((end - start).days + 1), len(codes)))
     events = [TreatmentEvent(day_offset=day, encounter_id=f"V{slot}", code=code)
               for slot, (day, code) in enumerate(zip(offsets, codes), start=1)]
-    if consultation:
+    if visits:
+        events = [TreatmentEvent(day_offset=day, encounter_id=f"V{slot}", code=line["code"],
+                                 factor=Decimal(line["factor"]))
+                  for slot,(day,visit) in enumerate(zip(offsets,visits),1) for line in visit["services"]]
+    elif consultation:
         events.append(TreatmentEvent(day_offset=offsets[0], encounter_id="V1", code="1",
                                      factor=rng.choice((Decimal("1.0"), Decimal("1.8"), Decimal("2.3")))))
     plan = CasePlan(
@@ -238,7 +242,7 @@ def run_training_dataset(
                     if case_id:
                         scenario = replace(scenario, id=case_id, label=profile['label'])
                     invoice = _compose(scenario, codes, consultation, period_start, period_end,
-                                       invoice_rng, catalog, age_min, age_max, fake, profile.get('days'))
+                                       invoice_rng, catalog, age_min, age_max, fake, profile.get('days'), profile.get('visits'))
                 case_counts[invoice.scenario_id] += 1
                 visits = {}
                 for line in invoice.line_items:
@@ -265,6 +269,7 @@ def run_training_dataset(
                     archive.writestr(info, blob)
                 record = {
                     "invoice_number": invoice.invoice_number, "specialty": specialty, "layout": layout,
+                    "line_audit_version": 1,
                     "primary_codes_by_visit": None if use_pathway else list(codes), "consultation": consultation,
                     "service_codes_by_visit": list(visits.values()), "scenario": invoice.scenario_id,
                     "line_count": len(invoice.line_items), "files": filenames,
@@ -283,8 +288,18 @@ def run_training_dataset(
                 table_counts[layout, visit_count, consultation] += 1
                 if progress and ((index + 1) % 25 == 0 or index + 1 == count):
                     progress(index + 1, count)
+        missing = []
+        for key in case_ids or []:
+            profile = profiles[key]
+            if profile.get("surgery"):
+                continue  # Variable surgical combinations have no fixed target sequence.
+            visits = tuple(tuple(sorted(("1",code))) if i == 0 and profile["consult"] else (code,)
+                           for i,code in enumerate(profile["codes"]))
+            if (profile["specialty"],visits) not in structure_counts:
+                missing.append({"case": key, "visits": visits})
         coverage = {
             "cases": dict(case_counts),
+            "missing_combinations": missing,
             "case_matrix": [{"specialty": p["specialty"], "case": k, "count": case_counts[k],
                              "selected": k in (case_ids or [])} for k,p in profiles.items()] +
                            [{"specialty": name, "case": s.id, "count": case_counts[s.id], "selected": True}

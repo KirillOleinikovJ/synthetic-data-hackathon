@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.1",
+  "scenario_id": "corneal_curve",
+  "billing_rule": "GOAE Stand 01.01.2002",
+  "invoice_number": "RE-9C901988D5-0008",
+  "patient_number": "P-9C901988D5-0008",
+  "issue_date": "2026-02-06",
+  "service_until": "2026-01-20",
+  "payment_due_date": "2026-02-20",
+  "currency": "EUR",
+  "diagnosis": "Wiederholte Hornhautradienmessung",
+  "patient": {
+    "salutation": "Herr",
+    "full_name": "Dipl.-Ing. David Mülichen, B.A.",
+    "birth_date": "1952-03-16",
+    "address": {
+      "street": "Carmelo-Süßebier-Weg 63",
+      "postal_code": "63671",
+      "city": "Weißenfels",
+      "country": "DE"
+    },
+    "patient_number": "P-9C901988D5-0008",
+    "first_name": "David",
+    "last_name": "Mülichen",
+    "academic_title": "Dipl.-Ing. B.A.",
+    "insurance_number": null
+  },
+  "provider": {
+    "physician_name": "Dr. Bonbach",
+    "specialty": "Augenheilkunde",
+    "address": {
+      "street": "Reichmannplatz 79",
+      "postal_code": "12869",
+      "city": "Mettmann",
+      "country": "DE"
+    },
+    "tax_id": null,
+    "lanr": null,
+    "bsnr": null
+  },
+  "bank": {
+    "bank_name": "Düren Bank",
+    "iban": "DE88250043145140079483",
+    "bic": "IESFDEPE6RC"
+  },
+  "service_period_start": "2026-01-06",
+  "service_period_end": "2026-01-20",
+  "line_items": [
+    {
+      "service_date": "2026-01-06",
+      "code": "1204",
+      "description": "Messung der Hornhautkrümmungsradien",
+      "encounter_id": "V1",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "2.62",
+      "line_total_eur": "2.62"
+    },
+    {
+      "service_date": "2026-01-20",
+      "code": "1204",
+      "description": "Messung der Hornhautkrümmungsradien",
+      "encounter_id": "V2",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "2.62",
+      "line_total_eur": "2.62"
+    }
+  ],
+  "materials": [],
+  "totals": {
+    "services_eur": "5.24",
+    "materials_eur": "0.00",
+    "gross_eur": "5.24",
+    "tax_eur": "0.00"
+  },
+  "notes": "Synthetisches Trainingsdokument."
+}

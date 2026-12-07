@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.1",
+  "scenario_id": "rhythm_stress_followup",
+  "billing_rule": "GOAE Stand 01.01.2002",
+  "invoice_number": "RE-9C901988D5-000A",
+  "patient_number": "P-9C901988D5-000A",
+  "issue_date": "2026-02-06",
+  "service_until": "2026-01-29",
+  "payment_due_date": "2026-02-20",
+  "currency": "EUR",
+  "diagnosis": "Rhythmusaufzeichnungen und Belastungs-EKG",
+  "patient": {
+    "salutation": "Frau",
+    "full_name": "Erdmute Koch II",
+    "birth_date": "1972-06-07",
+    "address": {
+      "street": "Alicja-Flantz-Gasse 99/46",
+      "postal_code": "04222",
+      "city": "Havelberg",
+      "country": "DE"
+    },
+    "patient_number": "P-9C901988D5-000A",
+    "first_name": "Erdmute Koch",
+    "last_name": "II",
+    "academic_title": "",
+    "insurance_number": null
+  },
+  "provider": {
+    "physician_name": "Dr. Blümel",
+    "specialty": "Kardiologie",
+    "address": {
+      "street": "Nicolai-Heinrich-Ring 5",
+      "postal_code": "83833",
+      "city": "Tübingen",
+      "country": "DE"
+    },
+    "tax_id": null,
+    "lanr": null,
+    "bsnr": null
+  },
+  "bank": {
+    "bank_name": "Hechingen Bank",
+    "iban": "DE64114550379258692750",
+    "bic": "UVJRDEPHE3T"
+  },
+  "service_period_start": "2026-01-08",
+  "service_period_end": "2026-01-29",
+  "line_items": [
+    {
+      "service_date": "2026-01-08",
+      "code": "1",
+      "description": "Beratung, auch mittels Fernsprecher",
+      "encounter_id": "V1",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "4.66",
+      "line_total_eur": "4.66"
+    },
+    {
+      "service_date": "2026-01-08",
+      "code": "650",
+      "description": "Elektrokardiographische Untersuchung zur Feststellung einer Rhythmusstörung und/oder zur Verlaufskontrolle - gegebenenfalls als Notfall-EKG -",
+      "encounter_id": "V1",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "8.86",
+      "line_total_eur": "8.86"
+    },
+    {
+      "service_date": "2026-01-15",
+      "code": "652",
+      "description": "Elektrokardiographische Untersuchung unter fortschreibender Registrierung (mindestens neun Ableitungen) in Ruhe und bei physikalisch definierter und reproduzierbarer Belastung (Ergometrie) - gegebenenfalls auch Belastungsänderung -",
+      "encounter_id": "V2",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "25.94",
+      "line_total_eur": "25.94"
+    },
+    {
+      "service_date": "2026-01-29",
+      "code": "650",
+      "description": "Elektrokardiographische Untersuchung zur Feststellung einer Rhythmusstörung und/oder zur Verlaufskontrolle - gegebenenfalls als Notfall-EKG -",
+      "encounter_id": "V3",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "8.86",
+      "line_total_eur": "8.86"
+    }
+  ],
+  "materials": [],
+  "totals": {
+    "services_eur": "48.32",
+    "materials_eur": "0.00",
+    "gross_eur": "48.32",
+    "tax_eur": "0.00"
+  },
+  "notes": "Synthetisches Trainingsdokument."
+}

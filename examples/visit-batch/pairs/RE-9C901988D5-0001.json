@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.1",
+  "scenario_id": "audiology_series",
+  "billing_rule": "GOAE Stand 01.01.2002",
+  "invoice_number": "RE-9C901988D5-0001",
+  "patient_number": "P-9C901988D5-0001",
+  "issue_date": "2026-02-06",
+  "service_until": "2026-02-02",
+  "payment_due_date": "2026-02-20",
+  "currency": "EUR",
+  "diagnosis": "Serielle einfache Hoerpruefungen",
+  "patient": {
+    "salutation": "Herr",
+    "full_name": "Marcel Rose",
+    "birth_date": "1978-11-19",
+    "address": {
+      "street": "Gorlitzstr. 7/8",
+      "postal_code": "28417",
+      "city": "Peine",
+      "country": "DE"
+    },
+    "patient_number": "P-9C901988D5-0001",
+    "first_name": "Marcel",
+    "last_name": "Rose",
+    "academic_title": "",
+    "insurance_number": null
+  },
+  "provider": {
+    "physician_name": "Dr. Oestrovsky",
+    "specialty": "Hals-Nasen-Ohrenheilkunde",
+    "address": {
+      "street": "Wähnerstraße 96/95",
+      "postal_code": "13070",
+      "city": "Jena",
+      "country": "DE"
+    },
+    "tax_id": null,
+    "lanr": null,
+    "bsnr": null
+  },
+  "bank": {
+    "bank_name": "Dessau Bank",
+    "iban": "DE56170706660608909853",
+    "bic": "MRGNDE395C8"
+  },
+  "service_period_start": "2026-01-19",
+  "service_period_end": "2026-02-02",
+  "line_items": [
+    {
+      "service_date": "2026-01-19",
+      "code": "1401",
+      "description": "Hörprüfung mittels einfacher audiologischer Testverfahren (mindestens fünf Frequenzen)",
+      "encounter_id": "V1",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "3.50",
+      "line_total_eur": "3.50"
+    },
+    {
+      "service_date": "2026-01-24",
+      "code": "1401",
+      "description": "Hörprüfung mittels einfacher audiologischer Testverfahren (mindestens fünf Frequenzen)",
+      "encounter_id": "V2",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "3.50",
+      "line_total_eur": "3.50"
+    },
+    {
+      "service_date": "2026-02-02",
+      "code": "1401",
+      "description": "Hörprüfung mittels einfacher audiologischer Testverfahren (mindestens fünf Frequenzen)",
+      "encounter_id": "V3",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "3.50",
+      "line_total_eur": "3.50"
+    }
+  ],
+  "materials": [],
+  "totals": {
+    "services_eur": "10.50",
+    "materials_eur": "0.00",
+    "gross_eur": "10.50",
+    "tax_eur": "0.00"
+  },
+  "notes": "Synthetisches Trainingsdokument."
+}

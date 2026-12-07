@@ -1,0 +1,16 @@
+{
+  "case_ids": [
+    "rest_ecg_series",
+    "rhythm_stress_followup",
+    "telemetry_series",
+    "resistance_series",
+    "residual_volume",
+    "pleth_spiro_followup",
+    "hearing_emissions",
+    "audiology_series",
+    "impedance_emissions",
+    "colour_tests",
+    "corneal_curve",
+    "twilight_series"
+  ]
+}
