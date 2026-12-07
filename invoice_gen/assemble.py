@@ -55,6 +55,7 @@ def assemble_invoice(
     seed: int | None,
     mode: str,
     stable_ids: bool = False,
+    fake: Faker | None = None,
     returning_patient: Patient | None = None,
     check_results: dict[str, list[str]] | None = None,
 ) -> Invoice:
@@ -69,7 +70,8 @@ def assemble_invoice(
     bilateral = plan.laterality == "both"
     issue_date = period_end
     rng = Random(seed)
-    fake = Faker("de_DE")
+    if fake is None:
+        fake = Faker("de_DE")
     if seed is not None:
         fake.seed_instance(seed)
 

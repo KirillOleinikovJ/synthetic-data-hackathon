@@ -2,6 +2,28 @@
 
 Generate synthetic German private invoices (GOÄ) for outpatient diagnostics, ophthalmic surgery and selected linked patient groups. Each invoice is exported as JSON and PDF from the same record.
 
+## Демонстрация и рабочий цикл
+
+Запустите `start_studio.bat` или выполните из папки проекта:
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.port 8764
+```
+
+1. **Основной генератор** показывает историю локальных партий. Для первого запуска оставьте «Быстрый пример» и «Демонстрация» (24 счёта). Пресет «Оценка» задаёт 120 счетов для повторных примеров по тем же профилям. При необходимости измените число, специальности, случаи, макеты, максимум визитов, период и seed. При сокращении периода список доступных случаев обновляется.
+2. **Библиотека случаев** показывает идентификатор, специальность, дни и доступные коды. К существующим диагностическим пулам и хирургическим маршрутам добавлены десять именованных профилей в четырёх уже поддерживаемых специальностях. В кардиологии это контроль ритма, ЭКГ в покое с отдельной нагрузочной пробой, телеметрическая регистрация и ЭКГ в покое. В пульмонологии — спирография с консультацией, серия оксиметрий и нагрузочное исследование с контролем. В ЛОР — повторная импедансометрия и два этапа вестибулярной диагностики. В офтальмологии — повторная периметрия и рефракция с исследованием аккомодации. Три существующих хирургических маршрута доступны там же. Материалы остаются отдельным массивом JSON.
+3. **Сгенерировать счета** создаёт PDF, JSON, манифест и ZIP. В «Разнообразии набора» показаны частоты случаев и последовательностей услуг. Пресеты с именованными профилями намеренно повторяют случаи; для исследования гораздо большего числа последовательностей выберите «Свободные комбинации». Сравнивайте число уникальных структур с размером партии.
+4. **Партии и качество** открывает сохранённый результат. Для каждой новой партии программа читает PDF, сверяет номер и итог, валидирует JSON, суммы, коды, визиты, уникальность идентификаторов, манифест и содержимое ZIP. «Проверить файлы партии» повторяет проверку с диска; результат с датой хранится рядом с исходным отчётом. Низкое покрытие отображается как предупреждение. В **Документах** выберите партию и номер счёта, чтобы открыть PDF рядом с эталоном и скачать файлы.
+5. **Оценка строк счёта** поддерживает сохранённую партию, загруженные эталоны и готовый пример Qwen. Выберите документы, загрузите предсказания, задайте допуск суммы. Сравните PDF, эталон и ответ, отфильтруйте ошибки по случаю, специальности, макету или полю. Введите название модели и нажмите «Сохранить оценку». В **Истории оценок** выберите несколько запусков. По умолчанию сравнение ограничено одинаковыми эталонами, отпечатками PDF (если известны) и параметрами оценки. Снимите ограничение для просмотра результатов разных партий и сценариев.
+
+В режиме именованных профилей Gemini или Ollama выбирает подходящие случаи из разрешённого списка. Python проверяет ответ, создаёт визиты и рассчитывает суммы. Дни и сочетания в новых профилях — синтетические параметры для задач извлечения данных. Частоты не описывают медицинскую практику. Оценка извлечения на этих документах не измеряет качество на реальных счетах.
+
+Пример воспроизводимой партии из двух случаев с двумя макетами:
+
+```powershell
+.\.venv\Scripts\python.exe generate_invoice.py --training-dataset --count 12 --cases rhythm_review oxygen_series --layouts letter statement --seed 42
+```
+
 ## Install
 
 PowerShell on this machine blocks `Activate.ps1`. Run these commands from the project directory:
@@ -19,7 +41,7 @@ Copy `.env.example` to `.env` and set:
 - `OPENAI_MODEL` (a model that supports structured outputs)
 - `OPENAI_BASE_URL` only if you use an OpenAI-compatible endpoint
 
-`.env` is gitignored. Without those two variables the interface offers only **Rule-based demo**. A failed LLM call is not replaced by that demo.
+`.env` is gitignored. The offline generator works without an API key. Gemini and Ollama have separate settings. A failed LLM call is not replaced by that demo.
 
 ## Run
 
@@ -67,6 +89,131 @@ A rule-based invoice run supports up to 100 cases. Fixed cohorts support 50 pati
 ```
 
 Tests mock the API. A live call happens only when you run `--mode llm` with a key.
+
+## Training datasets
+
+### Оценка строк счёта
+
+Откройте **Рабочий раздел → Оценка строк счёта → Пример Qwen**.
+Один реальный ответ локальной Qwen2.5:3B лежит в
+`examples/line_evaluation/prediction.json`. Модели передавался только текст
+синтетического `invoice.pdf`, извлечённый pypdf, и инструкция извлечь пять
+полей каждой строки в печатном порядке с цифровым кодом в виде строки.
+Параметры Ollama: JSON, temperature 0, seed 42. Эталон хранится в
+`invoice.json`. Это одиночная демонстрация оценки цифрового PDF.
+
+Чтобы проверить другую модель, загрузите исходный JSON генератора и JSON
+предсказаний либо выберите счета из последнего набора. Привязка идёт по
+`invoice_number`. В наборе `manifest.jsonl` содержит имена соответствующих PDF
+и JSON в `pairs/`, а также макет. При ручной загрузке манифест и PDF
+необязательны. Для нескольких предсказаний используйте объект
+`{"invoices": [ ... ]}`, где каждый элемент имеет структуру примера.
+Отсутствующий в предсказаниях эталонный счёт считается полностью пропущенным.
+Для явного пустого ответа передавайте `line_items: []` с номером счёта.
+
+Пять обязательных полей строки повторяют схему генератора:
+`service_date`, `code`, `quantity`, `factor`, `line_total_eur`.
+Допустимы даты YYYY-MM-DD и DD.MM.YYYY, десятичные числа с точкой или
+запятой. Код — строка цифр; ведущие нули сохраняются. Допуск в евро
+применяется только к сумме строки, включительно; по умолчанию он равен нулю.
+Дополнительные `page` и `row_number` — положительные целые с единицы.
+Если указаны номера строк, они нужны для всех строк документа; при указании
+страниц упорядочивание идёт по паре (страница, строка). Иначе используется
+порядок массива. Идентификаторы визитов и предоставленные координаты строк
+сохраняются в отчёте. Эталон не содержит номеров страниц.
+
+Сопоставление сохраняет порядок и минимизирует стоимость по пяти полям
+динамическим программированием: 2 за неверное поле, 5 за пропуск или лишнюю
+строку, 11 за пару без единого совпадения. При равной стоимости сначала
+выбирается пара, затем пропуск, затем лишняя строка. Одинаковые коды не
+схлопываются. Полностью одинаковые строки без отдельного идентификатора
+различаются только положением.
+
+Code precision/recall/F1 используют пересечение **мультимножеств** кодов
+внутри каждого счёта и суммирование по набору. Для точности поля и доли
+полных совпадений знаменатель — все позиции выравнивания, включая пропуски
+и лишние строки. Метрика целого счёта требует полного совпадения всех
+пяти полей и количества строк. Материалы сохраняются как контекст и
+оцениваются отдельно от услуг только в будущих версиях. Неопределённые
+доли записываются как null. Отчёт содержит ошибки и позиции строк, макет,
+сценарий и специальность. Суммарная оценка не меняется при фильтрации таблицы.
+
+```powershell
+python -m invoice_gen.line_evaluation --reference examples/line_evaluation/invoice.json --prediction examples/line_evaluation/prediction.json --amount-tolerance 0 --output report-lines.json
+```
+
+For multi-service encounters select **Быстрый пример → Добавить сложные
+офтальмологические визиты**. This option reuses three configured ophthalmic
+surgical pathways. Service dates group procedures, anaesthesia and eligible
+surcharges. Materials remain separate invoice items. The manifest includes
+`service_codes_by_visit` for every invoice. Use at least 21 days and five
+allowed visits for the full mix.
+
+To reproduce the extraction experiment, install `requirements-evaluation.txt`,
+then run these commands from the repository root:
+
+```powershell
+python generate_invoice.py --training-dataset --complex-visits --balance-specialties --count 600 --seed 731
+python scripts/evaluate_extraction.py <run-folder> extraction-study.json
+```
+
+The evaluation learns to predict the set of billed GOÄ codes from the
+embedded text of a digital PDF. It holds out the statement layout and excludes
+its code multisets from training. The small, simple-only and augmented arms
+use the same classifier. Metrics on these synthetic documents measure neither
+scan OCR performance nor transfer to real invoices.
+
+On Windows run `start_studio.bat`. The generator opens in Russian. For a live
+demo leave **Быстрый пример** selected and click **Сгенерировать счета**.
+The **Счёт и разметка** tab displays a PDF beside its expected fields. Open
+**Разнообразие набора** to inspect coverage. For AI planning choose **Gemini**
+or **Локальный ИИ**. The other workspaces are under **Рабочий раздел**.
+
+From the command line run:
+
+```powershell
+.\.venv\Scripts\python.exe generate_invoice.py --training-dataset --count 3000 --seed 42
+```
+
+The training mode pairs every PDF with a JSON record. It supports up to 10,000
+invoices per run with independently assigned letter, practice and statement
+layouts. Longer statements have a continuation page. Each invoice draws up to
+eight diagnostic visits from one selected specialty, with one approved
+diagnostic procedure per service date and at most one separately billed
+consultation. The supported procedures come from the existing diagnostic
+profiles and are checked against the pinned GOÄ schedule. The billing checks
+cover the implemented rules. The generated dates and service sequences are
+synthetic.
+
+For AI planning, set `GEMINI_API_KEY` and optionally `GEMINI_MODEL` (defaults to
+`gemini-3.5-flash-lite`), or use the existing `OPENAI_*` configuration.
+For local AI planning, set `TRAINING_OLLAMA_MODEL` to a model available on the
+local Ollama server, for example `qwen2.5:3b`. In Streamlit, **Local AI**
+also lets you enter the installed model when no provider is configured.
+The environment setting has priority over cloud integrations. The model
+receives the request, selected settings and eligible service descriptions.
+Python checks the returned pools, chooses combinations, renders the PDFs
+and writes the matching JSON labels.
+
+```powershell
+.\.venv\Scripts\python.exe generate_invoice.py --training-dataset --mode llm --count 3000 --seed 42 --request "ENT and cardiology examples with multiple visits and dense service tables"
+```
+
+One successful planning call supplies reusable pools for the whole run. The
+model can propose new visit sequences using eligible codes, and invalid plans
+can be corrected up to two times before the run stops. When a plan exhausts
+its distinct structures, the generator distributes the remaining examples
+across the structures it found. The report counts exact structures and also
+compares compositions ignoring visit order. These measures describe coverage,
+not the effect on a downstream model.
+
+The run folder contains `invoices.zip`, `manifest.jsonl`, `report.json`,
+`plan.json` and the individual PDF/JSON pairs. The manifest maps each PDF to
+its matching label and records layout, visit codes and SHA-256 fingerprints.
+Use **Verify invoice ZIP** with the corresponding report to check the archive.
+In Streamlit use **Saved plan**, or pass `--training-plan path/to/plan.json` in
+rule-based mode to replay with the same seed, dates, age range, invoice count,
+software and tariff snapshot.
 
 ## What the model is allowed to do
 

@@ -1,0 +1,12 @@
+[
+  {"id":"rhythm_review","title":"Нарушения ритма: первичный приём и контроль","label":"Rhythmusdiagnostik mit Verlaufskontrolle","specialty":"Kardiologie","days":[0,7],"codes":["650","650"],"consult":true},
+  {"id":"rest_stress","title":"ЭКГ в покое и отдельное нагрузочное исследование","label":"Ruhe-EKG und Belastungsuntersuchung","specialty":"Kardiologie","days":[0,10],"codes":["651","652"],"consult":true},
+  {"id":"telemetry_review","title":"Телеметрическая ЭКГ и повторная регистрация в покое","label":"Telemetrische Untersuchung und Ruhe-EKG","specialty":"Kardiologie","days":[0,3],"codes":["653","651"],"consult":false},
+  {"id":"rest_spirometry","title":"Первичный приём со спирографией в покое","label":"Beratung und Ruhespirographie","specialty":"Pneumologie","days":[0],"codes":["605"],"consult":true},
+  {"id":"oxygen_series","title":"Оксиметрия в динамике: три визита","label":"Oxymetrische Verlaufsmessungen","specialty":"Pneumologie","days":[0,3,14],"codes":["602","602","602"],"consult":true},
+  {"id":"exercise_review","title":"Спироэргометрия и отдельный контроль в покое","label":"Spiroergometrie und Verlaufskontrolle","specialty":"Pneumologie","days":[0,14],"codes":["606","605"],"consult":false},
+  {"id":"middle_ear","title":"Импедансометрия среднего уха с контролем","label":"Impedanzmessung mit Verlaufskontrolle","specialty":"Hals-Nasen-Ohrenheilkunde","days":[0,10],"codes":["1407","1407"],"consult":true},
+  {"id":"vestibular_stages","title":"Два этапа обследования равновесия","label":"Vestibulaere Funktionsdiagnostik","specialty":"Hals-Nasen-Ohrenheilkunde","days":[0,4],"codes":["1412","1413"],"consult":true},
+  {"id":"visual_field_review","title":"Проекционная периметрия с повторным измерением","label":"Projektionsperimetrie im Verlauf","specialty":"Augenheilkunde","days":[0,21],"codes":["1226","1226"],"consult":false},
+  {"id":"refraction_accommodation","title":"Рефракция и оценка аккомодации в разные дни","label":"Refraktion und Akkommodationsmessung","specialty":"Augenheilkunde","days":[0,7],"codes":["1200","1203"],"consult":true}
+]

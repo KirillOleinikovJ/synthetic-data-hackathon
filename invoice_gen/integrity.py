@@ -27,7 +27,8 @@ def verify_invoice_zip(stream, report: dict) -> list[dict]:
         raise ValueError("The report contains no invoice files")
     with ZipFile(stream) as archive:
         members = archive.infolist()
-        if len(members) > 1000 or sum(i.file_size for i in members) > 128 * 1024 * 1024:
+        max_entries = 20_000 if report.get("dataset_version") == "training-pools-v1" else 1000
+        if len(members) > max_entries or sum(i.file_size for i in members) > 128 * 1024 * 1024:
             raise ValueError("This archive exceeds the invoice verifier's size limit")
         counts = Counter(i.filename for i in members)
         results = []

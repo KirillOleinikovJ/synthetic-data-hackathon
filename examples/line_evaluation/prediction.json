@@ -1,0 +1,33 @@
+{
+  "invoice_number": "RE-8CAC113151-0011",
+  "line_items": [
+    {
+      "service_date": "2026-01-12",
+      "code": "1409",
+      "quantity": 1,
+      "factor": 23.31,
+      "line_total_eur": 23.31
+    },
+    {
+      "service_date": "2026-01-25",
+      "code": "1407",
+      "quantity": 1,
+      "factor": 10.61,
+      "line_total_eur": 10.61
+    },
+    {
+      "service_date": "2026-01-29",
+      "code": "1409",
+      "quantity": 1,
+      "factor": 23.31,
+      "line_total_eur": 23.31
+    },
+    {
+      "service_date": "2026-02-16",
+      "code": "1407",
+      "quantity": 1,
+      "factor": 10.61,
+      "line_total_eur": 10.61
+    }
+  ]
+}

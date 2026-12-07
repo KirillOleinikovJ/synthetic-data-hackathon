@@ -4,4 +4,5 @@ openai==3.37.0
 pydantic==2.14.1
 pytest==9.1.1
 python-dotenv==1.2.4
-streamlit==1.66.1
+streamlit[pdf]==1.66.1
+pypdf==7.3.0

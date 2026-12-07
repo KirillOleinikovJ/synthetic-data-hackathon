@@ -20,6 +20,11 @@ from invoice_gen.recipes import DiagnosticRecipe
 from invoice_gen.timelines import PatientTimeline, VisitStep
 from invoice_gen.integrity import verify_invoice_zip
 from invoice_gen.scenarios import ScenarioLibrary, load_scenarios
+from invoice_gen.export_pdf import TRAINING_LAYOUTS
+from invoice_gen.batch_review import audit_batch, score_summary_path, write_json
+from invoice_gen.case_profiles import case_profiles, read_plan
+from invoice_gen.training import run_training_dataset, training_offerings
+from invoice_gen.training_plan import MAX_TRAINING_INVOICES, TrainingPlan, training_planner_from_env, gemini_training_planner
 from invoice_gen.validators import ValidationError, ent_rules
 
 ROOT = Path(__file__).resolve().parent
@@ -255,8 +260,16 @@ def specialty_options(catalog, library, modules):
 def main() -> None:
     _load_env()
     st.set_page_config(page_title="Synthetic GOÄ invoices", layout="wide")
-    st.title("Synthetic medical data")
-    st.caption("Hackathon MVP. Prices are calculated from the GOÄ catalog. This is not a certified billing engine.")
+    st.html("""<style>
+        .stMainBlockContainer {max-width: 1080px; padding-top: 2rem;}
+        .studio-header {background:#123a46; color:white; padding:1.6rem 2rem; border-radius:16px;
+          border-left:7px solid #53c9ad; margin-bottom:.3rem;}
+        .studio-header h1 {color:white; font-size:clamp(1.7rem,4vw,2.7rem); padding:0; letter-spacing:-.03em;}
+        .studio-header p {color:#dcf4ed; margin:.45rem 0 0;}
+        [data-testid="stForm"] {border-radius:16px; padding:1.2rem;}
+        [data-testid="stBaseButton-primaryFormSubmit"] {background:#126858; border-color:#126858;}
+        </style><header class="studio-header"><h1>Генератор счетов GOÄ</h1>
+        <p>Синтетические медицинские счета в PDF и эталонная разметка в JSON для обучения моделей.</p></header>""")
 
     catalog = load_catalog(ROOT / "data" / "service_catalog.json")
     library = load_scenarios(ROOT / "data" / "demo_scenarios.json")
@@ -265,10 +278,44 @@ def main() -> None:
     random_option = "Default · Random across specialties"
     invoice_specialties, cohort_specialties = specialty_options(catalog, library, load_outpatient_modules())
     specialties = list(dict.fromkeys([*invoice_specialties, *cohort_specialties]))
-    supported = set().union(*(s.allowed_codes() for s in library.scenarios))
-    st.caption(f"{len(supported)} GOÄ codes available across {len(library.scenarios)} invoice profiles and "
-               f"{len(load_outpatient_modules()['groups'])} linked patient groups.")
-    design = st.radio("Batch design", ["By specialty", "Exact service counts", "Patient timelines", "Replay saved recipe", "Verify invoice ZIP"], horizontal=True)
+    workspaces = {"Основной генератор": "Training dataset", "Библиотека случаев": "Library", "Партии и качество": "Quality", "Документы": "Documents", "Оценка строк счёта": "Line evaluation", "История оценок": "Scores", "Счета по специальности": "By specialty",
+                  "Точное число процедур": "Exact service counts", "Повторные визиты пациента": "Patient timelines",
+                  "Повторить сохранённую конфигурацию": "Replay saved recipe", "Проверить архив": "Verify invoice ZIP"}
+    selected = st.selectbox("Рабочий раздел", list(workspaces))
+    primary = st.container()
+    design = workspaces[selected]
+    if design == "Library":
+        profiles = case_profiles(catalog, library, training_offerings(catalog, library))
+        st.subheader("Библиотека случаев")
+        st.caption("Дни отсчитываются от первого визита. У хирургических профилей показаны возможные дни и услуги.")
+        st.dataframe([{"Специальность": p["specialty"], "Случай": p["title"], "Дни": p["days"],
+                       "Коды профиля": p["codes"], "ID": k} for k,p in profiles.items()], hide_index=True)
+        return
+    if design == "Scores":
+        from invoice_gen.line_evaluation_ui import show_history
+        show_history(ROOT/"output")
+        return
+    if design in {"Quality","Documents"}:
+        folder = _pick_batch()
+        if folder:
+            report = dict(_report(folder/"report.json"), run_dir=str(folder))
+            if design == "Quality":
+                _quality_page(folder, report, catalog)
+            else:
+                _training_results(report)
+        return
+    if design == "Line evaluation":
+        from invoice_gen.line_evaluation_ui import show_line_evaluation
+        with primary:
+            show_line_evaluation()
+        return
+    if design == "Training dataset":
+        with primary:
+            dashboard = st.container()
+            _training_builder(catalog, library, llm_ready)
+            with dashboard:
+                _dashboard()
+        return
     if design == "Patient timelines":
         _timeline_builder(catalog, library)
         return
@@ -430,6 +477,239 @@ def main() -> None:
         st.caption("Generated files stay in output/. A new run gets its own folder.")
         return
     _show_invoice_results(report)
+
+
+@st.cache_data(show_spinner=False, max_entries=32)
+def _load_report(path, modified):
+    return json.loads(path.read_bytes())
+
+
+def _report(path):
+    return _load_report(path, path.stat().st_mtime_ns)
+
+
+def _batches():
+    return sorted((p.parent for p in (ROOT/"output").glob("training-*/report.json")), reverse=True)
+
+
+def _pick_batch():
+    batches = _batches()
+    if not batches:
+        st.info("Создайте первую партию в основном генераторе.")
+        return None
+    return st.selectbox("Сохранённая партия", batches, format_func=lambda p: p.name)
+
+
+@st.cache_data(show_spinner=False, max_entries=512)
+def _summary(path, modified):
+    report = json.loads(path.read_bytes())
+    return report["count"], sum(r["line_count"] for r in report["invoices"])
+
+
+def _dashboard():
+    batches = _batches()
+    if not batches:
+        st.info("Здесь появится статистика первой партии. Настройки демонстрации уже выбраны.")
+        return
+    counts = [_summary(p/"report.json",(p/"report.json").stat().st_mtime_ns) for p in batches]
+    st.write(f"**{len(batches)} партий** · {sum(n for n,_ in counts):,} счетов · {sum(n for _,n in counts):,} строк услуг")
+    latest = _report(batches[0]/"report.json")
+    with st.expander("Последняя партия · " + batches[0].name):
+        coverage = latest["coverage"]
+        st.write("Специальности · " + ", ".join(coverage["specialties"]))
+        st.write("Случаи · " + ", ".join(sorted({r.get("scenario","—") for r in latest["invoices"]})))
+        st.write("Макеты · " + ", ".join(coverage["layouts"]))
+        q = _quality(batches[0], latest)
+        st.write(f"Проверено {q['checked']} пар, ошибок {len(q['errors'])}, предупреждений {len(q['warnings'])}." if q else "Полная проверка ещё не запускалась.")
+    scores = sorted((ROOT/"output/evaluations").glob("*.json"), reverse=True)
+    if scores:
+        score = _report(score_summary_path(scores[0]))
+        st.caption(f"Последняя оценка · {score['model']} · {score['batch']} · полностью совпало строк {score['exact_lines']:.1%}")
+    else:
+        st.caption("Сохранённых оценок моделей пока нет.")
+
+
+def _quality(folder, report):
+    return _report(folder/"quality.json") if (folder/"quality.json").exists() else report.get("quality")
+
+
+def _quality_page(folder, report, catalog):
+    st.subheader("Проверка качества")
+    if st.button("Проверить файлы партии"):
+        with st.spinner("Читаем PDF и проверяем разметку и суммы"):
+            write_json(folder/"quality.json", audit_batch(folder, report, catalog))
+    q = _quality(folder, report)
+    if q:
+        st.write(f"Проверка {q['at']} · проверено пар {q['checked']}")
+        if q["errors"]:
+            st.error(f"Ошибок: {len(q['errors'])}")
+            st.dataframe(q["errors"])
+        else:
+            st.success("Ошибок при проверке файлов не обнаружено.")
+        if q["warnings"]:
+            st.warning("Предупреждения: " + " · ".join(q["warnings"]))
+        st.download_button("Скачать проверку", json.dumps(q, ensure_ascii=False), file_name="quality.json")
+    else:
+        st.info("Для этой партии проверка ещё не выполнялась.")
+    _distribution(report["coverage"])
+
+
+def _distribution(coverage):
+    if matrix := coverage.get("case_matrix"):
+        st.write("**Покрытие случаев**")
+        st.caption("0 — случай отсутствует, 1 — представлен единственным счётом.")
+        group = st.radio("Частота случая", ["Все","Отсутствующие","Единственный пример"], horizontal=True)
+        rows = [r for r in matrix if group=="Все" or r["count"]==int(group=="Единственный пример")]
+        st.dataframe([{"Специальность": r["specialty"], "Случай": r["case"], "Счетов": r["count"]} for r in rows], hide_index=True)
+        st.write("**Комбинации услуг по визитам**")
+        st.dataframe([{"Специальность": r["specialty"], "Визиты": " → ".join(" + ".join(v) for v in r["visits"]),
+                       "Счетов": r["count"]} for r in coverage["combinations"]], hide_index=True)
+    st.write("**Частоты выставленных кодов GOÄ**")
+    st.dataframe([{"GOÄ": k, "Строк": n} for k,n in coverage["billed_codes"].items()], hide_index=True)
+    st.bar_chart(coverage["specialties"], horizontal=True)
+    st.dataframe(coverage["layout_and_visit_count"], hide_index=True)
+
+
+def _training_builder(catalog, library, llm_ready):
+    st.subheader("Создать набор счетов")
+    offerings = training_offerings(catalog, library)
+    modes = ["Quick demo", "Gemini", "Local AI", "Saved plan"]
+    if llm_ready:
+        modes.append("Configured API")
+    names = {"Quick demo": "Быстрый пример", "Gemini": "Gemini", "Local AI": "Локальный ИИ",
+             "Saved plan": "Загрузить план", "Configured API": "Настроенный API"}
+    mode = st.radio("Как составить набор?", modes, format_func=names.get, horizontal=True)
+    if mode == "Quick demo":
+        st.caption("Для первого запуска достаточно нажать «Сгенерировать счета». Этот режим работает без ИИ и ключа.")
+    elif mode in {"Gemini", "Local AI", "Configured API"}:
+        st.caption("Опишите набор. ИИ предложит план визитов, а программа проверит коды GOÄ и рассчитает суммы.")
+    request = ""
+    local_model = ""
+    uploaded = None
+    gemini_key = ""
+    if mode in {"Gemini", "Local AI", "Configured API"}:
+        request = st.text_area("Какие счета нужны?",
+                               value="Составь короткие счета за один визит и более длинные счета за несколько визитов по выбранным специальностям.")
+    if mode == "Gemini":
+        gemini_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or ""
+        if not gemini_key:
+            gemini_key = st.text_input("Ключ Gemini API", type="password",
+                                       help="Введите ключ для текущего сеанса или задайте GEMINI_API_KEY в .env.")
+    if mode == "Local AI":
+        local_model = st.text_input("Модель Ollama", value=os.getenv("TRAINING_OLLAMA_MODEL") or "qwen2.5:3b")
+    if mode == "Saved plan":
+        uploaded = st.file_uploader("Файл плана", type=["json"])
+    preset = st.radio("Профиль партии", ["Демонстрация", "Оценка", "Свободные комбинации"], horizontal=True)
+    specialties = st.multiselect("Медицинские специальности", list(offerings), default=list(offerings))
+    first, second = st.columns(2)
+    count = first.number_input("Количество счетов", 1, MAX_TRAINING_INVOICES, 120 if preset=="Оценка" else 24, key="count_"+preset)
+    max_visits = second.number_input("Максимум визитов в счёте", 1, 8, 5)
+    layouts = st.multiselect("Макеты PDF", TRAINING_LAYOUTS, default=TRAINING_LAYOUTS)
+    with st.expander("Период, баланс специальностей и seed"):
+        balance = st.checkbox("Поровну счетов на специальность", value=True)
+        seed = st.number_input("Число для повторения генерации (seed)", 0, 2**31 - 1, 42)
+        from_date = st.date_input("Начало периода", date.today() - timedelta(days=30))
+        to_date = st.date_input("Конец периода", date.today())
+    case_ids = None
+    complex_visits = False
+    if preset != "Свободные комбинации" and mode != "Saved plan":
+        profiles = case_profiles(catalog, library, offerings)
+        eligible = [k for k,p in profiles.items() if p["specialty"] in specialties
+                    and len(p["days"]) <= max_visits and max(p["days"]) <= (to_date-from_date).days]
+        difficulty = st.radio("Содержание счёта", ["Все случаи","Контроль и повторные визиты","Несколько услуг за визит","Операции с материалами"], horizontal=True)
+        if difficulty == "Контроль и повторные визиты":
+            eligible = [k for k in eligible if len(profiles[k]["days"]) > 1]
+        elif difficulty == "Несколько услуг за визит":
+            eligible = [k for k in eligible if profiles[k].get("consult") or profiles[k].get("surgery")]
+        elif difficulty == "Операции с материалами":
+            eligible = [k for k in eligible if profiles[k].get("surgery")]
+        case_ids = st.multiselect("Случаи в партии", eligible, default=eligible, format_func=lambda k: profiles[k]["title"])
+    elif mode == "Quick demo":
+        complex_visits = st.checkbox("Добавить сложные офтальмологические визиты")
+    if preset == "Свободные комбинации":
+        st.caption("Для крупных партий генератор перебирает последовательности услуг. На вкладке разнообразия видно, когда комбинации начали повторяться.")
+    st.caption(f"{count} счетов · {len(specialties)} специальностей · {len(layouts)} макетов · до {max_visits} визитов · seed {seed}" +
+               (f" · {len(case_ids)} профилей случаев" if case_ids is not None else ""))
+    submit = st.button("Сгенерировать счета", type="primary", disabled=not specialties or not layouts or case_ids == [])
+    if submit:
+        if mode == "Saved plan" and uploaded is None:
+            st.error("Upload the plan.json from a previous training dataset.")
+            return
+        progress = st.progress(0, text="Готовим набор")
+        try:
+            if mode == "Gemini":
+                select, model = gemini_training_planner(gemini_key.strip())
+            elif mode == "Configured API":
+                client = client_from_env()
+                select, model = client.select_structured, client.model
+            elif mode == "Local AI":
+                if not local_model.strip():
+                    raise ValueError("Enter the name of an installed Ollama model.")
+                select, model = training_planner_from_env(local_model=local_model)
+            else:
+                select, model = None, None
+            plan = read_plan(uploaded.getvalue()) if uploaded is not None else None
+            st.session_state["training_report"] = run_training_dataset(
+                count=count, period_start=from_date, period_end=to_date, seed=seed, max_visits=max_visits,
+                catalog=catalog, library=library, output_root=ROOT / "output", specialties=specialties,
+                request=request, select=select, model_name=model, plan=plan, balance_specialties=balance,
+                complex_visits=complex_visits, case_ids=case_ids, document_layouts=layouts,
+                progress=lambda done, total: progress.progress(done / total, text=(f"Готово {done:,} из {total:,}" if done < total else "Проверяем экспортированные PDF, разметку и архив")),
+            )
+        except (LLMUnavailable, PlanRejected, ValidationError, ValueError, OSError) as exc:
+            st.error(str(exc))
+        finally:
+            progress.empty()
+    if report := st.session_state.get("training_report"):
+        _training_results(report)
+
+
+def _training_results(report):
+    coverage = report["coverage"]
+    st.subheader("Готовый набор")
+    st.caption(f"Режим: {report['model'] or {'rule-based': 'быстрый пример', 'saved': 'сохранённый план'}.get(report['source'], report['source'])} · seed {report['seed']} · "
+               f"{report['planning_calls']} обращений к ИИ")
+    first, second, third = st.columns(3)
+    first.metric("Счетов с разметкой", f"{report['count']:,}")
+    second.metric("Разных структур", f"{coverage['unique_structures']:,}")
+    third.metric("Доля самой частой структуры", f"{coverage['largest_structure_share']:.1%}")
+    if "unique_compositions_ignoring_visit_order" in coverage:
+        st.caption(
+            f"{coverage['unique_compositions_ignoring_visit_order']:,} составов без учёта порядка визитов. "
+            f"Самая частая комбинация: {coverage['largest_composition_share_ignoring_visit_order']:.1%}."
+        )
+    if coverage["repeated_structures"]:
+        st.caption(f"{coverage['repeated_structures']:,} счетов повторяют последовательность услуг.")
+    folder = Path(report["run_dir"])
+    example, diversity = st.tabs(["Счёт и разметка", "Разнообразие набора"])
+    with example:
+        index = st.number_input("Показать счёт №", 1, report["count"], 1,
+                                key=f"example_{folder.name}")
+        item = report["invoices"][index - 1]
+        pair = folder / "pairs"
+        pdf = pair / item["files"]["pdf"]
+        label = json.loads((pair / item["files"]["json"]).read_bytes())
+        st.caption(f"{item['invoice_number']} · {item['specialty']} · {item['layout']}")
+        document, labels = st.columns([3, 2])
+        document.pdf(str(pdf), height=480, alt="Сгенерированный медицинский счёт")
+        with labels:
+            st.markdown("**Эталонные значения**")
+            st.write(f"Итого · {label['totals']['gross_eur']} EUR")
+            st.dataframe([{"GOÄ": row["code"], "Коэффициент": row["factor"], "EUR": row["line_total_eur"]}
+                          for row in label["line_items"]], hide_index=True)
+            with st.expander("Посмотреть весь JSON"):
+                st.json(label)
+    with diversity:
+        _distribution(coverage)
+    st.subheader("Скачать результат")
+    for label, name, mime in (
+        ("Скачать счета и разметку (.zip)", "invoices.zip", "application/zip"),
+        ("Отчёт о проверке", "report.json", "application/json"),
+        ("План генерации", "plan.json", "application/json"),
+        ("Список файлов", "manifest.jsonl", "application/jsonl"),
+    ):
+        st.download_button(label, data=(folder / name).read_bytes, file_name=name, mime=mime, on_click="ignore")
+
 
 
 def _timeline_builder(catalog, library):

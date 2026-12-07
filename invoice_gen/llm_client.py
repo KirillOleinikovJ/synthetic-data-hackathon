@@ -61,6 +61,9 @@ class OpenAICaseClient:
     def select_profiles(self, messages: list[dict[str, str]]) -> dict:
         return self._select(messages, ProfileSelection)
 
+    def select_structured(self, messages: list[dict[str, str]], schema: type[BaseModel]) -> dict:
+        return self._select(messages, schema)
+
     def _select(self, messages, schema):
         from openai import APIError
 

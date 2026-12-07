@@ -30,6 +30,9 @@ from invoice_gen.llm_client import LLMGenerationError, LLMUnavailable, client_fr
 from invoice_gen.pipeline import UnsupportedScenarioRequest, run_batch
 from invoice_gen.plans import PlanRejected
 from invoice_gen.scenarios import load_scenarios
+from invoice_gen.case_profiles import case_profiles, read_plan
+from invoice_gen.training import run_training_dataset
+from invoice_gen.training_plan import TrainingPlan, training_planner_from_env
 from invoice_gen.validators import ValidationError
 
 
@@ -70,7 +73,7 @@ def main() -> int:
     parser.add_argument("--mode", choices=("rule-based", "llm"), default="rule-based")
     parser.add_argument("--scenario", default="dermatochalasis_bds")
     parser.add_argument("--scenarios", default="", help="Comma-separated scenario ids for a mixed batch")
-    parser.add_argument("--request", default="Synthetic outpatient case for a private GOÄ invoice.")
+    parser.add_argument("--request")
     parser.add_argument("--count", type=int, default=1)
     parser.add_argument("--seed", type=int, default=None, help="Seed for replaying a rule-based batch")
     parser.add_argument("--period-start", default="2026-01-06")
@@ -79,10 +82,44 @@ def main() -> int:
     parser.add_argument("--age-max", type=int, default=85)
     parser.add_argument("--format", choices=("pdf", "json", "both"), default="both")
     parser.add_argument("--out-dir", type=Path, default=ROOT / "output")
+    parser.add_argument("--training-dataset", action="store_true", help="Export labelled PDF/JSON training pairs")
+    parser.add_argument("--complex-visits", action="store_true", help="Include configured ophthalmic operations and materials in rule-based training batches")
+    parser.add_argument("--balance-specialties", action="store_true", help="Give specialties in the training plan equal quotas")
+    parser.add_argument("--cases", nargs="+", help="Named case IDs from data/training_cases.json or surgical profiles")
+    parser.add_argument("--layouts", nargs="+", help="PDF layout IDs")
+    parser.add_argument("--max-visits", type=int, default=5, help="Maximum visits per training invoice (1–8)")
+    parser.add_argument("--specialties", help="Comma-separated German billing specialty names for training")
+    parser.add_argument("--training-plan", type=Path, help="Reuse a training dataset's saved plan.json")
     args = parser.parse_args()
 
     catalog = load_catalog(ROOT / "data" / "service_catalog.json")
     library = load_scenarios(ROOT / "data" / "demo_scenarios.json")
+    if args.training_dataset:
+        try:
+            if args.format != "both":
+                raise ValueError("A training dataset exports both PDFs and JSON labels.")
+            if args.training_plan and args.mode == "llm":
+                raise ValueError("Use rule-based mode to replay a saved training plan.")
+            select, model = training_planner_from_env() if args.mode == "llm" else (None, None)
+            plan = (read_plan(args.training_plan.read_bytes())
+                    if args.training_plan else None)
+            report = run_training_dataset(
+                count=args.count, period_start=date.fromisoformat(args.period_start),
+                period_end=date.fromisoformat(args.period_end), seed=args.seed if args.seed is not None else 42,
+                catalog=catalog, library=library, output_root=args.out_dir, max_visits=args.max_visits,
+                age_min=args.age_min, age_max=args.age_max, request=args.request or "",
+                specialties=[x.strip() for x in args.specialties.split(",")] if args.specialties else None,
+                select=select, model_name=model, plan=plan, balance_specialties=args.balance_specialties,
+                complex_visits=args.complex_visits, case_ids=args.cases, document_layouts=args.layouts,
+            )
+        except (LLMUnavailable, PlanRejected, ValidationError, ValueError, OSError) as exc:
+            _say(str(exc))
+            return 1
+        _say(f"{report['count']} PDF/JSON pairs; {report['coverage']['unique_structures']} unique structures")
+        _say(f"Run: {report['run_dir']}")
+        return 0
+    if args.training_plan or args.specialties:
+        parser.error("--training-plan and --specialties require --training-dataset")
     client = None
     model_name = None
     if args.mode == "llm":
@@ -97,7 +134,7 @@ def main() -> int:
         report = run_batch(
             mode=args.mode,
             scenario_id=args.scenario,
-            user_request=args.request,
+            user_request=args.request if args.request is not None else "Synthetic outpatient case for a private GOÄ invoice.",
             count=args.count,
             period_start=date.fromisoformat(args.period_start),
             period_end=date.fromisoformat(args.period_end),

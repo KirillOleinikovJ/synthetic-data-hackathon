@@ -25,6 +25,8 @@ _TRANSLATE = str.maketrans(
     }
 )
 
+TRAINING_LAYOUTS = ("letter", "practice", "statement")
+
 
 def _t(text: str) -> str:
     return str(text).translate(_TRANSLATE).encode("latin-1", "replace").decode("latin-1")
@@ -78,20 +80,26 @@ def _paint_row(
 
 
 class InvoicePDF(FPDF):
+    training = False
+
     def footer(self) -> None:
         self.set_y(-12)
         self.set_font("Helvetica", "I", 8)
-        self.cell(0, 8, f"Seite {self.page_no()}/{{nb}} | Synthetic Data on Demand", align="C")
+        label = "SYNTHETISCHES TRAININGSDOKUMENT" if self.training else "Synthetic Data on Demand"
+        self.cell(0, 8, f"Seite {self.page_no()}/{{nb}} | {label}", align="C")
 
 
 def write_invoice_pdf(
-    invoice: Invoice, path: Path | str, *, reproducible: bool = False
+    invoice: Invoice, path: Path | str, *, reproducible: bool = False, layout: str | None = None,
 ) -> Path:
     """Render a German-style GOÄ invoice PDF from the same Invoice model as JSON."""
     out = Path(path)
     out.parent.mkdir(parents=True, exist_ok=True)
 
+    if layout is not None and layout not in TRAINING_LAYOUTS:
+        raise ValueError(f"Unknown training layout: {layout}")
     pdf = InvoicePDF(format="A4")
+    pdf.training = layout is not None
     if reproducible:
         pdf.set_creation_date(datetime.combine(invoice.issue_date, time.min, tzinfo=timezone.utc))
     pdf.alias_nb_pages()
@@ -101,88 +109,79 @@ def write_invoice_pdf(
     pr = invoice.provider
     pa = invoice.patient
 
-    # Provider header
-    pdf.set_font("Helvetica", "B", 12)
-    pdf.cell(0, 6, _t(pr.physician_name), new_x="LMARGIN", new_y="NEXT")
-    pdf.set_font("Helvetica", "", 10)
-    pdf.cell(0, 5, _t(pr.specialty), new_x="LMARGIN", new_y="NEXT")
-    pdf.cell(
-        0,
-        5,
-        _t(f"{pr.address.street}, {pr.address.postal_code} {pr.address.city}"),
-        new_x="LMARGIN",
-        new_y="NEXT",
-    )
-    pdf.ln(4)
-
-    # Patient + meta
-    left_x = pdf.l_margin
-    pdf.set_xy(left_x, pdf.get_y())
-    pdf.multi_cell(
-        100,
-        5,
-        _t(
-            f"{pa.salutation} {pa.full_name}\n"
-            f"{pa.address.street}\n"
-            f"{pa.address.postal_code} {pa.address.city}"
-        ),
-    )
-    meta_y = pdf.get_y() - 15
-    pdf.set_xy(120, meta_y)
-    pdf.multi_cell(
-        80,
-        5,
-        _t(
-            f"Rechnungsdatum: {_d(invoice.issue_date)}\n"
-            f"Rechnungs-Nr.: {invoice.invoice_number}\n"
-            f"Patientennummer: {invoice.patient_number}"
-        ),
-    )
-    pdf.set_y(max(pdf.get_y(), meta_y + 20))
-    pdf.ln(4)
+    if layout in {"practice", "statement"}:
+        _training_heading(pdf, invoice, layout)
+    else:
+        pdf.set_font("Helvetica", "B", 12)
+        pdf.cell(0, 6, _t(pr.physician_name), new_x="LMARGIN", new_y="NEXT")
+        pdf.set_font("Helvetica", "", 10)
+        pdf.cell(0, 5, _t(pr.specialty), new_x="LMARGIN", new_y="NEXT")
+        pdf.cell(0, 5, _t(f"{pr.address.street}, {pr.address.postal_code} {pr.address.city}"),
+                 new_x="LMARGIN", new_y="NEXT")
+        pdf.ln(4)
+        pdf.multi_cell(100, 5, _t(f"{pa.salutation} {pa.full_name}\n{pa.address.street}\n"
+                                   f"{pa.address.postal_code} {pa.address.city}"))
+        meta_y = pdf.get_y() - 15
+        pdf.set_xy(120, meta_y)
+        pdf.multi_cell(80, 5, _t(f"Rechnungsdatum: {_d(invoice.issue_date)}\n"
+                                 f"Rechnungs-Nr.: {invoice.invoice_number}\n"
+                                 f"Patientennummer: {invoice.patient_number}"))
+        pdf.set_y(max(pdf.get_y(), meta_y + 20))
+        pdf.ln(4)
 
     pdf.set_font("Helvetica", "", 10)
-    pdf.multi_cell(
-        0,
-        5,
-        _t(
-            f"{_patient_greeting(invoice)}\n\n"
-            f"fuer aerztliche Bemuehungen bis {_d(invoice.service_until)} "
-            f"erlaube ich mir zu berechnen: {_eur(invoice.totals.gross_eur)}.\n\n"
-            f"Behandlung von {pa.salutation} {pa.full_name}, geb. {_d(pa.birth_date)}.\n"
-            f"Diagnose(n): {invoice.diagnosis}\n"
-            f"Berechnet nach der {invoice.billing_rule}."
-        ),
-    )
+    if layout in {"practice", "statement"}:
+        pdf.multi_cell(0, 5, _t(f"Leistungszeitraum: {_d(invoice.service_period_start)} – "
+                                 f"{_d(invoice.service_until)}\nAnlass: {invoice.diagnosis}\n"
+                                 f"Abrechnung: {invoice.billing_rule}"), new_x="LMARGIN", new_y="NEXT")
+    else:
+        pdf.multi_cell(
+            0,
+            5,
+            _t(
+                f"{_patient_greeting(invoice)}\n\n"
+                f"fuer aerztliche Bemuehungen bis {_d(invoice.service_until)} "
+                f"erlaube ich mir zu berechnen: {_eur(invoice.totals.gross_eur)}.\n\n"
+                f"Behandlung von {pa.salutation} {pa.full_name}, geb. {_d(pa.birth_date)}.\n"
+                f"Diagnose(n): {invoice.diagnosis}\n"
+                f"Berechnet nach der {invoice.billing_rule}."
+            ),
+        )
     pdf.ln(3)
 
     cols = (26, 14, 82, 14, 22, 32)
     headers = ("Datum / Sitzung", "Nr.", "Leistungsbezeichnung", "Anz.", "Faktor", "Betrag")
+    order = (0, 1, 2, 3, 4, 5)
+    line_height = 4
+    if layout == "practice":
+        cols = (16, 77, 28, 16, 24, 29)
+        headers = ("GOAE", "Aerztliche Leistung", "Erbracht am", "Menge", "Satz", "EUR")
+        order = (1, 2, 0, 3, 4, 5)
+    elif layout == "statement":
+        cols = (65, 17, 26, 17, 26, 39)
+        headers = ("Position / Beschreibung", "Ziffer", "Datum", "Anzahl", "Steigerung", "Einzelbetrag")
+        order = (2, 1, 0, 3, 4, 5)
+        line_height = 5
 
     def _header() -> None:
-        _paint_row(pdf, cols, list(headers), 4, 8, style="B")
+        _paint_row(pdf, cols, list(headers), line_height, 8, style="B")
 
     _header()
-    for item in invoice.line_items:
+    for row_index, item in enumerate(invoice.line_items):
+        if layout == "statement" and row_index == 4:
+            pdf.add_page()
+            pdf.set_font("Helvetica", "B", 10)
+            pdf.cell(0, 7, f"Fortsetzung | {invoice.invoice_number}", new_x="LMARGIN", new_y="NEXT")
+            _header()
         quantity = str(int(item.quantity)) if item.quantity == int(item.quantity) else str(item.quantity)
-        visit = item.service_date.strftime("%d.%m.%y")
+        visit = item.service_date.isoformat() if layout == "practice" else (
+            _d(item.service_date) if layout == "statement" else item.service_date.strftime("%d.%m.%y")
+        )
         if item.encounter_id:
             visit = f"{visit}\n{item.encounter_id}"
-        _paint_row(
-            pdf,
-            cols,
-            [
-                visit,
-                item.code,
-                item.description,
-                quantity,
-                f"{item.factor:.3f}".replace(".", ","),
-                _eur(item.line_total_eur).replace(" EUR", ""),
-            ],
-            4,
-            8,
-            on_break=_header,
-        )
+        values = (visit, item.code, item.description, quantity, f"{item.factor:.3f}".replace(".", ","),
+                  _eur(item.line_total_eur).replace(" EUR", ""))
+        _paint_row(pdf, cols, [values[i] for i in order], line_height, 8, on_break=_header)
 
     reasons = [
         item
@@ -256,11 +255,15 @@ def write_invoice_pdf(
     )
     pdf.ln(2)
     pdf.set_font("Helvetica", "", 10)
+    payment_label = (
+        f"Zahlungsfrist (Beispieldaten): {_d(invoice.payment_due_date)}\n" if pdf.training else
+        f"Bitte ueberweisen Sie den Betrag bis {_d(invoice.payment_due_date)} auf folgendes Konto:\n"
+    )
     pdf.multi_cell(
         0,
         5,
         _t(
-            f"Bitte ueberweisen Sie den Betrag bis {_d(invoice.payment_due_date)} auf folgendes Konto:\n"
+            f"{payment_label}"
             f"Bank: {invoice.bank.bank_name}\n"
             f"IBAN: {invoice.bank.iban}\n"
             f"BIC: {invoice.bank.bic}\n\n"
@@ -274,3 +277,22 @@ def write_invoice_pdf(
 
     pdf.output(str(out))
     return out
+
+
+def _training_heading(pdf: FPDF, invoice: Invoice, layout: str) -> None:
+    provider, patient = invoice.provider, invoice.patient
+    practice = layout == "practice"
+    pdf.set_font("Helvetica" if practice else "Times", "B", 18)
+    pdf.cell(0, 11, "PRAXISRECHNUNG" if practice else "Aerztliche Liquidation",
+             align="R" if practice else "L", new_x="LMARGIN", new_y="NEXT")
+    pdf.set_font("Helvetica", "", 10)
+    blocks = [
+        f"Beleg {invoice.invoice_number} | Ausgestellt am {_d(invoice.issue_date)}",
+        f"Praxis: {provider.physician_name} | {provider.specialty}\n"
+        f"{provider.address.street}, {provider.address.postal_code} {provider.address.city}",
+        f"Patient: {patient.full_name}, geb. {_d(patient.birth_date)} | Patienten-ID {invoice.patient_number}\n"
+        f"{patient.address.street}, {patient.address.postal_code} {patient.address.city}",
+    ]
+    for block in (blocks if practice else (blocks[2], blocks[1], blocks[0])):
+        pdf.multi_cell(0, 5, _t(block), align="R" if practice else "L", new_x="LMARGIN", new_y="NEXT")
+        pdf.ln(2)

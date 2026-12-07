@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.1",
+  "scenario_id": "training-Hals-Nasen-Ohrenheilkunde",
+  "billing_rule": "GOAE Stand 01.01.2002",
+  "invoice_number": "RE-8CAC113151-0011",
+  "patient_number": "P-8CAC113151-0011",
+  "issue_date": "2026-03-03",
+  "service_until": "2026-02-16",
+  "payment_due_date": "2026-03-17",
+  "currency": "EUR",
+  "diagnosis": "Ambulante Diagnostik",
+  "patient": {
+    "salutation": "Frau",
+    "full_name": "Heidemarie Dussen van",
+    "birth_date": "1973-08-07",
+    "address": {
+      "street": "Adelgunde-Kambs-Weg 7057",
+      "postal_code": "79343",
+      "city": "Leipziger Land",
+      "country": "DE"
+    },
+    "patient_number": "P-8CAC113151-0011",
+    "first_name": "Heidemarie Dussen",
+    "last_name": "van",
+    "academic_title": "",
+    "insurance_number": null
+  },
+  "provider": {
+    "physician_name": "Dr. Kostolzin",
+    "specialty": "Hals-Nasen-Ohrenheilkunde",
+    "address": {
+      "street": "Helen-Seifert-Straße 12",
+      "postal_code": "99967",
+      "city": "Weißenfels",
+      "country": "DE"
+    },
+    "tax_id": null,
+    "lanr": null,
+    "bsnr": null
+  },
+  "bank": {
+    "bank_name": "Schwabmünchen Bank",
+    "iban": "DE26737236833601274610",
+    "bic": "KIVZDEER444"
+  },
+  "service_period_start": "2026-01-12",
+  "service_period_end": "2026-02-16",
+  "line_items": [
+    {
+      "service_date": "2026-01-12",
+      "code": "1409",
+      "description": "Messung otoakustischer Emissionen",
+      "encounter_id": "V1",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "23.31",
+      "line_total_eur": "23.31"
+    },
+    {
+      "service_date": "2026-01-25",
+      "code": "1407",
+      "description": "Impedanzmessung am Trommelfell und/oder an den Binnenohrmuskeln (z.B. Stapedius-Lautheitstest), auch beidseitig",
+      "encounter_id": "V2",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "10.61",
+      "line_total_eur": "10.61"
+    },
+    {
+      "service_date": "2026-01-29",
+      "code": "1409",
+      "description": "Messung otoakustischer Emissionen",
+      "encounter_id": "V3",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "23.31",
+      "line_total_eur": "23.31"
+    },
+    {
+      "service_date": "2026-02-16",
+      "code": "1407",
+      "description": "Impedanzmessung am Trommelfell und/oder an den Binnenohrmuskeln (z.B. Stapedius-Lautheitstest), auch beidseitig",
+      "encounter_id": "V4",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "10.61",
+      "line_total_eur": "10.61"
+    }
+  ],
+  "materials": [],
+  "totals": {
+    "services_eur": "67.84",
+    "materials_eur": "0.00",
+    "gross_eur": "67.84",
+    "tax_eur": "0.00"
+  },
+  "notes": "Synthetisches Trainingsdokument."
+}
