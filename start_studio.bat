@@ -9,6 +9,6 @@ if not exist ".venv\Scripts\python.exe" (
 if errorlevel 1 goto failed
 exit /b 0
 :failed
-echo Startup failed. See the message above.
+echo Start fehlgeschlagen. Bitte Python und die obige Fehlermeldung pruefen.
 pause
 exit /b 1

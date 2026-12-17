@@ -39,9 +39,20 @@ def test_demo_entrypoint_and_results(tmp_path, monkeypatch):
         return original(**kwargs)
     monkeypatch.setattr(training, "run_training_dataset", run)
     app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"), default_timeout=45).run()
-    assert not app.sidebar.radio
-    assert app.selectbox[0].value == "Основной генератор"
-    app.button[0].click().run()
-    assert not app.exception
-    assert app.metric[0].value == "24"
-    assert len(app.tabs) == 2
+    assert app.get("segmented_control")[0].value == "Datensatz erstellen"
+    def click(label):
+        next(b for b in app.button if b.label==label).click().run()
+        assert not app.exception and not app.error
+    click("Generierungsplan erstellen")
+    assert not list(tmp_path.glob("training-*"))
+    app.number_input[0].set_value(25).run()
+    assert "proposal" not in app.session_state
+    app.number_input[0].set_value(24).run()
+    click("Generierungsplan erstellen")
+    click("Datensatz generieren")
+    app.run()
+    assert len(list(tmp_path.glob("training-*")))==1
+    click("Ergebnisse analysieren")
+    assert app.metric[0].value=="24"
+    assert app.metric[1].value=="24"
+    assert app.metric[2].value=="100.0%"

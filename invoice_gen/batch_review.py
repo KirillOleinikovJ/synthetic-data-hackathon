@@ -67,52 +67,65 @@ def inspect_pair(record, pdf, label, catalog, seen_patients):
     errors = validate_invoice(invoice, catalog, raise_on_error=False) + check_official_positions(invoice)
     ident = record["invoice_number"]
     if invoice.invoice_number != ident or invoice.patient_number != invoice.patient.patient_number:
-        errors.append("Несовпадение идентификаторов в разметке.")
+        errors.append("Die Kennungen der Referenzdaten stimmen nicht überein.")
     if invoice.patient_number in seen_patients:
-        errors.append("Повтор идентификатора пациента.")
+        errors.append("Patientenkennung mehrfach vergeben.")
     seen_patients.add(invoice.patient_number)
     visits = defaultdict(list)
     dates = {}
     for line in invoice.line_items:
         visits[line.service_date, line.encounter_id].append(line.code)
         if not line.encounter_id or dates.setdefault(line.encounter_id, line.service_date) != line.service_date:
-            errors.append("Некорректная связь строки с визитом.")
+            errors.append("Ungültige Zuordnung einer Position zu einem Besuch.")
     if record.get("service_codes_by_visit", list(visits.values())) != list(visits.values()):
-        errors.append("Состав визитов отличается от манифеста.")
+        errors.append("Die Besuchsfolge weicht vom Dateiverzeichnis ab.")
     if record["line_count"] != len(invoice.line_items) or record["specialty"] != invoice.provider.specialty or record.get("scenario",invoice.scenario_id) != invoice.scenario_id:
-        errors.append("Метаданные счёта отличаются от разметки.")
+        errors.append("Die Rechnungsdaten weichen von der Referenz ab.")
     for kind, blob in (("pdf",pdf),("json",label)):
         if record["sha256"][kind] != hashlib.sha256(blob).hexdigest():
-            errors.append(f"{kind}: контрольная сумма отличается.")
+            errors.append(f"{kind}: abweichende Prüfsumme.")
     reader = PdfReader(BytesIO(pdf))
     body = " ".join(page.extract_text() for page in reader.pages)
     if record.get("line_audit_version") == 1:
         if printed_lines(reader, record["layout"]) != expected_lines(invoice, record["layout"]):
-            errors.append("Печатные строки PDF отличаются от JSON (дата, код, количество, коэффициент, сумма или визит).")
+            errors.append("Gedruckte Positionen im PDF weichen von der JSON-Referenz ab (Datum, Ziffer, Menge, Faktor, Betrag oder Besuch).")
     total = f"{invoice.totals.gross_eur:.2f}".replace(".", ",") + " EUR"
     if ident not in body or "Rechnungsbetrag gesamt: " + total not in body:
-        errors.append("Номер или итог PDF отличается от JSON.")
+        errors.append("Rechnungsnummer oder Gesamtbetrag weicht von der JSON-Referenz ab.")
     return errors
 
 
 def audit_batch(folder, report, catalog):
     errors, warnings = [], []
+    if report.get("request_mode") == "experimental":
+        from invoice_gen.request_planner import experimental_catalog
+        catalog = experimental_catalog(catalog)
+        warnings.append("Experimenteller Datensatz. Dateien und Berechnung geprüft, Anwendbarkeit der GOÄ unbestätigt.")
+    if digest := report.get("plan_sha256"):
+        try:
+            if hashlib.sha256((folder/"plan.json").read_bytes()).hexdigest()!=digest:
+                raise ValueError("Die Prüfsumme des gespeicherten Plans hat sich geändert.")
+            expected = {a["area"]:a["count"] for a in report["allocation"]["allocations"]}
+            if expected != report["coverage"]["specialties"] or sum(expected.values())!=report.get("count"):
+                raise ValueError("Die Verteilung weicht von den angeforderten Mengen ab.")
+        except (ValueError,OSError,KeyError) as exc:
+            errors.append({"invoice":"—","issue":str(exc)})
     patients, ids = set(), set()
     rows = report.get("invoices")
     if (not isinstance(rows,list) or not rows or not isinstance(report.get("coverage"),dict)
             or any(not isinstance(row,dict) or not isinstance(row.get("invoice_number"),str)
                    or not isinstance(row.get("files"),dict) or not isinstance(row.get("sha256"),dict)
                    or not {"layout","specialty","line_count"} <= row.keys() for row in rows)):
-        return {"checked":0, "errors":[{"invoice":"—", "issue":"Неверная структура отчёта партии."}],
+        return {"checked":0, "errors":[{"invoice":"—", "issue":"Ungültiger Aufbau des Datensatzberichts."}],
                 "warnings":[], "at":datetime.now(timezone.utc).isoformat(timespec="seconds")}
     for row in rows:
         ident = row["invoice_number"]
         try:
             if ident in ids or Path(ident).name != ident:
-                raise ValueError("Повтор или недопустимый номер счёта.")
+                raise ValueError("Doppelte oder ungültige Rechnungsnummer.")
             ids.add(ident)
             if row["files"] != {k: ident+"."+k for k in ("pdf","json")}:
-                raise ValueError("Имена файлов не соответствуют номеру счёта.")
+                raise ValueError("Dateinamen passen nicht zur Rechnungsnummer.")
             pair = folder / "pairs"
             for issue in inspect_pair(row, (pair/row["files"]["pdf"]).read_bytes(),
                                       (pair/row["files"]["json"]).read_bytes(), catalog, patients):
@@ -121,32 +134,32 @@ def audit_batch(folder, report, catalog):
             errors.append({"invoice": ident, "issue": str(exc)})
     expected = {name for row in rows for name in row["files"].values()}
     if report.get("count") != len(rows) or expected != {p.name for p in (folder/"pairs").glob("*")}:
-        errors.append({"invoice": "—", "issue": "Состав каталога или число счетов отличается от отчёта."})
+        errors.append({"invoice": "—", "issue": "Dateibestand oder Rechnungsanzahl weicht vom Bericht ab."})
     try:
         with (folder/"manifest.jsonl").open(encoding="utf-8") as manifest:
             if [json.loads(line) for line in manifest] != rows:
-                errors.append({"invoice":"—", "issue":"Манифест отличается от отчёта."})
+                errors.append({"invoice":"—", "issue":"Das Dateiverzeichnis weicht vom Bericht ab."})
         with ZipFile(folder/"invoices.zip") as archive:
             names = archive.namelist()
             if len(names) != len(expected) or set(names) != expected:
-                errors.append({"invoice":"—", "issue":"Состав ZIP отличается от манифеста."})
+                errors.append({"invoice":"—", "issue":"Der ZIP-Inhalt weicht vom Dateiverzeichnis ab."})
             else:
                 for row in rows:
                     for kind,name in row["files"].items():
                         if hashlib.sha256(archive.read(name)).hexdigest() != row["sha256"][kind]:
-                            errors.append({"invoice":row["invoice_number"], "issue":f"ZIP: изменён {name}"})
+                            errors.append({"invoice":row["invoice_number"], "issue":f"ZIP: Datei verändert · {name}"})
     except (OSError, ValueError, BadZipFile, KeyError) as exc:
         errors.append({"invoice":"—", "issue":str(exc)})
     if any(row.get("line_audit_version") != 1 for row in rows):
-        warnings.append("Архивная партия: построчная проверка печатной таблицы не заявлена.")
+        warnings.append("Älterer Datensatz ohne dokumentierte Prüfung der gedruckten Einzelpositionen.")
     counts = defaultdict(int)
     for row in rows:
         counts[row.get("scenario")] += 1
     coverage = report["coverage"]
     if "cases" in coverage and dict(counts) != coverage["cases"]:
-        errors.append({"invoice":"—", "issue":"Частоты случаев в отчёте отличаются от манифеста."})
+        errors.append({"invoice":"—", "issue":"Die Fallhäufigkeiten weichen vom Dateiverzeichnis ab."})
     for item in coverage.get("missing_combinations", []):
-        warnings.append(f"{item['case']}: отсутствует заданная последовательность {item['visits']}")
+        warnings.append(f"{item['case']}: vorgesehene Besuchsfolge fehlt · {item['visits']}")
     if all("service_codes_by_visit" in row for row in rows):
         structures = Counter((row["specialty"],tuple(tuple(v) for v in row["service_codes_by_visit"])) for row in rows)
         observed = {
@@ -159,20 +172,30 @@ def audit_batch(folder, report, catalog):
         for field, counts_by_value in observed.items():
             published = {str(k):v for k,v in coverage.get(field,{}).items()}
             if published != counts_by_value:
-                errors.append({"invoice":"—", "issue":f"Распределение {field} отличается от состава партии."})
+                errors.append({"invoice":"—", "issue":f"Die Verteilung für {field} weicht vom Datensatz ab."})
         if "combinations" in coverage:
             published = {(r["specialty"],tuple(tuple(v) for v in r["visits"])):r["count"]
                          for r in coverage["combinations"]}
             if published != structures or coverage.get("unique_structures") != len(structures):
-                errors.append({"invoice":"—", "issue":"Частоты последовательностей визитов не совпадают."})
+                errors.append({"invoice":"—", "issue":"Die Häufigkeiten der Besuchsfolgen stimmen nicht überein."})
+    if report.get("delivery") in {"pdf","json"}:
+        kind = report["delivery"]
+        try:
+            with ZipFile(folder/(kind+"-only.zip")) as subset:
+                names = [row["files"][kind] for row in rows]
+                if sorted(names)!=sorted(subset.namelist()) or any(
+                        hashlib.sha256(subset.read(name)).hexdigest()!=row["sha256"][kind] for name,row in zip(names,rows)):
+                    raise ValueError("Das Teilarchiv weicht vom Dateiverzeichnis ab.")
+        except (BadZipFile,ValueError,OSError) as exc:
+            errors.append({"invoice":"—","issue":str(exc)})
     matrix = report["coverage"].get("case_matrix", [])
     if not matrix:
-        warnings.append("В этом формате отчёта отсутствует матрица случаев.")
+        warnings.append("Dieser Bericht enthält keine Fallmatrix.")
     for row in matrix:
         if row["count"] != counts[row["case"]]:
-            errors.append({"invoice":"—", "issue":f"{row['case']}: неверное число счетов в матрице."})
+            errors.append({"invoice":"—", "issue":f"{row['case']}: falsche Rechnungsanzahl in der Fallmatrix."})
         if row["selected"] and row["count"] < 2:
-            warnings.append(f"{row['case']}: {row['count']} счетов в партии.")
+            warnings.append(f"{row['case']}: {row['count']} Rechnung(en) im Datensatz.")
     return {"checked": len(rows), "errors": errors, "warnings": warnings,
             "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
 
@@ -197,7 +220,7 @@ def selection_digest(refs, metadata):
 
 def save_score(root, model, batch, refs, metadata, report):
     if not model.strip():
-        raise ValueError("Введите название модели.")
+        raise ValueError("Bitte einen Modellnamen eingeben.")
     digest = selection_digest(refs, metadata)
     result = dict(model=model.strip(), batch=batch, cohort=digest, at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
                   **report)

@@ -62,7 +62,7 @@ def test_wrong_printed_code_with_same_total_and_updated_hash(tmp_path):
     pdf = write_invoice_pdf(invoice,tmp_path/"changed.pdf",reproducible=True,layout=record["layout"]).read_bytes()
     record["sha256"]["pdf"] = hashlib.sha256(pdf).hexdigest()
     issues = inspect_pair(record,pdf,label,CAT,set())
-    assert len(issues)==1 and "Печатные строки" in issues[0]
+    assert len(issues)==1 and "Gedruckte Positionen" in issues[0]
 
 
 def test_forged_coverage_detected():

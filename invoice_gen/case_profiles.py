@@ -17,6 +17,9 @@ class CaseSelection(BaseModel):
 
 def read_plan(data):
     payload = json.loads(data)
+    if isinstance(payload,dict) and payload.get("version") == "request-v1":
+        from invoice_gen.request_planner import Recipe
+        return Recipe.model_validate_json(data)
     if isinstance(payload, dict) and "case_ids" in payload:
         return CaseSelection.model_validate(payload)
     return TrainingPlan.model_validate(payload)

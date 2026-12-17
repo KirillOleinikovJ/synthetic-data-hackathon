@@ -1,0 +1,75 @@
+{
+  "version": "request-diagnostics-v1",
+  "areas": {
+    "Kardiologie": {
+      "aliases": [
+        "кардиология",
+        "кардиологии",
+        "кардиологию",
+        "cardiology"
+      ]
+    },
+    "Pneumologie": {
+      "aliases": [
+        "пульмонология",
+        "пульмонологии",
+        "пульмонологию",
+        "pulmonology",
+        "pneumology"
+      ]
+    },
+    "Hals-Nasen-Ohrenheilkunde": {
+      "aliases": [
+        "ЛОР",
+        "отоларингология",
+        "отоларингологии",
+        "оториноларингологии",
+        "ENT",
+        "HNO"
+      ]
+    },
+    "Augenheilkunde": {
+      "aliases": [
+        "офтальмология",
+        "офтальмологии",
+        "офтальмологию",
+        "ophthalmology"
+      ]
+    },
+    "Neurologie": {
+      "aliases": [
+        "неврология",
+        "неврологии",
+        "неврологию",
+        "neurology"
+      ],
+      "snapshot_codes": [
+        "800",
+        "827",
+        "828"
+      ]
+    },
+    "Gastroenterologie": {
+      "aliases": [
+        "гастроэнтерология",
+        "гастроэнтерологии",
+        "гастроэнтерологию",
+        "gastroenterology"
+      ],
+      "snapshot_codes": [
+        "680",
+        "682",
+        "687"
+      ]
+    },
+    "Nephrologie": {
+      "aliases": [
+        "нефрология",
+        "нефрологии",
+        "нефрологию",
+        "nephrology"
+      ],
+      "module": "chronic_kidney_disease"
+    }
+  }
+}

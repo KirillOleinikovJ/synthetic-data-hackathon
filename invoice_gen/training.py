@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import hashlib
+import re
+from time import perf_counter
 import json
 from collections import Counter
 from dataclasses import replace
@@ -24,6 +26,7 @@ from invoice_gen.export_pdf import TRAINING_LAYOUTS, write_invoice_pdf
 from invoice_gen.models import Invoice
 from invoice_gen.official_schedule import check_official_positions, official_schedule
 from invoice_gen.plans import CasePlan, TreatmentEvent
+from invoice_gen.request_planner import Recipe, materialize
 from invoice_gen.rule_based import rule_based_plan
 from invoice_gen.scenarios import DemoScenario, EventChoice, EventStep, ScenarioLibrary
 from invoice_gen.training_plan import (
@@ -88,6 +91,22 @@ def _balanced_structures(plan, rng, count):
                 yield item
 
 
+def quota_stream(plan,profiles,quotas,seed):
+    """Use the same deterministic stream for preview and export."""
+    for offset,(area,count) in enumerate(quotas.items()):
+        if isinstance(plan,CaseSelection):
+            keys = [k for k in plan.case_ids if profiles[k]["specialty"] == area]
+            if not keys:
+                raise ValueError(f"{area}: Bitte mindestens ein passendes Fallprofil auswählen.")
+            yield from schedule_cases(CaseSelection(case_ids=keys),profiles,count,seed+offset,False)
+        else:
+            pools = [p for p in plan.pools if p.specialty == area]
+            if not pools:
+                raise ValueError(f"{area}: Keine passenden Besuchsfolgen vorhanden.")
+            for spec,consult,codes in _structures(TrainingPlan(pools=pools),Random(seed+offset),count):
+                yield spec,consult,codes,None
+
+
 def _composition_scenario(specialty: str, codes: dict[str, str]) -> DemoScenario:
     allowed = (*codes, "1")
     return DemoScenario(
@@ -135,9 +154,19 @@ def run_training_dataset(
     *, count: int, period_start: date, period_end: date, seed: int,
     catalog: ServiceCatalog, library: ScenarioLibrary, output_root: Path,
     specialties: list[str] | None = None, max_visits: int = 5, age_min: int = 18, age_max: int = 90,
-    request: str = "", select=None, model_name: str | None = None, plan: TrainingPlan | CaseSelection | None = None,
+    request: str = "", select=None, model_name: str | None = None, plan: TrainingPlan | CaseSelection | Recipe | None = None,
     progress=None, balance_specialties=False, complex_visits=False, case_ids=None, document_layouts=None,
+    quotas=None, planning_stats=None,
 ) -> dict:
+    started = perf_counter()
+    dynamic = isinstance(plan, Recipe)
+    if dynamic:
+        if select or case_ids is not None or complex_visits or document_layouts is not None or specialties is not None:
+            raise ValueError("Для повтора используйте сохранённые настройки плана.")
+        count,seed,max_visits = plan.brief.total,plan.seed,plan.brief.max_visits
+        period_start,period_end = plan.start,plan.end
+        age_min,age_max,balance_specialties = plan.ages[0],plan.ages[1],False
+        document_layouts = plan.layouts
     if not 1 <= count <= MAX_TRAINING_INVOICES:
         raise ValueError(f"Training dataset size must be 1–{MAX_TRAINING_INVOICES} invoices.")
     if not 18 <= age_min <= age_max <= 120:
@@ -171,7 +200,10 @@ def run_training_dataset(
         if case_ids is not None and set(plan.case_ids) - set(case_ids):
             raise ValueError("Saved plan contains an unselected case.")
         case_ids = plan.case_ids
-    if case_ids is not None:
+    if dynamic:
+        catalog,profiles,stream,offerings = materialize(plan,catalog,library)
+        case_ids = list(profiles)
+    elif case_ids is not None:
         if complex_visits or isinstance(plan, TrainingPlan):
             raise ValueError("Choose one planning mode.")
         plan, attempts = choose_cases(case_ids, profiles, offerings, max_visits, span, select, request)
@@ -184,6 +216,11 @@ def run_training_dataset(
         validate_training_plan(plan, offerings, max_visits)
         structures = _balanced_structures if balance_specialties else _structures
         stream = ((a,b,c,None) for a,b,c in structures(plan, Random(seed), count))
+    if quotas is not None:
+        if (dynamic or complex_visits or sum(quotas.values())!=count or set(quotas)-offerings.keys()
+                or any(type(n) is not int or n<1 for n in quotas.values())):
+            raise ValueError("Die Verteilung muss genau der Rechnungsanzahl entsprechen.")
+        stream = quota_stream(plan,profiles,quotas,seed)
     source = "ai" if attempts else "saved" if saved else "rule-based"
     scenarios = {name: _composition_scenario(name, codes) for name, codes in offerings.items()}
     fake = Faker("de_DE")
@@ -195,14 +232,17 @@ def run_training_dataset(
     case_counts = Counter()
     layout_counts, visit_counts, line_counts, code_counts = Counter(), Counter(), Counter(), Counter()
     specialty_counts, structure_counts, composition_counts, table_counts = Counter(), Counter(), Counter(), Counter()
+    plan_identity = plan.model_dump(mode="json",exclude={"history","delivery","ages","layouts"}) if dynamic else plan.model_dump(mode="json")
     namespace = hashlib.sha256(json.dumps([
         PLAN_VERSION, seed, period_start.isoformat(), period_end.isoformat(), count,
-        age_min, age_max, library.catalog_version, plan.model_dump(mode="json"),
+        age_min, age_max, library.catalog_version, plan_identity,
         *([layouts] if document_layouts is not None else []),
+        *([list(quotas.items())] if quotas else []),
         *(["balanced"] if balance_specialties else []),
         *(["complex-visits-v1"] if complex_visits else []),
     ], sort_keys=True).encode()).hexdigest()[:10].upper()
     invoice_files = []
+    multipage = 0
     output_root.mkdir(parents=True, exist_ok=True)
     run_dir = output_root / f"training-{datetime.now():%Y%m%d-%H%M%S}-{uuid4().hex[:8]}"
     with TemporaryDirectory(dir=output_root, prefix=".training-") as temp:
@@ -243,6 +283,9 @@ def run_training_dataset(
                         scenario = replace(scenario, id=case_id, label=profile['label'])
                     invoice = _compose(scenario, codes, consultation, period_start, period_end,
                                        invoice_rng, catalog, age_min, age_max, fake, profile.get('days'), profile.get('visits'))
+                if dynamic and plan.mode=="experimental":
+                    invoice = invoice.model_copy(update={"notes":"EXPERIMENTELL: synthetischer Testbeleg. GOAE-Anwendbarkeit ungeprueft.",
+                                                        "billing_rule":"Experimentelle GOAE-Testdaten (ungeprueft)"})
                 case_counts[invoice.scenario_id] += 1
                 visits = {}
                 for line in invoice.line_items:
@@ -263,6 +306,7 @@ def run_training_dataset(
                 if (not pdf_bytes.startswith(b"%PDF-") or not pdf_bytes.rstrip().endswith(b"%%EOF")
                         or Invoice.model_validate_json(json_bytes) != invoice):
                     raise ValueError(f"Training export failed verification for {invoice.invoice_number}.")
+                multipage += int(len(re.findall(rb"/Type /Page\b", pdf_bytes)) > 1)
                 for kind, blob in (("pdf", pdf_bytes), ("json", json_bytes)):
                     info = ZipInfo(filenames[kind])
                     info.compress_type = ZIP_DEFLATED
@@ -334,11 +378,30 @@ def run_training_dataset(
             "structure_definition": "Specialty and ordered visits, each with its billed service codes.",
             "invoices": invoice_files,
         }
+        (staged / "plan.json").write_text(plan.model_dump_json(indent=2), encoding="utf-8")
+        if dynamic:
+            report.update(request_mode=plan.mode, delivery=plan.delivery, source="materialized", model=plan.model, provider=plan.provider,
+                          model_revision=plan.model_revision, planning_history_calls=sum("attempt" in e for e in plan.history),
+                          plan_sha256=hashlib.sha256((staged/"plan.json").read_bytes()).hexdigest(), allocation=plan.brief.model_dump(), rules=plan.rules)
+        if dynamic and plan.delivery != "both":
+            name = f"{plan.delivery}-only.zip"
+            with ZipFile(staged/name,"w",ZIP_DEFLATED) as subset, ZipFile(staged/"invoices.zip") as original:
+                for record in invoice_files:
+                    filename = record["files"][plan.delivery]
+                    subset.writestr(original.getinfo(filename),original.read(filename))
+            report["delivery_archive"] = name
+        if quotas and dict(specialty_counts)!=quotas:
+            raise ValueError("Die erzeugten Fachrichtungen weichen vom Plan ab.")
+        report.update(multipage=multipage, quotas=quotas, planning=planning_stats)
+        if quotas:
+            report["studio_settings"] = dict(quotas=quotas,layouts=document_layouts,ages=[age_min,age_max],
+                                            start=period_start.isoformat(),end=period_end.isoformat(),seed=seed,
+                                            max_visits=max_visits)
         quality = audit_batch(staged, report, catalog)
         if quality["errors"]:
             raise ValueError(str(quality["errors"][:3]))
         report["quality"] = quality
+        report["generation_seconds"] = round(perf_counter()-started,3)
         (staged / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-        (staged / "plan.json").write_text(plan.model_dump_json(indent=2), encoding="utf-8")
         staged.rename(run_dir)
     return {**report, "run_dir": str(run_dir)}

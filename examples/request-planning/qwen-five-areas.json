@@ -1,0 +1,379 @@
+{
+  "version": "request-v1",
+  "request": "Создай 5 счетов: 1 по кардиологии, 1 по пульмонологии, 1 по отоларингологии, 1 по офтальмологии и 1 по неврологии. От 1 до 3 визитов. PDF и JSON.",
+  "brief": {
+    "total": 5,
+    "allocations": [
+      {
+        "area": "Kardiologie",
+        "count": 1
+      },
+      {
+        "area": "Pneumologie",
+        "count": 1
+      },
+      {
+        "area": "Hals-Nasen-Ohrenheilkunde",
+        "count": 1
+      },
+      {
+        "area": "Augenheilkunde",
+        "count": 1
+      },
+      {
+        "area": "Neurologie",
+        "count": 1
+      }
+    ],
+    "min_visits": 1,
+    "max_visits": 3
+  },
+  "mode": "experimental",
+  "start": "2026-01-01",
+  "end": "2026-01-30",
+  "seed": 43,
+  "delivery": "both",
+  "provider": "Ollama",
+  "model": "qwen2.5:3b",
+  "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "rules": {
+    "version": "request-diagnostics-v1",
+    "source": {
+      "document": "BJNR015220982",
+      "xml_build": "20260915215501",
+      "url": "https://www.gesetze-im-internet.de/go__1982/xml.zip",
+      "sha256": "72ae14b98d883da904b7258f15fe0733a3a1762627a41c26804473e249243ae4"
+    },
+    "provenance": [
+      {
+        "id": "tariff-points-and-rounding",
+        "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html",
+        "version": "20260915215501",
+        "reviewed": "2026-11-30",
+        "status": "implemented"
+      },
+      {
+        "id": "consultation-once",
+        "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html",
+        "version": "20260915215501",
+        "reviewed": "2026-11-30",
+        "status": "implemented"
+      },
+      {
+        "id": "encounter-exclusions",
+        "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html",
+        "version": "20260915215501",
+        "reviewed": "2026-11-30",
+        "status": "implemented"
+      },
+      {
+        "id": "diagnostic-simple-rate",
+        "source": "https://www.gesetze-im-internet.de/go__1982/__5.html",
+        "version": "20260915215501",
+        "reviewed": "2026-11-30",
+        "status": "restricted project profile"
+      },
+      {
+        "id": "one-exam-per-day",
+        "source": "invoice_gen/case_profiles.py:compile_visits",
+        "version": "20260915215501",
+        "reviewed": "2026-11-30",
+        "status": "synthetic design constraint"
+      },
+      {
+        "id": "experimental-specialty-applicability",
+        "source": "data/request_areas.json",
+        "version": "request-diagnostics-v1",
+        "reviewed": null,
+        "status": "unverified"
+      }
+    ],
+    "policies": {
+      "verified": "Reviewed project diagnostic pools; one examination per visit, optional first consultation.",
+      "experimental": "Tariff points only; applicability and specialty combinations unverified."
+    },
+    "inputs": {
+      "service_catalog.json": "4c065990108a8a666be7e0365a58435fdd088752880044eef3df0b2d30ad8927",
+      "goae_schedule.json": "03d5719ac21836341ed2d4d9a46f78439f5bd28972f984da51c6c0b41be8ad3a",
+      "demo_scenarios.json": "85cb47befb9bdb6909a32994c73ad247136bb2f4efb753e5e38c033e6eaf3ec6",
+      "ent_audiometry_rules.json": "a670cdf03ec527c3e64ff0f27c4864928a70d71c2755256364621bfe7d057325",
+      "request_areas.json": "c44f9484bd059b187dcad063497b8df4bdacc7d4b386f95733206766e8b67cd1"
+    }
+  },
+  "plans": [
+    {
+      "area": "Kardiologie",
+      "description": "Synthetische Leistungsaufstellung",
+      "visits": [
+        {
+          "day": 0,
+          "services": [
+            {
+              "code": "1",
+              "quantity": 1,
+              "factor": "1.0"
+            },
+            {
+              "code": "650",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        },
+        {
+          "day": 1,
+          "services": [
+            {
+              "code": "651",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "services": [
+            {
+              "code": "652",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "area": "Pneumologie",
+      "description": "Synthetische Leistungsaufstellung",
+      "visits": [
+        {
+          "day": 0,
+          "services": [
+            {
+              "code": "1",
+              "quantity": 1,
+              "factor": "1.0"
+            },
+            {
+              "code": "605",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        },
+        {
+          "day": 1,
+          "services": [
+            {
+              "code": "605",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "services": [
+            {
+              "code": "605",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "area": "Hals-Nasen-Ohrenheilkunde",
+      "description": "Synthetische Leistungsaufstellung",
+      "visits": [
+        {
+          "day": 0,
+          "services": [
+            {
+              "code": "1",
+              "quantity": 1,
+              "factor": "1.0"
+            },
+            {
+              "code": "1400",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        },
+        {
+          "day": 1,
+          "services": [
+            {
+              "code": "1401",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "services": [
+            {
+              "code": "1407",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "area": "Augenheilkunde",
+      "description": "Synthetische Leistungsaufstellung",
+      "visits": [
+        {
+          "day": 0,
+          "services": [
+            {
+              "code": "1",
+              "quantity": 1,
+              "factor": "1.0"
+            },
+            {
+              "code": "1200",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        },
+        {
+          "day": 1,
+          "services": [
+            {
+              "code": "1203",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "services": [
+            {
+              "code": "1204",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "area": "Neurologie",
+      "description": "Synthetische Leistungsaufstellung",
+      "visits": [
+        {
+          "day": 0,
+          "services": [
+            {
+              "code": "800",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        },
+        {
+          "day": 1,
+          "services": [
+            {
+              "code": "800",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "services": [
+            {
+              "code": "800",
+              "quantity": 1,
+              "factor": "1.0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "area": "Kardiologie",
+      "attempt": 1,
+      "accepted": 1
+    },
+    {
+      "area": "Pneumologie",
+      "attempt": 1,
+      "accepted": 1
+    },
+    {
+      "area": "Hals-Nasen-Ohrenheilkunde",
+      "attempt": 1,
+      "accepted": 1
+    },
+    {
+      "area": "Augenheilkunde",
+      "attempt": 1,
+      "accepted": 1
+    },
+    {
+      "area": "Neurologie",
+      "attempt": 1,
+      "error": "ai_851efe115ea922eb: expected distinct increasing days starting at zero",
+      "proposal": {
+        "plans": [
+          {
+            "area": "Neurologie",
+            "description": "Synthetische Leistungsaufstellung",
+            "first_consultation": false,
+            "visits": [
+              {
+                "day": 1,
+                "services": [
+                  {
+                    "code": "800",
+                    "quantity": 1,
+                    "factor": "1.0"
+                  }
+                ]
+              },
+              {
+                "day": 2,
+                "services": [
+                  {
+                    "code": "800",
+                    "quantity": 1,
+                    "factor": "1.0"
+                  }
+                ]
+              },
+              {
+                "day": 3,
+                "services": [
+                  {
+                    "code": "800",
+                    "quantity": 1,
+                    "factor": "1.0"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "area": "Neurologie",
+      "attempt": 2,
+      "accepted": 1
+    }
+  ],
+  "refinements": {}
+}
