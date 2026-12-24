@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.1",
+  "scenario_id": "diag_607",
+  "billing_rule": "GOAE Stand 01.01.2002",
+  "invoice_number": "RE-8F92D24208-0006",
+  "patient_number": "P-8F92D24208-0006",
+  "issue_date": "2025-02-01",
+  "service_until": "2025-01-31",
+  "payment_due_date": "2025-02-15",
+  "currency": "EUR",
+  "diagnosis": "Abklärung des pulmonalen Restvolumens",
+  "patient": {
+    "salutation": "Herr",
+    "full_name": "Dipl.-Ing. Veli Riehl, B.Eng.",
+    "birth_date": "1944-08-18",
+    "address": {
+      "street": "Geislerring 857",
+      "postal_code": "70956",
+      "city": "Großenhain",
+      "country": "DE"
+    },
+    "patient_number": "P-8F92D24208-0006",
+    "first_name": "Veli",
+    "last_name": "Riehl",
+    "academic_title": "Dipl.-Ing. B.Eng.",
+    "insurance_number": null
+  },
+  "provider": {
+    "physician_name": "Dr. Hornich",
+    "specialty": "Pneumologie",
+    "address": {
+      "street": "Loosgasse 8/4",
+      "postal_code": "35605",
+      "city": "Werdau",
+      "country": "DE"
+    },
+    "tax_id": null,
+    "lanr": null,
+    "bsnr": null
+  },
+  "bank": {
+    "bank_name": "Biedenkopf Bank",
+    "iban": "DE76293648267907944254",
+    "bic": "XOOUDECVPXE"
+  },
+  "service_period_start": "2025-01-06",
+  "service_period_end": "2025-01-31",
+  "line_items": [
+    {
+      "service_date": "2025-01-06",
+      "code": "1",
+      "description": "Beratung, auch mittels Fernsprecher",
+      "encounter_id": "V1",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.8",
+      "einfachsatz_eur": "4.66",
+      "line_total_eur": "8.39"
+    },
+    {
+      "service_date": "2025-01-06",
+      "code": "607",
+      "description": "Residualvolumenbestimmung (Fremdgasmethode)",
+      "encounter_id": "V1",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "14.11",
+      "line_total_eur": "14.11"
+    },
+    {
+      "service_date": "2025-01-23",
+      "code": "603",
+      "description": "Bestimmung des Atemwegwiderstandes (Resistance) nach der Oszillationsmethode oder der Verschlußdruckmethode - gegebenenfalls einschließlich fortlaufender Registrierung -",
+      "encounter_id": "V2",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "5.25",
+      "line_total_eur": "5.25"
+    },
+    {
+      "service_date": "2025-01-31",
+      "code": "602",
+      "description": "Oxymetrische Untersuchung(en) (Bestimmung der prozentualen Sauerstoffsättigung im Blut) -gegebenenfalls einschließlich Bestimmung(en) nach Belastung -",
+      "encounter_id": "V3",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "8.86",
+      "line_total_eur": "8.86"
+    }
+  ],
+  "materials": [],
+  "totals": {
+    "services_eur": "36.61",
+    "materials_eur": "0.00",
+    "gross_eur": "36.61",
+    "tax_eur": "0.00"
+  },
+  "notes": "Synthetisches Trainingsdokument."
+}

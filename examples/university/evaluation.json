@@ -1,0 +1,1043 @@
+{
+  "attempted": 10,
+  "success": 10,
+  "failed": {},
+  "details": [
+    {
+      "id": "RE-8F92D24208-0001",
+      "number": "RE-8F92D24208-0001",
+      "gross": "68.96",
+      "answer": "68,96",
+      "correct": true,
+      "rows": [
+        {
+          "invoice_number": "RE-8F92D24208-0001",
+          "layout": "—",
+          "specialty": "Kardiologie",
+          "scenario": "diag_650",
+          "status": "correct",
+          "errors": [],
+          "ref_index": 1,
+          "pred_index": 1,
+          "reference": {
+            "service_date": "2025-01-03",
+            "code": "1",
+            "quantity": "1",
+            "factor": "1.0",
+            "line_total_eur": "4.66",
+            "encounter_id": "V1"
+          },
+          "prediction": {
+            "service_date": "2025-01-03",
+            "code": "1",
+            "quantity": "1",
+            "factor": "1.000",
+            "line_total_eur": "4.66"
+          }
+        },
+        {
+          "invoice_number": "RE-8F92D24208-0001",
+          "layout": "—",
+          "specialty": "Kardiologie",
+          "scenario": "diag_650",
+          "status": "correct",
+          "errors": [],
+          "ref_index": 2,
+          "pred_index": 2,
+          "reference": {
+            "service_date": "2025-01-03",
+            "code": "650",
+            "quantity": "1",
+            "factor": "1.0",
+            "line_total_eur": "8.86",
+            "encounter_id": "V1"
+          },
+          "prediction": {
+            "service_date": "2025-01-03",
+            "code": "650",
+            "quantity": "1",
+            "factor": "1.000",
+            "line_total_eur": "8.86"
+          }
+        },
+        {
+          "invoice_number": "RE-8F92D24208-0001",
+          "layout": "—",
+          "specialty": "Kardiologie",
+          "scenario": "diag_650",
+          "status": "correct",
+          "errors": [],
+          "ref_index": 3,
+          "pred_index": 3,
+          "reference": {
+            "service_date": "2025-01-13",
+            "code": "652",
+            "quantity": "1",
+            "factor": "1.0",
+            "line_total_eur": "25.94",
+            "encounter_id": "V2"
+          },
+          "prediction": {
+            "service_date": "2025-01-13",
+            "code": "652",
+            "quantity": "1",
+            "factor": "1.000",
+            "line_total_eur": "25.94"
+          }
+        },
+        {
+          "invoice_number": "RE-8F92D24208-0001",
+          "layout": "—",
+          "specialty": "Kardiologie",
+          "scenario": "diag_650",
+          "status": "correct",
+          "errors": [],
+          "ref_index": 4,
+          "pred_index": 4,
+          "reference": {
+            "service_date": "2025-01-19",
+            "code": "651",
+            "quantity": "1",
+            "factor": "1.0",
+            "line_total_eur": "14.75",
+            "encounter_id": "V3"
+          },
+          "prediction": {
+            "service_date": "2025-01-19",
+            "code": "651",
+            "quantity": "1",
+            "factor": "1.000",
+            "line_total_eur": "14.75"
+          }
+        },
+        {
+          "invoice_number": "RE-8F92D24208-0001",
+          "layout": "—",
+          "specialty": "Kardiologie",
+          "scenario": "diag_650",
+          "status": "correct",
+          "errors": [],
+          "ref_index": 5,
+          "pred_index": 5,
+          "reference": {
+            "service_date": "2025-01-20",
+            "code": "653",
+            "quantity": "1",
+            "factor": "1.0",
+            "line_total_eur": "14.75",
+            "encounter_id": "V4"
+          },
+          "prediction": {
+            "service_date": "2025-01-20",
+            "code": "653",
+            "quantity": "1",
+            "factor": "1.000",
+            "line_total_eur": "14.75"
+          }
+        }
+      ]
+    },
+    {
+      "id": "RE-8F92D24208-0002",
+      "number": "RE-8F92D24208-0002",
+      "gross": "28.44",
+      "answer": "28,44",
+      "correct": true,
+      "rows": [
+        {
+          "invoice_number": "RE-8F92D24208-0002",
+          "layout": "—",
+          "specialty": "Kardiologie",
+          "scenario": "diag_650_serie",
+          "status": "correct",
+          "errors": [],
+          "ref_index": 1,
+          "pred_index": 1,
+          "reference": {
+            "service_date": "2025-01-20",
+            "code": "1",
+            "quantity": "1",
+            "factor": "2.3",
+            "line_total_eur": "10.72",
+            "encounter_id": "V1"
+          },
+          "prediction": {
+            "service_date": "2025-01-20",
+            "code": "1",
+            "quantity": "1",
+            "factor": "2.300",
+            "line_total_eur": "10.72"
+          }
+        },
+        {
+          "invoice_number": "RE-8F92D24208-0002",
+          "layout": "—",
+          "specialty": "Kardiologie",
+          "scenario": "diag_650_serie",
+          "status": "correct",
+          "errors": [],
+          "ref_index": 2,
+          "pred_index": 2,
+          "reference": {
+            "service_date": "2025-01-20",
+            "code": "650",
+            "quantity": "1",
+            "factor": "1.0",
+            "line_total_eur": "8.86",
+            "encounter_id": "V1"
+          },
+          "prediction": {
+            "service_date": "2025-01-20",
+            "code": "650",
+            "quantity": "1",
+            "factor": "1.000",
+            "line_total_eur": "8.86"
+          }
+        },
+        {
+          "invoice_number": "RE-8F92D24208-0002",
+          "layout": "—",
+          "specialty": "Kardiologie",
+          "scenario": "diag_650_serie",
+          "status": "correct",
+          "errors": [],
+          "ref_index": 3,
+          "pred_index": 3,
+          "reference": {
+            "service_date": "2025-01-24",
+            "code": "650",
+            "quantity": "1",
+            "factor": "1.0",
+            "line_total_eur": "8.86",
+            "encounter_id": "V2"
+          },
+          "prediction": {
+            "service_date": "2025-01-24",
+            "code": "650",
+            "quantity": "1",
+            "factor": "1.000",
+            "line_total_eur": "8.86"
+          }
+        }
+      ]
+    },
+    {
+      "id": "RE-8F92D24208-0003",
+      "number": "RE-8F92D24208-0003",
+      "gross": "17.72",
+      "answer": "17,72",
+      "correct": true,
+      "rows": [
+        {
+          "invoice_number": "RE-8F92D24208-0003",
+          "layout": "—",
+          "specialty": "Kardiologie",
+          "scenario": "diag_650_serie",
+          "status": "correct",
+          "errors": [],
+          "ref_index": 1,
+          "pred_index": 1,
+          "reference": {
+            "service_date": "2025-01-08",
+            "code": "650",
+            "quantity": "1",
+            "factor": "1.0",
+            "line_total_eur": "8.86",
+            "encounter_id": "V1"
+          },
+          "prediction": {
+            "service_date": "2025-01-08",
+            "code": "650",
+            "quantity": "1",
+            "factor": "1.000",
+            "line_total_eur": "8.86"
+          }
+        },
+        {
+          "invoice_number": "RE-8F92D24208-0003",
+          "layout": "—",
+          "specialty": "Kardiologie",
+          "scenario": "diag_650_serie",
+          "status": "correct",
+          "errors": [],
+          "ref_index": 2,
+          "pred_index": 2,
+          "reference": {
+            "service_date": "2025-01-18",
+            "code": "650",
+            "quantity": "1",
+            "factor": "1.0",
+            "line_total_eur": "8.86",
+            "encounter_id": "V2"
+          },
+          "prediction": {
+            "service_date": "2025-01-18",
+            "code": "650",
+            "quantity": "1",
+            "factor": "1.000",
+            "line_total_eur": "8.86"
+          }
+        }
+      ]
+    },
+    {
+      "id": "RE-8F92D24208-0004",
+      "number": "RE-8F92D24208-0004",
+      "gross": "120.83",
+      "answer": "120,83",
+      "correct": true,
+      "rows": [
+        {
+          "invoice_number": "RE-8F92D24208-0004",
+          "layout": "—",
+          "specialty": "Pneumologie",
+          "scenario": "diag_607",
+          "status": "correct",
+          "errors": [],
+          "ref_index": 1,
+          "pred_index": 1,
+          "reference": {
+            "service_date": "2025-01-01",
+            "code": "607",
+            "quantity": "1",
+            "factor": "1.0",
+            "line_total_eur": "14.11",
+            "encounter_id": "V1"
+          },
+          "prediction": {
+            "service_date": "2025-01-01",
+            "code": "607",
+            "quantity": "1",
+            "factor": "1.000",
+            "line_total_eur": "14.11"
+          }
+        },
+        {
+          "invoice_number": "RE-8F92D24208-0004",
+          "layout": "—",
+          "specialty": "Pneumologie",
+          "scenario": "diag_607",
+          "status": "correct",
+          "errors": [],
+          "ref_index": 2,
+          "pred_index": 2,
+          "reference": {
+            "service_date": "2025-01-09",
+            "code": "610",
+            "quantity": "1",
+            "factor": "1.0",
+            "line_total_eur": "35.26",
+            "encounter_id": "V2"
+          },
+          "prediction": {
+            "service_date": "2025-01-09",
+            "code": "610",
+            "quantity": "1",
+            "factor": "1.000",
+            "line_total_eur": "35.26"
+          }
+        },
+        {
+          "invoice_number": "RE-8F92D24208-0004",
+          "layout": "—",
+          "specialty": "Pneumologie",
+          "scenario": "diag_607",
+          "status": "correct",
+          "errors": [],
+          "ref_index": 3,
+          "pred_index": 3,
+          "reference": {
+            "service_date": "2025-01-16",
+            "code": "610",
+            "quantity": "1",
+            "factor": "1.0",
+            "line_total_eur": "35.26",
+            "encounter_id": "V3"
+          },
+          "prediction": {
+            "service_date": "2025-01-16",
+            "code": "610",
+            "quantity": "1",
+            "factor": "1.000",
+            "line_total_eur": "35.26"
+          }
+        },
+        {
+          "invoice_number": "RE-8F92D24208-0004",
+          "layout": "—",
+          "specialty": "Pneumologie",
+          "scenario": "diag_607",
+          "status": "correct",
+          "errors": [],
+          "ref_index": 4,
+          "pred_index": 4,
+          "reference": {
+            "service_date": "2025-01-20",
+            "code": "606",
+            "quantity": "1",
+            "factor": "1.0",
+            "line_total_eur": "22.09",
+            "encounter_id": "V4"
+          },
+          "prediction": {
+            "service_date": "2025-01-20",
+            "code": "606",
+            "quantity": "1",
+            "factor": "1.000",
+            "line_total_eur": "22.09"
+          }
+        },
+        {
+          "invoice_number": "RE-8F92D24208-0004",
+          "layout": "—",
+          "specialty": "Pneumologie",
+          "scenario": "diag_607",
+          "status": "correct",
+          "errors": [],
+          "ref_index": 5,
+          "pred_index": 5,
+          "reference": {
+            "service_date": "2025-01-21",
+            "code": "605",
+            "quantity": "1",
+            "factor": "1.0",
+            "line_total_eur": "14.11",
+            "encounter_id": "V5"
+          },
+          "prediction": {
+            "service_date": "2025-01-21",
+            "code": "605",
+            "quantity": "1",
+            "factor": "1.000",
+            "line_total_eur": "14.11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "RE-8F92D24208-0005",
+      "number": "RE-8F92D24208-0005",
+      "gross": "22.50",
+      "answer": "22,50",
+      "correct": true,
+      "rows": [
+        {
+          "invoice_number": "RE-8F92D24208-0005",
+          "layout": "—",
+          "specialty": "Pneumologie",
+          "scenario": "diag_607",
+          "status": "correct",
+          "errors": [],
+          "ref_index": 1,
+          "pred_index": 1,
+          "reference": {
+            "service_date": "2025-01-02",
+            "code": "1",
+            "quantity": "1",
+            "factor": "1.8",
+            "line_total_eur": "8.39",
+            "encounter_id": "V1"
+          },
+          "prediction": {
+            "service_date": "2025-01-02",
+            "code": "1",
+            "quantity": "1",
+            "factor": "1.800",
+            "line_total_eur": "8.39"
+          }
+        },
+        {
+          "invoice_number": "RE-8F92D24208-0005",
+          "layout": "—",
+          "specialty": "Pneumologie",
+          "scenario": "diag_607",
+          "status": "correct",
+          "errors": [],
+          "ref_index": 2,
+          "pred_index": 2,
+          "reference": {
+            "service_date": "2025-01-02",
+            "code": "607",
+            "quantity": "1",
+            "factor": "1.0",
+            "line_total_eur": "14.11",
+            "encounter_id": "V1"
+          },
+          "prediction": {
+            "service_date": "2025-01-02",
+            "code": "607",
+            "quantity": "1",
+            "factor": "1.000",
+            "line_total_eur": "14.11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "RE-8F92D24208-0006",
+      "number": "RE-8F92D24208-0006",
+      "gross": "36.61",
+      "answer": "36,61",
+      "correct": true,
+      "rows": [
+        {
+          "invoice_number": "RE-8F92D24208-0006",
+          "layout": "—",
+          "specialty": "Pneumologie",
+          "scenario": "diag_607",
+          "status": "correct",
+          "errors": [],
+          "ref_index": 1,
+          "pred_index": 1,
+          "reference": {
+            "service_date": "2025-01-06",
+            "code": "1",
+            "quantity": "1",
+            "factor": "1.8",
+            "line_total_eur": "8.39",
+            "encounter_id": "V1"
+          },
+          "prediction": {
+            "service_date": "2025-01-06",
+            "code": "1",
+            "quantity": "1",
+            "factor": "1.800",
+            "line_total_eur": "8.39"
+          }
+        },
+        {
+          "invoice_number": "RE-8F92D24208-0006",
+          "layout": "—",
+          "specialty": "Pneumologie",
+          "scenario": "diag_607",
+          "status": "correct",
+          "errors": [],
+          "ref_index": 2,
+          "pred_index": 2,
+          "reference": {
+            "service_date": "2025-01-06",
+            "code": "607",
+            "quantity": "1",
+            "factor": "1.0",
+            "line_total_eur": "14.11",
+            "encounter_id": "V1"
+          },
+          "prediction": {
+            "service_date": "2025-01-06",
+            "code": "607",
+            "quantity": "1",
+            "factor": "1.000",
+            "line_total_eur": "14.11"
+          }
+        },
+        {
+          "invoice_number": "RE-8F92D24208-0006",
+          "layout": "—",
+          "specialty": "Pneumologie",
+          "scenario": "diag_607",
+          "status": "correct",
+          "errors": [],
+          "ref_index": 3,
+          "pred_index": 3,
+          "reference": {
+            "service_date": "2025-01-23",
+            "code": "603",
+            "quantity": "1",
+            "factor": "1.0",
+            "line_total_eur": "5.25",
+            "encounter_id": "V2"
+          },
+          "prediction": {
+            "service_date": "2025-01-23",
+            "code": "603",
+            "quantity": "1",
+            "factor": "1.000",
+            "line_total_eur": "5.25"
+          }
+        },
+        {
+          "invoice_number": "RE-8F92D24208-0006",
+          "layout": "—",
+          "specialty": "Pneumologie",
+          "scenario": "diag_607",
+          "status": "correct",
+          "errors": [],
+          "ref_index": 4,
+          "pred_index": 4,
+          "reference": {
+            "service_date": "2025-01-31",
+            "code": "602",
+            "quantity": "1",
+            "factor": "1.0",
+            "line_total_eur": "8.86",
+            "encounter_id": "V3"
+          },
+          "prediction": {
+            "service_date": "2025-01-31",
+            "code": "602",
+            "quantity": "1",
+            "factor": "1.000",
+            "line_total_eur": "8.86"
+          }
+        }
+      ]
+    },
+    {
+      "id": "RE-8F92D24208-0007",
+      "number": "RE-8F92D24208-0007",
+      "gross": "25.18",
+      "answer": "25,18",
+      "correct": true,
+      "rows": [
+        {
+          "invoice_number": "RE-8F92D24208-0007",
+          "layout": "—",
+          "specialty": "Hals-Nasen-Ohrenheilkunde",
+          "scenario": "diag_1413",
+          "status": "correct",
+          "errors": [],
+          "ref_index": 1,
+          "pred_index": 1,
+          "reference": {
+            "service_date": "2025-01-18",
+            "code": "1413",
+            "quantity": "1",
+            "factor": "1.0",
+            "line_total_eur": "15.45",
+            "encounter_id": "V1"
+          },
+          "prediction": {
+            "service_date": "2025-01-18",
+            "code": "1413",
+            "quantity": "1",
+            "factor": "1.000",
+            "line_total_eur": "15.45"
+          }
+        },
+        {
+          "invoice_number": "RE-8F92D24208-0007",
+          "layout": "—",
+          "specialty": "Hals-Nasen-Ohrenheilkunde",
+          "scenario": "diag_1413",
+          "status": "correct",
+          "errors": [],
+          "ref_index": 2,
+          "pred_index": 2,
+          "reference": {
+            "service_date": "2025-01-22",
+            "code": "1412",
+            "quantity": "1",
+            "factor": "1.0",
+            "line_total_eur": "5.30",
+            "encounter_id": "V2"
+          },
+          "prediction": {
+            "service_date": "2025-01-22",
+            "code": "1412",
+            "quantity": "1",
+            "factor": "1.000",
+            "line_total_eur": "5.30"
+          }
+        },
+        {
+          "invoice_number": "RE-8F92D24208-0007",
+          "layout": "—",
+          "specialty": "Hals-Nasen-Ohrenheilkunde",
+          "scenario": "diag_1413",
+          "status": "correct",
+          "errors": [],
+          "ref_index": 3,
+          "pred_index": 3,
+          "reference": {
+            "service_date": "2025-01-27",
+            "code": "1400",
+            "quantity": "1",
+            "factor": "1.0",
+            "line_total_eur": "4.43",
+            "encounter_id": "V3"
+          },
+          "prediction": {
+            "service_date": "2025-01-27",
+            "code": "1400",
+            "quantity": "1",
+            "factor": "1.000",
+            "line_total_eur": "4.43"
+          }
+        }
+      ]
+    },
+    {
+      "id": "RE-8F92D24208-0008",
+      "number": "RE-8F92D24208-0008",
+      "gross": "51.58",
+      "answer": "51,58",
+      "correct": true,
+      "rows": [
+        {
+          "invoice_number": "RE-8F92D24208-0008",
+          "layout": "—",
+          "specialty": "Hals-Nasen-Ohrenheilkunde",
+          "scenario": "diag_1400",
+          "status": "correct",
+          "errors": [],
+          "ref_index": 1,
+          "pred_index": 1,
+          "reference": {
+            "service_date": "2025-01-03",
+            "code": "1",
+            "quantity": "1",
+            "factor": "1.8",
+            "line_total_eur": "8.39",
+            "encounter_id": "V1"
+          },
+          "prediction": {
+            "service_date": "2025-01-03",
+            "code": "1",
+            "quantity": "1",
+            "factor": "1.800",
+            "line_total_eur": "8.39"
+          }
+        },
+        {
+          "invoice_number": "RE-8F92D24208-0008",
+          "layout": "—",
+          "specialty": "Hals-Nasen-Ohrenheilkunde",
+          "scenario": "diag_1400",
+          "status": "correct",
+          "errors": [],
+          "ref_index": 2,
+          "pred_index": 2,
+          "reference": {
+            "service_date": "2025-01-03",
+            "code": "1400",
+            "quantity": "1",
+            "factor": "1.0",
+            "line_total_eur": "4.43",
+            "encounter_id": "V1"
+          },
+          "prediction": {
+            "service_date": "2025-01-03",
+            "code": "1400",
+            "quantity": "1",
+            "factor": "1.000",
+            "line_total_eur": "4.43"
+          }
+        },
+        {
+          "invoice_number": "RE-8F92D24208-0008",
+          "layout": "—",
+          "specialty": "Hals-Nasen-Ohrenheilkunde",
+          "scenario": "diag_1400",
+          "status": "correct",
+          "errors": [],
+          "ref_index": 3,
+          "pred_index": 3,
+          "reference": {
+            "service_date": "2025-01-04",
+            "code": "1409",
+            "quantity": "1",
+            "factor": "1.0",
+            "line_total_eur": "23.31",
+            "encounter_id": "V2"
+          },
+          "prediction": {
+            "service_date": "2025-01-04",
+            "code": "1409",
+            "quantity": "1",
+            "factor": "1.000",
+            "line_total_eur": "23.31"
+          }
+        },
+        {
+          "invoice_number": "RE-8F92D24208-0008",
+          "layout": "—",
+          "specialty": "Hals-Nasen-Ohrenheilkunde",
+          "scenario": "diag_1400",
+          "status": "correct",
+          "errors": [],
+          "ref_index": 4,
+          "pred_index": 4,
+          "reference": {
+            "service_date": "2025-01-05",
+            "code": "1413",
+            "quantity": "1",
+            "factor": "1.0",
+            "line_total_eur": "15.45",
+            "encounter_id": "V3"
+          },
+          "prediction": {
+            "service_date": "2025-01-05",
+            "code": "1413",
+            "quantity": "1",
+            "factor": "1.000",
+            "line_total_eur": "15.45"
+          }
+        }
+      ]
+    },
+    {
+      "id": "RE-8F92D24208-0009",
+      "number": "RE-8F92D24208-0009",
+      "gross": "12.70",
+      "answer": "12,70",
+      "correct": true,
+      "rows": [
+        {
+          "invoice_number": "RE-8F92D24208-0009",
+          "layout": "—",
+          "specialty": "Augenheilkunde",
+          "scenario": "diag_1202",
+          "status": "correct",
+          "errors": [],
+          "ref_index": 1,
+          "pred_index": 1,
+          "reference": {
+            "service_date": "2025-01-20",
+            "code": "1",
+            "quantity": "1",
+            "factor": "1.8",
+            "line_total_eur": "8.39",
+            "encounter_id": "V1"
+          },
+          "prediction": {
+            "service_date": "2025-01-20",
+            "code": "1",
+            "quantity": "1",
+            "factor": "1.800",
+            "line_total_eur": "8.39"
+          }
+        },
+        {
+          "invoice_number": "RE-8F92D24208-0009",
+          "layout": "—",
+          "specialty": "Augenheilkunde",
+          "scenario": "diag_1202",
+          "status": "correct",
+          "errors": [],
+          "ref_index": 2,
+          "pred_index": 2,
+          "reference": {
+            "service_date": "2025-01-20",
+            "code": "1202",
+            "quantity": "1",
+            "factor": "1.0",
+            "line_total_eur": "4.31",
+            "encounter_id": "V1"
+          },
+          "prediction": {
+            "service_date": "2025-01-20",
+            "code": "1202",
+            "quantity": "1",
+            "factor": "1.000",
+            "line_total_eur": "4.31"
+          }
+        }
+      ]
+    },
+    {
+      "id": "RE-8F92D24208-000A",
+      "number": "RE-8F92D24208-000A",
+      "gross": "9.33",
+      "answer": "9,33",
+      "correct": true,
+      "rows": [
+        {
+          "invoice_number": "RE-8F92D24208-000A",
+          "layout": "—",
+          "specialty": "Augenheilkunde",
+          "scenario": "diag_1203",
+          "status": "correct",
+          "errors": [],
+          "ref_index": 1,
+          "pred_index": 1,
+          "reference": {
+            "service_date": "2025-01-04",
+            "code": "1",
+            "quantity": "1",
+            "factor": "1.0",
+            "line_total_eur": "4.66",
+            "encounter_id": "V1"
+          },
+          "prediction": {
+            "service_date": "2025-01-04",
+            "code": "1",
+            "quantity": "1",
+            "factor": "1.000",
+            "line_total_eur": "4.66"
+          }
+        },
+        {
+          "invoice_number": "RE-8F92D24208-000A",
+          "layout": "—",
+          "specialty": "Augenheilkunde",
+          "scenario": "diag_1203",
+          "status": "correct",
+          "errors": [],
+          "ref_index": 2,
+          "pred_index": 2,
+          "reference": {
+            "service_date": "2025-01-04",
+            "code": "1203",
+            "quantity": "1",
+            "factor": "1.0",
+            "line_total_eur": "3.50",
+            "encounter_id": "V1"
+          },
+          "prediction": {
+            "service_date": "2025-01-04",
+            "code": "1203",
+            "quantity": "1",
+            "factor": "1.000",
+            "line_total_eur": "3.50"
+          }
+        },
+        {
+          "invoice_number": "RE-8F92D24208-000A",
+          "layout": "—",
+          "specialty": "Augenheilkunde",
+          "scenario": "diag_1203",
+          "status": "correct",
+          "errors": [],
+          "ref_index": 3,
+          "pred_index": 3,
+          "reference": {
+            "service_date": "2025-01-16",
+            "code": "1209",
+            "quantity": "1",
+            "factor": "1.0",
+            "line_total_eur": "1.17",
+            "encounter_id": "V2"
+          },
+          "prediction": {
+            "service_date": "2025-01-16",
+            "code": "1209",
+            "quantity": "1",
+            "factor": "1.000",
+            "line_total_eur": "1.17"
+          }
+        }
+      ]
+    }
+  ],
+  "groups": {
+    "Fachrichtung · Kardiologie": {
+      "Anzahl": 3,
+      "Exakt": 3
+    },
+    "Layout · letter": {
+      "Anzahl": 2,
+      "Exakt": 2
+    },
+    "Anlass · Rhythmusaufzeichnung bei Herzstolpern": {
+      "Anzahl": 1,
+      "Exakt": 1
+    },
+    "Qualität · Digital": {
+      "Anzahl": 10,
+      "Exakt": 10
+    },
+    "Positionen · 5": {
+      "Anzahl": 2,
+      "Exakt": 2
+    },
+    "Komplexität · Komplex": {
+      "Anzahl": 4,
+      "Exakt": 4
+    },
+    "Layout · compact": {
+      "Anzahl": 2,
+      "Exakt": 2
+    },
+    "Anlass · Verlaufskontrolle: Rhythmusaufzeichnung bei Herzstolpern": {
+      "Anzahl": 2,
+      "Exakt": 2
+    },
+    "Positionen · 3": {
+      "Anzahl": 3,
+      "Exakt": 3
+    },
+    "Komplexität · Einfach": {
+      "Anzahl": 6,
+      "Exakt": 6
+    },
+    "Layout · ledger": {
+      "Anzahl": 2,
+      "Exakt": 2
+    },
+    "Positionen · 2": {
+      "Anzahl": 3,
+      "Exakt": 3
+    },
+    "Fachrichtung · Pneumologie": {
+      "Anzahl": 3,
+      "Exakt": 3
+    },
+    "Layout · statement": {
+      "Anzahl": 1,
+      "Exakt": 1
+    },
+    "Anlass · Abklärung des pulmonalen Restvolumens": {
+      "Anzahl": 3,
+      "Exakt": 3
+    },
+    "Layout · timeline": {
+      "Anzahl": 1,
+      "Exakt": 1
+    },
+    "Layout · practice": {
+      "Anzahl": 2,
+      "Exakt": 2
+    },
+    "Positionen · 4": {
+      "Anzahl": 2,
+      "Exakt": 2
+    },
+    "Fachrichtung · Hals-Nasen-Ohrenheilkunde": {
+      "Anzahl": 2,
+      "Exakt": 2
+    },
+    "Anlass · Augenbewegungen bei Schwindel": {
+      "Anzahl": 1,
+      "Exakt": 1
+    },
+    "Anlass · Hörminderung im Sprachalltag": {
+      "Anzahl": 1,
+      "Exakt": 1
+    },
+    "Fachrichtung · Augenheilkunde": {
+      "Anzahl": 2,
+      "Exakt": 2
+    },
+    "Anlass · Objektive Bestimmung der Brechkraft": {
+      "Anzahl": 1,
+      "Exakt": 1
+    },
+    "Anlass · Probleme bei der Naheinstellung": {
+      "Anzahl": 1,
+      "Exakt": 1
+    }
+  },
+  "seconds": 0.132,
+  "calls": 0,
+  "counts": {
+    "correct": 33,
+    "incorrect": 0,
+    "missing": 0,
+    "extra": 0
+  },
+  "code_precision": 1.0,
+  "code_recall": 1.0,
+  "code_f1": 1.0,
+  "exact_lines": 1.0,
+  "field_accuracy": {
+    "service_date": 1.0,
+    "code": 1.0,
+    "quantity": 1.0,
+    "factor": 1.0,
+    "line_total_eur": 1.0
+  },
+  "exact": 1.0,
+  "number": 1.0,
+  "total": 1.0,
+  "sets": 1.0
+}

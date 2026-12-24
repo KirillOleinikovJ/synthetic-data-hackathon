@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.1",
+  "scenario_id": "diag_650_serie",
+  "billing_rule": "GOAE Stand 01.01.2002",
+  "invoice_number": "RE-8F92D24208-0003",
+  "patient_number": "P-8F92D24208-0003",
+  "issue_date": "2025-02-01",
+  "service_until": "2025-01-18",
+  "payment_due_date": "2025-02-15",
+  "currency": "EUR",
+  "diagnosis": "Verlaufskontrolle: Rhythmusaufzeichnung bei Herzstolpern",
+  "patient": {
+    "salutation": "Herr",
+    "full_name": "Hans-Christian Rosenow",
+    "birth_date": "1960-10-06",
+    "address": {
+      "street": "Vesna-Girschner-Weg 2-3",
+      "postal_code": "87386",
+      "city": "Lübben",
+      "country": "DE"
+    },
+    "patient_number": "P-8F92D24208-0003",
+    "first_name": "Hans-Christian",
+    "last_name": "Rosenow",
+    "academic_title": "",
+    "insurance_number": null
+  },
+  "provider": {
+    "physician_name": "Dr. Langern",
+    "specialty": "Kardiologie",
+    "address": {
+      "street": "Sibilla-Rust-Allee 9-4",
+      "postal_code": "50847",
+      "city": "Wittenberg",
+      "country": "DE"
+    },
+    "tax_id": null,
+    "lanr": null,
+    "bsnr": null
+  },
+  "bank": {
+    "bank_name": "Göttingen Bank",
+    "iban": "DE80370142335867276861",
+    "bic": "TYWNDETEXSJ"
+  },
+  "service_period_start": "2025-01-08",
+  "service_period_end": "2025-01-18",
+  "line_items": [
+    {
+      "service_date": "2025-01-08",
+      "code": "650",
+      "description": "Elektrokardiographische Untersuchung zur Feststellung einer Rhythmusstörung und/oder zur Verlaufskontrolle - gegebenenfalls als Notfall-EKG -",
+      "encounter_id": "V1",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "8.86",
+      "line_total_eur": "8.86"
+    },
+    {
+      "service_date": "2025-01-18",
+      "code": "650",
+      "description": "Elektrokardiographische Untersuchung zur Feststellung einer Rhythmusstörung und/oder zur Verlaufskontrolle - gegebenenfalls als Notfall-EKG -",
+      "encounter_id": "V2",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "8.86",
+      "line_total_eur": "8.86"
+    }
+  ],
+  "materials": [],
+  "totals": {
+    "services_eur": "17.72",
+    "materials_eur": "0.00",
+    "gross_eur": "17.72",
+    "tax_eur": "0.00"
+  },
+  "notes": "Synthetisches Trainingsdokument."
+}

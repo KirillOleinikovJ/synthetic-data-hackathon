@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.1",
+  "scenario_id": "diag_650",
+  "billing_rule": "GOAE Stand 01.01.2002",
+  "invoice_number": "RE-8F92D24208-0001",
+  "patient_number": "P-8F92D24208-0001",
+  "issue_date": "2025-02-01",
+  "service_until": "2025-01-20",
+  "payment_due_date": "2025-02-15",
+  "currency": "EUR",
+  "diagnosis": "Rhythmusaufzeichnung bei Herzstolpern",
+  "patient": {
+    "salutation": "Herr",
+    "full_name": "Attila Hertrampf",
+    "birth_date": "1996-05-24",
+    "address": {
+      "street": "Budigplatz 7/8",
+      "postal_code": "46632",
+      "city": "Kaiserslautern",
+      "country": "DE"
+    },
+    "patient_number": "P-8F92D24208-0001",
+    "first_name": "Attila",
+    "last_name": "Hertrampf",
+    "academic_title": "",
+    "insurance_number": null
+  },
+  "provider": {
+    "physician_name": "Dr. Löwer",
+    "specialty": "Kardiologie",
+    "address": {
+      "street": "Milka-Segebahn-Gasse 9161",
+      "postal_code": "64855",
+      "city": "Neuruppin",
+      "country": "DE"
+    },
+    "tax_id": null,
+    "lanr": null,
+    "bsnr": null
+  },
+  "bank": {
+    "bank_name": "Bremervörde Bank",
+    "iban": "DE07652994601533847248",
+    "bic": "GCIEDE3QGQL"
+  },
+  "service_period_start": "2025-01-03",
+  "service_period_end": "2025-01-20",
+  "line_items": [
+    {
+      "service_date": "2025-01-03",
+      "code": "1",
+      "description": "Beratung, auch mittels Fernsprecher",
+      "encounter_id": "V1",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "4.66",
+      "line_total_eur": "4.66"
+    },
+    {
+      "service_date": "2025-01-03",
+      "code": "650",
+      "description": "Elektrokardiographische Untersuchung zur Feststellung einer Rhythmusstörung und/oder zur Verlaufskontrolle - gegebenenfalls als Notfall-EKG -",
+      "encounter_id": "V1",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "8.86",
+      "line_total_eur": "8.86"
+    },
+    {
+      "service_date": "2025-01-13",
+      "code": "652",
+      "description": "Elektrokardiographische Untersuchung unter fortschreibender Registrierung (mindestens neun Ableitungen) in Ruhe und bei physikalisch definierter und reproduzierbarer Belastung (Ergometrie) - gegebenenfalls auch Belastungsänderung -",
+      "encounter_id": "V2",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "25.94",
+      "line_total_eur": "25.94"
+    },
+    {
+      "service_date": "2025-01-19",
+      "code": "651",
+      "description": "Elektrokardiographische Untersuchung in Ruhe - auch gegebenenfalls nach Belastung - mit Extremitäten- und Brustwandableitungen (mindestens neun Ableitungen)",
+      "encounter_id": "V3",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "14.75",
+      "line_total_eur": "14.75"
+    },
+    {
+      "service_date": "2025-01-20",
+      "code": "653",
+      "description": "Elektrokardiographische Untersuchung auf telemetrischem Wege",
+      "encounter_id": "V4",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "14.75",
+      "line_total_eur": "14.75"
+    }
+  ],
+  "materials": [],
+  "totals": {
+    "services_eur": "68.96",
+    "materials_eur": "0.00",
+    "gross_eur": "68.96",
+    "tax_eur": "0.00"
+  },
+  "notes": "Synthetisches Trainingsdokument."
+}

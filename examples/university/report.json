@@ -1,0 +1,965 @@
+{
+  "dataset_version": "training-pools-v1",
+  "count": 10,
+  "seed": 42,
+  "balance_specialties": false,
+  "max_visits": 5,
+  "requested_cases": null,
+  "planned_cases": null,
+  "selected_layouts": [
+    "letter",
+    "practice",
+    "statement",
+    "compact",
+    "ledger",
+    "timeline"
+  ],
+  "complex_pathway_invoices": 0,
+  "source": "rule-based",
+  "model": null,
+  "planning_calls": 0,
+  "catalog_version": "goae_diagnostics_v5",
+  "official_snapshot": {
+    "document": "BJNR015220982",
+    "xml_build": "20260915215501",
+    "url": "https://www.gesetze-im-internet.de/go__1982/xml.zip",
+    "sha256": "72ae14b98d883da904b7258f15fe0733a3a1762627a41c26804473e249243ae4"
+  },
+  "period_start": "2025-01-01",
+  "period_end": "2025-02-01",
+  "age_min": 18,
+  "age_max": 90,
+  "coverage": {
+    "cases": {
+      "diag_650": 1,
+      "diag_650_serie": 2,
+      "diag_607": 3,
+      "diag_1413": 1,
+      "diag_1400": 1,
+      "diag_1202": 1,
+      "diag_1203": 1
+    },
+    "missing_combinations": [],
+    "case_matrix": [
+      {
+        "specialty": "Kardiologie",
+        "case": "rhythm_review",
+        "count": 0,
+        "selected": false
+      },
+      {
+        "specialty": "Kardiologie",
+        "case": "rest_stress",
+        "count": 0,
+        "selected": false
+      },
+      {
+        "specialty": "Kardiologie",
+        "case": "telemetry_review",
+        "count": 0,
+        "selected": false
+      },
+      {
+        "specialty": "Pneumologie",
+        "case": "rest_spirometry",
+        "count": 0,
+        "selected": false
+      },
+      {
+        "specialty": "Pneumologie",
+        "case": "oxygen_series",
+        "count": 0,
+        "selected": false
+      },
+      {
+        "specialty": "Pneumologie",
+        "case": "exercise_review",
+        "count": 0,
+        "selected": false
+      },
+      {
+        "specialty": "Hals-Nasen-Ohrenheilkunde",
+        "case": "middle_ear",
+        "count": 0,
+        "selected": false
+      },
+      {
+        "specialty": "Hals-Nasen-Ohrenheilkunde",
+        "case": "vestibular_stages",
+        "count": 0,
+        "selected": false
+      },
+      {
+        "specialty": "Augenheilkunde",
+        "case": "visual_field_review",
+        "count": 0,
+        "selected": false
+      },
+      {
+        "specialty": "Augenheilkunde",
+        "case": "refraction_accommodation",
+        "count": 0,
+        "selected": false
+      },
+      {
+        "specialty": "Kardiologie",
+        "case": "rest_ecg_series",
+        "count": 0,
+        "selected": false
+      },
+      {
+        "specialty": "Kardiologie",
+        "case": "rhythm_stress_followup",
+        "count": 0,
+        "selected": false
+      },
+      {
+        "specialty": "Kardiologie",
+        "case": "telemetry_series",
+        "count": 0,
+        "selected": false
+      },
+      {
+        "specialty": "Pneumologie",
+        "case": "resistance_series",
+        "count": 0,
+        "selected": false
+      },
+      {
+        "specialty": "Pneumologie",
+        "case": "residual_volume",
+        "count": 0,
+        "selected": false
+      },
+      {
+        "specialty": "Pneumologie",
+        "case": "pleth_spiro_followup",
+        "count": 0,
+        "selected": false
+      },
+      {
+        "specialty": "Hals-Nasen-Ohrenheilkunde",
+        "case": "hearing_emissions",
+        "count": 0,
+        "selected": false
+      },
+      {
+        "specialty": "Hals-Nasen-Ohrenheilkunde",
+        "case": "audiology_series",
+        "count": 0,
+        "selected": false
+      },
+      {
+        "specialty": "Hals-Nasen-Ohrenheilkunde",
+        "case": "impedance_emissions",
+        "count": 0,
+        "selected": false
+      },
+      {
+        "specialty": "Augenheilkunde",
+        "case": "colour_tests",
+        "count": 0,
+        "selected": false
+      },
+      {
+        "specialty": "Augenheilkunde",
+        "case": "corneal_curve",
+        "count": 0,
+        "selected": false
+      },
+      {
+        "specialty": "Augenheilkunde",
+        "case": "twilight_series",
+        "count": 0,
+        "selected": false
+      },
+      {
+        "specialty": "Augenheilkunde",
+        "case": "dermatochalasis_bds",
+        "count": 0,
+        "selected": false
+      },
+      {
+        "specialty": "Augenheilkunde",
+        "case": "entropium",
+        "count": 0,
+        "selected": false
+      },
+      {
+        "specialty": "Augenheilkunde",
+        "case": "ptosis_bds",
+        "count": 0,
+        "selected": false
+      },
+      {
+        "specialty": "Kardiologie",
+        "case": "diag_650_serie",
+        "count": 2,
+        "selected": false
+      },
+      {
+        "specialty": "Kardiologie",
+        "case": "diag_650",
+        "count": 1,
+        "selected": false
+      },
+      {
+        "specialty": "Pneumologie",
+        "case": "diag_607",
+        "count": 3,
+        "selected": false
+      },
+      {
+        "specialty": "Hals-Nasen-Ohrenheilkunde",
+        "case": "diag_1400",
+        "count": 1,
+        "selected": false
+      },
+      {
+        "specialty": "Hals-Nasen-Ohrenheilkunde",
+        "case": "diag_1413",
+        "count": 1,
+        "selected": false
+      },
+      {
+        "specialty": "Augenheilkunde",
+        "case": "diag_1203",
+        "count": 1,
+        "selected": false
+      },
+      {
+        "specialty": "Augenheilkunde",
+        "case": "diag_1202",
+        "count": 1,
+        "selected": false
+      }
+    ],
+    "combinations": [
+      {
+        "specialty": "Kardiologie",
+        "visits": [
+          [
+            "1",
+            "650"
+          ],
+          [
+            "652"
+          ],
+          [
+            "651"
+          ],
+          [
+            "653"
+          ]
+        ],
+        "count": 1
+      },
+      {
+        "specialty": "Kardiologie",
+        "visits": [
+          [
+            "1",
+            "650"
+          ],
+          [
+            "650"
+          ]
+        ],
+        "count": 1
+      },
+      {
+        "specialty": "Kardiologie",
+        "visits": [
+          [
+            "650"
+          ],
+          [
+            "650"
+          ]
+        ],
+        "count": 1
+      },
+      {
+        "specialty": "Pneumologie",
+        "visits": [
+          [
+            "607"
+          ],
+          [
+            "610"
+          ],
+          [
+            "610"
+          ],
+          [
+            "606"
+          ],
+          [
+            "605"
+          ]
+        ],
+        "count": 1
+      },
+      {
+        "specialty": "Pneumologie",
+        "visits": [
+          [
+            "1",
+            "607"
+          ]
+        ],
+        "count": 1
+      },
+      {
+        "specialty": "Pneumologie",
+        "visits": [
+          [
+            "1",
+            "607"
+          ],
+          [
+            "603"
+          ],
+          [
+            "602"
+          ]
+        ],
+        "count": 1
+      },
+      {
+        "specialty": "Hals-Nasen-Ohrenheilkunde",
+        "visits": [
+          [
+            "1413"
+          ],
+          [
+            "1412"
+          ],
+          [
+            "1400"
+          ]
+        ],
+        "count": 1
+      },
+      {
+        "specialty": "Hals-Nasen-Ohrenheilkunde",
+        "visits": [
+          [
+            "1",
+            "1400"
+          ],
+          [
+            "1409"
+          ],
+          [
+            "1413"
+          ]
+        ],
+        "count": 1
+      },
+      {
+        "specialty": "Augenheilkunde",
+        "visits": [
+          [
+            "1",
+            "1202"
+          ]
+        ],
+        "count": 1
+      },
+      {
+        "specialty": "Augenheilkunde",
+        "visits": [
+          [
+            "1",
+            "1203"
+          ],
+          [
+            "1209"
+          ]
+        ],
+        "count": 1
+      }
+    ],
+    "unique_structures": 10,
+    "repeated_structures": 0,
+    "largest_structure_count": 1,
+    "largest_structure_share": 0.1,
+    "unique_compositions_ignoring_visit_order": 10,
+    "largest_composition_share_ignoring_visit_order": 0.1,
+    "layouts": {
+      "letter": 2,
+      "compact": 2,
+      "ledger": 2,
+      "statement": 1,
+      "timeline": 1,
+      "practice": 2
+    },
+    "visits": {
+      "4": 1,
+      "2": 3,
+      "5": 1,
+      "1": 2,
+      "3": 3
+    },
+    "lines": {
+      "5": 2,
+      "3": 3,
+      "2": 3,
+      "4": 2
+    },
+    "specialties": {
+      "Kardiologie": 3,
+      "Pneumologie": 3,
+      "Hals-Nasen-Ohrenheilkunde": 2,
+      "Augenheilkunde": 2
+    },
+    "billed_codes": {
+      "1": 7,
+      "650": 5,
+      "652": 1,
+      "651": 1,
+      "653": 1,
+      "607": 3,
+      "610": 2,
+      "606": 1,
+      "605": 1,
+      "603": 1,
+      "602": 1,
+      "1413": 2,
+      "1412": 1,
+      "1400": 2,
+      "1409": 1,
+      "1202": 1,
+      "1203": 1,
+      "1209": 1
+    },
+    "layout_and_visit_count": [
+      {
+        "layout": "compact",
+        "visits": 2,
+        "consultation": true,
+        "count": 1
+      },
+      {
+        "layout": "compact",
+        "visits": 3,
+        "consultation": true,
+        "count": 1
+      },
+      {
+        "layout": "ledger",
+        "visits": 1,
+        "consultation": true,
+        "count": 1
+      },
+      {
+        "layout": "ledger",
+        "visits": 2,
+        "consultation": false,
+        "count": 1
+      },
+      {
+        "layout": "letter",
+        "visits": 3,
+        "consultation": false,
+        "count": 1
+      },
+      {
+        "layout": "letter",
+        "visits": 4,
+        "consultation": true,
+        "count": 1
+      },
+      {
+        "layout": "practice",
+        "visits": 2,
+        "consultation": true,
+        "count": 1
+      },
+      {
+        "layout": "practice",
+        "visits": 3,
+        "consultation": true,
+        "count": 1
+      },
+      {
+        "layout": "statement",
+        "visits": 5,
+        "consultation": false,
+        "count": 1
+      },
+      {
+        "layout": "timeline",
+        "visits": 1,
+        "consultation": true,
+        "count": 1
+      }
+    ]
+  },
+  "composition_scope": "Configured diagnostic visits and, when selected, configured ophthalmic pathways.",
+  "structure_definition": "Specialty and ordered visits, each with its billed service codes.",
+  "invoices": [
+    {
+      "invoice_number": "RE-8F92D24208-0001",
+      "specialty": "Kardiologie",
+      "layout": "letter",
+      "line_audit_version": 1,
+      "age_range": [
+        18,
+        90
+      ],
+      "variant": null,
+      "indication": "diag_650",
+      "diagnosis": "Rhythmusaufzeichnung bei Herzstolpern",
+      "gross": "68.96",
+      "materials": false,
+      "primary_codes_by_visit": [
+        "650",
+        "652",
+        "651",
+        "653"
+      ],
+      "consultation": true,
+      "service_codes_by_visit": [
+        [
+          "1",
+          "650"
+        ],
+        [
+          "652"
+        ],
+        [
+          "651"
+        ],
+        [
+          "653"
+        ]
+      ],
+      "scenario": "diag_650",
+      "line_count": 5,
+      "files": {
+        "pdf": "RE-8F92D24208-0001.pdf",
+        "json": "RE-8F92D24208-0001.json"
+      },
+      "sha256": {
+        "pdf": "193ced5fe12be254eb0cd007c728a80d5992c4a445e53fdc2f67f784b0fd2023",
+        "json": "fc2f9ca89e572d0410cf493cfdbf96169f8286ef7bd46b5affd4048dab7545b9"
+      }
+    },
+    {
+      "invoice_number": "RE-8F92D24208-0002",
+      "specialty": "Kardiologie",
+      "layout": "compact",
+      "line_audit_version": 1,
+      "age_range": [
+        18,
+        90
+      ],
+      "variant": null,
+      "indication": "diag_650_serie",
+      "diagnosis": "Verlaufskontrolle: Rhythmusaufzeichnung bei Herzstolpern",
+      "gross": "28.44",
+      "materials": false,
+      "primary_codes_by_visit": [
+        "650",
+        "650"
+      ],
+      "consultation": true,
+      "service_codes_by_visit": [
+        [
+          "1",
+          "650"
+        ],
+        [
+          "650"
+        ]
+      ],
+      "scenario": "diag_650_serie",
+      "line_count": 3,
+      "files": {
+        "pdf": "RE-8F92D24208-0002.pdf",
+        "json": "RE-8F92D24208-0002.json"
+      },
+      "sha256": {
+        "pdf": "e7be95b9546eedcf189360c4859c527da4e4a129b1fbff8be09412290cd48989",
+        "json": "021b442d984de734b082155967b38137ebb68fb68c9e9eeaf2e4e6f88ea0e805"
+      }
+    },
+    {
+      "invoice_number": "RE-8F92D24208-0003",
+      "specialty": "Kardiologie",
+      "layout": "ledger",
+      "line_audit_version": 1,
+      "age_range": [
+        18,
+        90
+      ],
+      "variant": null,
+      "indication": "diag_650_serie",
+      "diagnosis": "Verlaufskontrolle: Rhythmusaufzeichnung bei Herzstolpern",
+      "gross": "17.72",
+      "materials": false,
+      "primary_codes_by_visit": [
+        "650",
+        "650"
+      ],
+      "consultation": false,
+      "service_codes_by_visit": [
+        [
+          "650"
+        ],
+        [
+          "650"
+        ]
+      ],
+      "scenario": "diag_650_serie",
+      "line_count": 2,
+      "files": {
+        "pdf": "RE-8F92D24208-0003.pdf",
+        "json": "RE-8F92D24208-0003.json"
+      },
+      "sha256": {
+        "pdf": "f6b33b369c018256953ab7aaa1c1bd13eb57555f20da1b5ad75ba39dc80d5a27",
+        "json": "434f303861b8387dfb302b3ceeb19e625e60e222f2f1611b81a2b69553aa33f9"
+      }
+    },
+    {
+      "invoice_number": "RE-8F92D24208-0004",
+      "specialty": "Pneumologie",
+      "layout": "statement",
+      "line_audit_version": 1,
+      "age_range": [
+        18,
+        90
+      ],
+      "variant": null,
+      "indication": "diag_607",
+      "diagnosis": "Abklärung des pulmonalen Restvolumens",
+      "gross": "120.83",
+      "materials": false,
+      "primary_codes_by_visit": [
+        "607",
+        "610",
+        "610",
+        "606",
+        "605"
+      ],
+      "consultation": false,
+      "service_codes_by_visit": [
+        [
+          "607"
+        ],
+        [
+          "610"
+        ],
+        [
+          "610"
+        ],
+        [
+          "606"
+        ],
+        [
+          "605"
+        ]
+      ],
+      "scenario": "diag_607",
+      "line_count": 5,
+      "files": {
+        "pdf": "RE-8F92D24208-0004.pdf",
+        "json": "RE-8F92D24208-0004.json"
+      },
+      "sha256": {
+        "pdf": "9277c8fd0b266795573c618c0c2956f59f8860fbcac9b2eb556bb38e864f39ee",
+        "json": "38eb344fa4321ec65f89e10ea5add90c486c6f3b315d8961c39b1ed9707371b3"
+      }
+    },
+    {
+      "invoice_number": "RE-8F92D24208-0005",
+      "specialty": "Pneumologie",
+      "layout": "timeline",
+      "line_audit_version": 1,
+      "age_range": [
+        18,
+        90
+      ],
+      "variant": null,
+      "indication": "diag_607",
+      "diagnosis": "Abklärung des pulmonalen Restvolumens",
+      "gross": "22.50",
+      "materials": false,
+      "primary_codes_by_visit": [
+        "607"
+      ],
+      "consultation": true,
+      "service_codes_by_visit": [
+        [
+          "1",
+          "607"
+        ]
+      ],
+      "scenario": "diag_607",
+      "line_count": 2,
+      "files": {
+        "pdf": "RE-8F92D24208-0005.pdf",
+        "json": "RE-8F92D24208-0005.json"
+      },
+      "sha256": {
+        "pdf": "7875ee80e292d5657e127d6bcf207e593a111a66032616ca2f285e6ef7ebcbcf",
+        "json": "103cbd1bc2ce1bde598e22a2c6f5da21b96125fa053b16c501b7619fe9a96774"
+      }
+    },
+    {
+      "invoice_number": "RE-8F92D24208-0006",
+      "specialty": "Pneumologie",
+      "layout": "practice",
+      "line_audit_version": 1,
+      "age_range": [
+        18,
+        90
+      ],
+      "variant": null,
+      "indication": "diag_607",
+      "diagnosis": "Abklärung des pulmonalen Restvolumens",
+      "gross": "36.61",
+      "materials": false,
+      "primary_codes_by_visit": [
+        "607",
+        "603",
+        "602"
+      ],
+      "consultation": true,
+      "service_codes_by_visit": [
+        [
+          "1",
+          "607"
+        ],
+        [
+          "603"
+        ],
+        [
+          "602"
+        ]
+      ],
+      "scenario": "diag_607",
+      "line_count": 4,
+      "files": {
+        "pdf": "RE-8F92D24208-0006.pdf",
+        "json": "RE-8F92D24208-0006.json"
+      },
+      "sha256": {
+        "pdf": "ddc290a397644bcfc0bffd81e761f73df78fc8684d0c023debe4263f72aa659a",
+        "json": "4e16b74c7695760a8184fea61352f55625bac20aba1c0c8eb714268a1b4770fd"
+      }
+    },
+    {
+      "invoice_number": "RE-8F92D24208-0007",
+      "specialty": "Hals-Nasen-Ohrenheilkunde",
+      "layout": "letter",
+      "line_audit_version": 1,
+      "age_range": [
+        18,
+        90
+      ],
+      "variant": null,
+      "indication": "diag_1413",
+      "diagnosis": "Augenbewegungen bei Schwindel",
+      "gross": "25.18",
+      "materials": false,
+      "primary_codes_by_visit": [
+        "1413",
+        "1412",
+        "1400"
+      ],
+      "consultation": false,
+      "service_codes_by_visit": [
+        [
+          "1413"
+        ],
+        [
+          "1412"
+        ],
+        [
+          "1400"
+        ]
+      ],
+      "scenario": "diag_1413",
+      "line_count": 3,
+      "files": {
+        "pdf": "RE-8F92D24208-0007.pdf",
+        "json": "RE-8F92D24208-0007.json"
+      },
+      "sha256": {
+        "pdf": "7e84313dc43feadaba0f78a0ea51e6f0161cb9ae81f102533c0b798148764d36",
+        "json": "d2d633428f63d79a878684b7fe3f54f241ac9b97688f0c61ef8a0402eac50d74"
+      }
+    },
+    {
+      "invoice_number": "RE-8F92D24208-0008",
+      "specialty": "Hals-Nasen-Ohrenheilkunde",
+      "layout": "compact",
+      "line_audit_version": 1,
+      "age_range": [
+        18,
+        90
+      ],
+      "variant": null,
+      "indication": "diag_1400",
+      "diagnosis": "Hörminderung im Sprachalltag",
+      "gross": "51.58",
+      "materials": false,
+      "primary_codes_by_visit": [
+        "1400",
+        "1409",
+        "1413"
+      ],
+      "consultation": true,
+      "service_codes_by_visit": [
+        [
+          "1",
+          "1400"
+        ],
+        [
+          "1409"
+        ],
+        [
+          "1413"
+        ]
+      ],
+      "scenario": "diag_1400",
+      "line_count": 4,
+      "files": {
+        "pdf": "RE-8F92D24208-0008.pdf",
+        "json": "RE-8F92D24208-0008.json"
+      },
+      "sha256": {
+        "pdf": "efdb03e7dc9c36b08aa0e37ceb5684e1d9d735952f60b6286e0ecd782d8932dc",
+        "json": "15720c77ba21d8dc7d39b0e3236476f1ae1cba830eabf01e8d765dcce11b3425"
+      }
+    },
+    {
+      "invoice_number": "RE-8F92D24208-0009",
+      "specialty": "Augenheilkunde",
+      "layout": "ledger",
+      "line_audit_version": 1,
+      "age_range": [
+        18,
+        90
+      ],
+      "variant": null,
+      "indication": "diag_1202",
+      "diagnosis": "Objektive Bestimmung der Brechkraft",
+      "gross": "12.70",
+      "materials": false,
+      "primary_codes_by_visit": [
+        "1202"
+      ],
+      "consultation": true,
+      "service_codes_by_visit": [
+        [
+          "1",
+          "1202"
+        ]
+      ],
+      "scenario": "diag_1202",
+      "line_count": 2,
+      "files": {
+        "pdf": "RE-8F92D24208-0009.pdf",
+        "json": "RE-8F92D24208-0009.json"
+      },
+      "sha256": {
+        "pdf": "c3318fcfab3732a51823397b22c011c455e60c475e465143ce80100e91921097",
+        "json": "f4074d527a8689a2572fbeffd73fbfbf12b37c995f4aea64133288776639fc20"
+      }
+    },
+    {
+      "invoice_number": "RE-8F92D24208-000A",
+      "specialty": "Augenheilkunde",
+      "layout": "practice",
+      "line_audit_version": 1,
+      "age_range": [
+        18,
+        90
+      ],
+      "variant": null,
+      "indication": "diag_1203",
+      "diagnosis": "Probleme bei der Naheinstellung",
+      "gross": "9.33",
+      "materials": false,
+      "primary_codes_by_visit": [
+        "1203",
+        "1209"
+      ],
+      "consultation": true,
+      "service_codes_by_visit": [
+        [
+          "1",
+          "1203"
+        ],
+        [
+          "1209"
+        ]
+      ],
+      "scenario": "diag_1203",
+      "line_count": 3,
+      "files": {
+        "pdf": "RE-8F92D24208-000A.pdf",
+        "json": "RE-8F92D24208-000A.json"
+      },
+      "sha256": {
+        "pdf": "e8b822c3869050c04bb39a0ecb459b348a41e1ade2c859fc7fb3033d372fe6e6",
+        "json": "79fa02db240ccffd2d3bff8df5ef49a3a4ab47680fce63f471e95e489caf20e3"
+      }
+    }
+  ],
+  "quality_mode": "Digital",
+  "multipage": 1,
+  "quotas": {
+    "Kardiologie": 3,
+    "Pneumologie": 3,
+    "Hals-Nasen-Ohrenheilkunde": 2,
+    "Augenheilkunde": 2
+  },
+  "planning": null,
+  "studio_settings": {
+    "quality_mode": "Digital",
+    "quotas": {
+      "Kardiologie": 3,
+      "Pneumologie": 3,
+      "Hals-Nasen-Ohrenheilkunde": 2,
+      "Augenheilkunde": 2
+    },
+    "layouts": [
+      "letter",
+      "practice",
+      "statement",
+      "compact",
+      "ledger",
+      "timeline"
+    ],
+    "ages": [
+      18,
+      90
+    ],
+    "start": "2025-01-01",
+    "end": "2025-02-01",
+    "seed": 42,
+    "max_visits": 5
+  },
+  "quality": {
+    "findings": [
+      {
+        "rule": "S00",
+        "severity": "Annahme",
+        "field": "Anlass",
+        "message": "Synthetischer Anlass ohne klinische Bestätigung.",
+        "resolution": "Fachlich prüfen."
+      }
+    ],
+    "checked": 10,
+    "errors": [],
+    "warnings": [],
+    "at": "2026-12-24T23:27:56+00:00"
+  },
+  "generation_seconds": 0.38
+}

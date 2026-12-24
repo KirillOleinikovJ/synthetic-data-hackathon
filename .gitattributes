@@ -1,2 +1,5 @@
 # Keep the demo JSON byte-identical to its archived copy and SHA-256 manifest.
 examples/visit-batch/pairs/*.json -text
+examples/university/pairs/*.json -text whitespace=cr-at-eol
+examples/university/pairs/*.pdf binary
+examples/university/manifest.jsonl -text

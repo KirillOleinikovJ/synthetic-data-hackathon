@@ -1,0 +1,1436 @@
+[
+  {
+    "id": "diag_650_serie",
+    "specialty": "Kardiologie",
+    "lead": "650",
+    "repeat": true,
+    "label": "Verlaufskontrolle: Rhythmusaufzeichnung bei Herzstolpern",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      2,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "650",
+      "651",
+      "652",
+      "653"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_650",
+    "specialty": "Kardiologie",
+    "lead": "650",
+    "repeat": false,
+    "label": "Rhythmusaufzeichnung bei Herzstolpern",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      1,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "650",
+      "651",
+      "652",
+      "653"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_651_serie",
+    "specialty": "Kardiologie",
+    "lead": "651",
+    "repeat": true,
+    "label": "Verlaufskontrolle: Ruhe-EKG bei unklarem Herzklopfen",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      2,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "650",
+      "651",
+      "652",
+      "653"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_651",
+    "specialty": "Kardiologie",
+    "lead": "651",
+    "repeat": false,
+    "label": "Ruhe-EKG bei unklarem Herzklopfen",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      1,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "650",
+      "651",
+      "652",
+      "653"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_652_serie",
+    "specialty": "Kardiologie",
+    "lead": "652",
+    "repeat": true,
+    "label": "Verlaufskontrolle: Belastungs-EKG bei Belastungsbeschwerden",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      2,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "650",
+      "651",
+      "652",
+      "653"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_652",
+    "specialty": "Kardiologie",
+    "lead": "652",
+    "repeat": false,
+    "label": "Belastungs-EKG bei Belastungsbeschwerden",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      1,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "650",
+      "651",
+      "652",
+      "653"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_653",
+    "specialty": "Kardiologie",
+    "lead": "653",
+    "repeat": false,
+    "label": "Telemetrische Rhythmusbeobachtung",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      1,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "650",
+      "651",
+      "652",
+      "653"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_605_serie",
+    "specialty": "Pneumologie",
+    "lead": "605",
+    "repeat": true,
+    "label": "Verlaufskontrolle: Ruhespirographie bei Atembeschwerden",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      2,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "605",
+      "606",
+      "608",
+      "603",
+      "607",
+      "610",
+      "602"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_605",
+    "specialty": "Pneumologie",
+    "lead": "605",
+    "repeat": false,
+    "label": "Ruhespirographie bei Atembeschwerden",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      1,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "605",
+      "606",
+      "608",
+      "603",
+      "607",
+      "610",
+      "602"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_606",
+    "specialty": "Pneumologie",
+    "lead": "606",
+    "repeat": false,
+    "label": "Spiroergometrie bei verminderter Belastbarkeit",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      1,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "605",
+      "606",
+      "608",
+      "603",
+      "607",
+      "610",
+      "602"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_608",
+    "specialty": "Pneumologie",
+    "lead": "608",
+    "repeat": false,
+    "label": "Orientierende Prüfung der Atemvolumina",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      1,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "605",
+      "606",
+      "608",
+      "603",
+      "607",
+      "610",
+      "602"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_603_serie",
+    "specialty": "Pneumologie",
+    "lead": "603",
+    "repeat": true,
+    "label": "Verlaufskontrolle: Atemwegswiderstand bei erschwerter Atmung",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      2,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "605",
+      "606",
+      "608",
+      "603",
+      "607",
+      "610",
+      "602"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_603",
+    "specialty": "Pneumologie",
+    "lead": "603",
+    "repeat": false,
+    "label": "Atemwegswiderstand bei erschwerter Atmung",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      1,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "605",
+      "606",
+      "608",
+      "603",
+      "607",
+      "610",
+      "602"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_607",
+    "specialty": "Pneumologie",
+    "lead": "607",
+    "repeat": false,
+    "label": "Abklärung des pulmonalen Restvolumens",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      1,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "605",
+      "606",
+      "608",
+      "603",
+      "607",
+      "610",
+      "602"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_610",
+    "specialty": "Pneumologie",
+    "lead": "610",
+    "repeat": false,
+    "label": "Untersuchung der Lungenmechanik",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      1,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "605",
+      "606",
+      "608",
+      "603",
+      "607",
+      "610",
+      "602"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_602_serie",
+    "specialty": "Pneumologie",
+    "lead": "602",
+    "repeat": true,
+    "label": "Verlaufskontrolle: Kontrolle der Sauerstoffsättigung",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      2,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "605",
+      "606",
+      "608",
+      "603",
+      "607",
+      "610",
+      "602"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_602",
+    "specialty": "Pneumologie",
+    "lead": "602",
+    "repeat": false,
+    "label": "Kontrolle der Sauerstoffsättigung",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      1,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "605",
+      "606",
+      "608",
+      "603",
+      "607",
+      "610",
+      "602"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_1400_serie",
+    "specialty": "Hals-Nasen-Ohrenheilkunde",
+    "lead": "1400",
+    "repeat": true,
+    "label": "Verlaufskontrolle: Hörminderung im Sprachalltag",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      2,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "1400",
+      "1401",
+      "1407",
+      "1409",
+      "1412",
+      "1413"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_1400",
+    "specialty": "Hals-Nasen-Ohrenheilkunde",
+    "lead": "1400",
+    "repeat": false,
+    "label": "Hörminderung im Sprachalltag",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      1,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "1400",
+      "1401",
+      "1407",
+      "1409",
+      "1412",
+      "1413"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_1401",
+    "specialty": "Hals-Nasen-Ohrenheilkunde",
+    "lead": "1401",
+    "repeat": false,
+    "label": "Orientierende audiologische Abklärung",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      1,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "1400",
+      "1401",
+      "1407",
+      "1409",
+      "1412",
+      "1413"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_1407_serie",
+    "specialty": "Hals-Nasen-Ohrenheilkunde",
+    "lead": "1407",
+    "repeat": true,
+    "label": "Verlaufskontrolle: Mittelohrfunktion bei Druckgefühl",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      2,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "1400",
+      "1401",
+      "1407",
+      "1409",
+      "1412",
+      "1413"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_1407",
+    "specialty": "Hals-Nasen-Ohrenheilkunde",
+    "lead": "1407",
+    "repeat": false,
+    "label": "Mittelohrfunktion bei Druckgefühl",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      1,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "1400",
+      "1401",
+      "1407",
+      "1409",
+      "1412",
+      "1413"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_1409",
+    "specialty": "Hals-Nasen-Ohrenheilkunde",
+    "lead": "1409",
+    "repeat": false,
+    "label": "Abklärung der Innenohrfunktion",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      1,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "1400",
+      "1401",
+      "1407",
+      "1409",
+      "1412",
+      "1413"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_1412_serie",
+    "specialty": "Hals-Nasen-Ohrenheilkunde",
+    "lead": "1412",
+    "repeat": true,
+    "label": "Verlaufskontrolle: Standunsicherheit und Gleichgewicht",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      2,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "1400",
+      "1401",
+      "1407",
+      "1409",
+      "1412",
+      "1413"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_1412",
+    "specialty": "Hals-Nasen-Ohrenheilkunde",
+    "lead": "1412",
+    "repeat": false,
+    "label": "Standunsicherheit und Gleichgewicht",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      1,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "1400",
+      "1401",
+      "1407",
+      "1409",
+      "1412",
+      "1413"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_1413",
+    "specialty": "Hals-Nasen-Ohrenheilkunde",
+    "lead": "1413",
+    "repeat": false,
+    "label": "Augenbewegungen bei Schwindel",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      1,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "1400",
+      "1401",
+      "1407",
+      "1409",
+      "1412",
+      "1413"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_1200",
+    "specialty": "Augenheilkunde",
+    "lead": "1200",
+    "repeat": false,
+    "label": "Unscharfes Sehen in der Ferne",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      1,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "1200",
+      "1203",
+      "1204",
+      "1209",
+      "1216",
+      "1217",
+      "1225",
+      "1226",
+      "1228",
+      "1229",
+      "1233",
+      "1234",
+      "1235",
+      "1236",
+      "1201",
+      "1202",
+      "1227",
+      "1241",
+      "1244"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_1203_serie",
+    "specialty": "Augenheilkunde",
+    "lead": "1203",
+    "repeat": true,
+    "label": "Verlaufskontrolle: Probleme bei der Naheinstellung",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      2,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "1200",
+      "1203",
+      "1204",
+      "1209",
+      "1216",
+      "1217",
+      "1225",
+      "1226",
+      "1228",
+      "1229",
+      "1233",
+      "1234",
+      "1235",
+      "1236",
+      "1201",
+      "1202",
+      "1227",
+      "1241",
+      "1244"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_1203",
+    "specialty": "Augenheilkunde",
+    "lead": "1203",
+    "repeat": false,
+    "label": "Probleme bei der Naheinstellung",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      1,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "1200",
+      "1203",
+      "1204",
+      "1209",
+      "1216",
+      "1217",
+      "1225",
+      "1226",
+      "1228",
+      "1229",
+      "1233",
+      "1234",
+      "1235",
+      "1236",
+      "1201",
+      "1202",
+      "1227",
+      "1241",
+      "1244"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_1204",
+    "specialty": "Augenheilkunde",
+    "lead": "1204",
+    "repeat": false,
+    "label": "Abklärung der Hornhautkrümmung",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      1,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "1200",
+      "1203",
+      "1204",
+      "1209",
+      "1216",
+      "1217",
+      "1225",
+      "1226",
+      "1228",
+      "1229",
+      "1233",
+      "1234",
+      "1235",
+      "1236",
+      "1201",
+      "1202",
+      "1227",
+      "1241",
+      "1244"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_1209_serie",
+    "specialty": "Augenheilkunde",
+    "lead": "1209",
+    "repeat": true,
+    "label": "Verlaufskontrolle: Trockenheitsgefühl der Augen",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      2,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "1200",
+      "1203",
+      "1204",
+      "1209",
+      "1216",
+      "1217",
+      "1225",
+      "1226",
+      "1228",
+      "1229",
+      "1233",
+      "1234",
+      "1235",
+      "1236",
+      "1201",
+      "1202",
+      "1227",
+      "1241",
+      "1244"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_1209",
+    "specialty": "Augenheilkunde",
+    "lead": "1209",
+    "repeat": false,
+    "label": "Trockenheitsgefühl der Augen",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      1,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "1200",
+      "1203",
+      "1204",
+      "1209",
+      "1216",
+      "1217",
+      "1225",
+      "1226",
+      "1228",
+      "1229",
+      "1233",
+      "1234",
+      "1235",
+      "1236",
+      "1201",
+      "1202",
+      "1227",
+      "1241",
+      "1244"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_1216",
+    "specialty": "Augenheilkunde",
+    "lead": "1216",
+    "repeat": false,
+    "label": "Abklärung einer Augenfehlstellung",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      1,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "1200",
+      "1203",
+      "1204",
+      "1209",
+      "1216",
+      "1217",
+      "1225",
+      "1226",
+      "1228",
+      "1229",
+      "1233",
+      "1234",
+      "1235",
+      "1236",
+      "1201",
+      "1202",
+      "1227",
+      "1241",
+      "1244"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_1217",
+    "specialty": "Augenheilkunde",
+    "lead": "1217",
+    "repeat": false,
+    "label": "Beschwerden beim beidäugigen Sehen",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      1,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "1200",
+      "1203",
+      "1204",
+      "1209",
+      "1216",
+      "1217",
+      "1225",
+      "1226",
+      "1228",
+      "1229",
+      "1233",
+      "1234",
+      "1235",
+      "1236",
+      "1201",
+      "1202",
+      "1227",
+      "1241",
+      "1244"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_1225",
+    "specialty": "Augenheilkunde",
+    "lead": "1225",
+    "repeat": false,
+    "label": "Orientierende Gesichtsfeldprüfung",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      1,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "1200",
+      "1203",
+      "1204",
+      "1209",
+      "1216",
+      "1217",
+      "1225",
+      "1226",
+      "1228",
+      "1229",
+      "1233",
+      "1234",
+      "1235",
+      "1236",
+      "1201",
+      "1202",
+      "1227",
+      "1241",
+      "1244"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_1226_serie",
+    "specialty": "Augenheilkunde",
+    "lead": "1226",
+    "repeat": true,
+    "label": "Verlaufskontrolle: Gesichtsfeldausfälle bei Lichtreizen",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      2,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "1200",
+      "1203",
+      "1204",
+      "1209",
+      "1216",
+      "1217",
+      "1225",
+      "1226",
+      "1228",
+      "1229",
+      "1233",
+      "1234",
+      "1235",
+      "1236",
+      "1201",
+      "1202",
+      "1227",
+      "1241",
+      "1244"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_1226",
+    "specialty": "Augenheilkunde",
+    "lead": "1226",
+    "repeat": false,
+    "label": "Gesichtsfeldausfälle bei Lichtreizen",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      1,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "1200",
+      "1203",
+      "1204",
+      "1209",
+      "1216",
+      "1217",
+      "1225",
+      "1226",
+      "1228",
+      "1229",
+      "1233",
+      "1234",
+      "1235",
+      "1236",
+      "1201",
+      "1202",
+      "1227",
+      "1241",
+      "1244"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_1228",
+    "specialty": "Augenheilkunde",
+    "lead": "1228",
+    "repeat": false,
+    "label": "Auffällige Farbwahrnehmung",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      1,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "1200",
+      "1203",
+      "1204",
+      "1209",
+      "1216",
+      "1217",
+      "1225",
+      "1226",
+      "1228",
+      "1229",
+      "1233",
+      "1234",
+      "1235",
+      "1236",
+      "1201",
+      "1202",
+      "1227",
+      "1241",
+      "1244"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_1229",
+    "specialty": "Augenheilkunde",
+    "lead": "1229",
+    "repeat": false,
+    "label": "Differenzierung einer Farbsinnstörung",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      1,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "1200",
+      "1203",
+      "1204",
+      "1209",
+      "1216",
+      "1217",
+      "1225",
+      "1226",
+      "1228",
+      "1229",
+      "1233",
+      "1234",
+      "1235",
+      "1236",
+      "1201",
+      "1202",
+      "1227",
+      "1241",
+      "1244"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_1233",
+    "specialty": "Augenheilkunde",
+    "lead": "1233",
+    "repeat": false,
+    "label": "Verzögerte Dunkelanpassung",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      1,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "1200",
+      "1203",
+      "1204",
+      "1209",
+      "1216",
+      "1217",
+      "1225",
+      "1226",
+      "1228",
+      "1229",
+      "1233",
+      "1234",
+      "1235",
+      "1236",
+      "1201",
+      "1202",
+      "1227",
+      "1241",
+      "1244"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_1234",
+    "specialty": "Augenheilkunde",
+    "lead": "1234",
+    "repeat": false,
+    "label": "Sehprobleme in der Dämmerung",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      1,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "1200",
+      "1203",
+      "1204",
+      "1209",
+      "1216",
+      "1217",
+      "1225",
+      "1226",
+      "1228",
+      "1229",
+      "1233",
+      "1234",
+      "1235",
+      "1236",
+      "1201",
+      "1202",
+      "1227",
+      "1241",
+      "1244"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_1235",
+    "specialty": "Augenheilkunde",
+    "lead": "1235",
+    "repeat": false,
+    "label": "Blendempfindlichkeit in der Dämmerung",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      1,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "1200",
+      "1203",
+      "1204",
+      "1209",
+      "1216",
+      "1217",
+      "1225",
+      "1226",
+      "1228",
+      "1229",
+      "1233",
+      "1234",
+      "1235",
+      "1236",
+      "1201",
+      "1202",
+      "1227",
+      "1241",
+      "1244"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_1236",
+    "specialty": "Augenheilkunde",
+    "lead": "1236",
+    "repeat": false,
+    "label": "Verzögerte Erholung nach Blendung",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      1,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "1200",
+      "1203",
+      "1204",
+      "1209",
+      "1216",
+      "1217",
+      "1225",
+      "1226",
+      "1228",
+      "1229",
+      "1233",
+      "1234",
+      "1235",
+      "1236",
+      "1201",
+      "1202",
+      "1227",
+      "1241",
+      "1244"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_1201",
+    "specialty": "Augenheilkunde",
+    "lead": "1201",
+    "repeat": false,
+    "label": "Refraktionsabklärung bei verzerrtem Sehen",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      1,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "1200",
+      "1203",
+      "1204",
+      "1209",
+      "1216",
+      "1217",
+      "1225",
+      "1226",
+      "1228",
+      "1229",
+      "1233",
+      "1234",
+      "1235",
+      "1236",
+      "1201",
+      "1202",
+      "1227",
+      "1241",
+      "1244"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_1202",
+    "specialty": "Augenheilkunde",
+    "lead": "1202",
+    "repeat": false,
+    "label": "Objektive Bestimmung der Brechkraft",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      1,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "1200",
+      "1203",
+      "1204",
+      "1209",
+      "1216",
+      "1217",
+      "1225",
+      "1226",
+      "1228",
+      "1229",
+      "1233",
+      "1234",
+      "1235",
+      "1236",
+      "1201",
+      "1202",
+      "1227",
+      "1241",
+      "1244"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_1227",
+    "specialty": "Augenheilkunde",
+    "lead": "1227",
+    "repeat": false,
+    "label": "Statische Prüfung des Gesichtsfeldprofils",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      1,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "1200",
+      "1203",
+      "1204",
+      "1209",
+      "1216",
+      "1217",
+      "1225",
+      "1226",
+      "1228",
+      "1229",
+      "1233",
+      "1234",
+      "1235",
+      "1236",
+      "1201",
+      "1202",
+      "1227",
+      "1241",
+      "1244"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_1241",
+    "specialty": "Augenheilkunde",
+    "lead": "1241",
+    "repeat": false,
+    "label": "Untersuchung des Kammerwinkels",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      1,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "1200",
+      "1203",
+      "1204",
+      "1209",
+      "1216",
+      "1217",
+      "1225",
+      "1226",
+      "1228",
+      "1229",
+      "1233",
+      "1234",
+      "1235",
+      "1236",
+      "1201",
+      "1202",
+      "1227",
+      "1241",
+      "1244"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  },
+  {
+    "id": "diag_1244",
+    "specialty": "Augenheilkunde",
+    "lead": "1244",
+    "repeat": false,
+    "label": "Abklärung einer auffälligen Bulbusstellung",
+    "icd10gm": null,
+    "min_age": 18,
+    "visits": [
+      1,
+      8
+    ],
+    "consultation": "optional_first",
+    "follow_up": [
+      "1200",
+      "1203",
+      "1204",
+      "1209",
+      "1216",
+      "1217",
+      "1225",
+      "1226",
+      "1228",
+      "1229",
+      "1233",
+      "1234",
+      "1235",
+      "1236",
+      "1201",
+      "1202",
+      "1227",
+      "1241",
+      "1244"
+    ],
+    "status": "Synthetische Annahme",
+    "source": "https://www.gesetze-im-internet.de/go__1982/anlage.html"
+  }
+]

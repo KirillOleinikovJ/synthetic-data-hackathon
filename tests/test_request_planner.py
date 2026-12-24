@@ -127,7 +127,7 @@ def test_ui_preview_refine_confirm_and_download(tmp_path,monkeypatch):
     monkeypatch.setattr(request_ui.training,"run_training_dataset",lambda **kwargs:generate(**{**kwargs,"output_root":tmp_path}))
     app = AppTest.from_file(str(ROOT/"app.py"),default_timeout=45).run()
     next(b for b in app.button if b.label=="Neuen Datensatz erstellen").click().run()
-    app.radio[0].set_value("KI-gestützte Generierung").run()
+    app.radio[0].set_value("KI-gestützt").run()
     app.text_area[0].set_value("Erstelle 6 Rechnungen mit 3 Kardiologie und 3 HNO. 1 bis 2 Besuche.").run()
     def click(label):
         next(b for b in app.button if b.label==label).click().run()

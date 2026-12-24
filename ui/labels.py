@@ -4,14 +4,15 @@ import json
 from pathlib import Path
 from functools import lru_cache
 
-LAYOUTS = {"letter":"Arztbrief","practice":"Praxisrechnung","statement":"Leistungsübersicht"}
+LAYOUTS = {"letter":"Arztbrief","practice":"Praxisrechnung","statement":"Leistungsübersicht","compact":"Kurzrechnung","ledger":"Honoraraufstellung","timeline":"Behandlungsverlauf"}
 
 
 @lru_cache(maxsize=1)
 def case_names():
     data = Path(__file__).resolve().parents[1]/"data"
     visits = json.loads((data/"diagnostic_visits.json").read_bytes())
-    return {p["id"]:p["label"] for p in visits["cases"]}
+    profiles=json.loads((data/"medical_v2.json").read_bytes())
+    return {p["id"]:p["label"] for p in visits["cases"]+profiles}
 
 
 def case_name(key):

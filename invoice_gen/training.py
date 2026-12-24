@@ -24,8 +24,9 @@ from faker import Faker
 from invoice_gen.assemble import assemble_invoice
 from invoice_gen.catalog import ServiceCatalog
 from invoice_gen.export_json import write_invoice_json
-from invoice_gen.export_pdf import TRAINING_LAYOUTS, write_invoice_pdf
+from invoice_gen.export_pdf import ALL_LAYOUTS, TRAINING_LAYOUTS, write_invoice_pdf
 from invoice_gen.models import Invoice
+from invoice_gen.medical_v2 import checked_offerings, match, scenarios as indication_library
 from invoice_gen.official_schedule import check_official_positions, official_schedule
 from invoice_gen.plans import CasePlan, TreatmentEvent
 from invoice_gen.request_planner import Recipe, materialize
@@ -50,7 +51,7 @@ def training_offerings(catalog: ServiceCatalog, library: ScenarioLibrary) -> dic
             reference = references.get(code)
             if service and reference and service.points is not None and reference["points"] == service.points:
                 offerings.setdefault(profile.specialty, {})[code] = service.description
-    return offerings
+    return checked_offerings(offerings,catalog)
 
 
 def _structures(plan: TrainingPlan, rng: Random, count: int):
@@ -158,8 +159,9 @@ def run_training_dataset(
     specialties: list[str] | None = None, max_visits: int = 5, age_min: int = 18, age_max: int = 90,
     request: str = "", select=None, model_name: str | None = None, plan: TrainingPlan | CaseSelection | Recipe | None = None,
     progress=None, balance_specialties=False, complex_visits=False, case_ids=None, document_layouts=None,
-    quotas=None, planning_stats=None, preview_limit=0,
+    quotas=None, planning_stats=None, preview_limit=0, quality_mode="Digital",
 ) -> dict:
+    from .scans import degrade
     samples = []
     if not 0 <= preview_limit <= 20:
         raise ValueError("Bitte höchstens 20 Vorschauen anfordern.")
@@ -232,7 +234,7 @@ def run_training_dataset(
     invoice_rng = Random(seed ^ 0xD6E8FEB86659FD93)
     layout_rng = Random(seed ^ 0xA0761D6478BD642F)
     layouts = list(TRAINING_LAYOUTS if document_layouts is None else dict.fromkeys(document_layouts))
-    if not layouts or set(layouts) - set(TRAINING_LAYOUTS):
+    if not layouts or set(layouts) - set(ALL_LAYOUTS):
         raise ValueError('Выберите поддерживаемые макеты.')
     case_counts = Counter()
     layout_counts, visit_counts, line_counts, code_counts = Counter(), Counter(), Counter(), Counter()
@@ -255,6 +257,8 @@ def run_training_dataset(
         staged.mkdir()
         pairs = staged / "pairs"
         pairs.mkdir()
+        if quality_mode!="Digital":
+            (staged/"variants").mkdir()
         with ZipFile(staged / "invoices.zip", "w", ZIP_DEFLATED) as archive, (
             staged / "manifest.jsonl"
         ).open("w", encoding="utf-8", newline="\n") as manifest:
@@ -270,6 +274,7 @@ def run_training_dataset(
                 if complex_visits and specialty == catalog.specialty:
                     use_pathway = eligible_index % 2 == 0
                     eligible_index += 1
+                indication=None
                 if use_pathway:
                     pathway = library.by_id(case_id) if case_id else pathways[complex_count % len(pathways)]
                     case = rule_based_plan(pathway, invoice_rng, variation=case_counts[case_id] if case_id else complex_count // len(pathways))
@@ -286,6 +291,9 @@ def run_training_dataset(
                     scenario = scenarios[specialty]
                     if case_id:
                         scenario = replace(scenario, id=case_id, label=profile['label'])
+                    if specialty in {v["specialty"] for v in indication_library().values()}:
+                        indication=match(specialty,codes)
+                        scenario=replace(scenario,id=case_id or indication["id"],label=indication["label"])
                     invoice = _compose(scenario, codes, consultation, period_start, period_end,
                                        invoice_rng, catalog, age_min, age_max, fake, profile.get('days'), profile.get('visits'))
                 if dynamic and plan.mode=="experimental":
@@ -311,11 +319,16 @@ def run_training_dataset(
                 if (not pdf_bytes.startswith(b"%PDF-") or not pdf_bytes.rstrip().endswith(b"%%EOF")
                         or Invoice.model_validate_json(json_bytes) != invoice):
                     raise ValueError(f"Training export failed verification for {invoice.invoice_number}.")
+                variant=None
+                if quality_mode!="Digital":
+                    altered,variant=degrade(pdf_bytes,quality_mode,seed*10001+index)
+                    variant["sha256"]=hashlib.sha256(altered).hexdigest()
+                    (staged/"variants"/filenames["pdf"]).write_bytes(altered)
                 if preview_limit:
                     printed = printed_lines(PdfReader(BytesIO(pdf_bytes)),layout)
                     if printed!=expected_lines(invoice,layout):
                         raise ValueError("Die Vorschau enthält unvollständige Positionen.")
-                    samples.append((pdf_bytes,json.loads(json_bytes)))
+                    samples.append((altered if variant else pdf_bytes,json.loads(json_bytes)))
                     if len(samples)==min(count,preview_limit):
                         return {"samples":samples}
                 multipage += int(len(re.findall(rb"/Type /Page\b", pdf_bytes)) > 1)
@@ -325,7 +338,10 @@ def run_training_dataset(
                     archive.writestr(info, blob)
                 record = {
                     "invoice_number": invoice.invoice_number, "specialty": specialty, "layout": layout,
-                    "line_audit_version": 1,
+                    "line_audit_version": 1, "age_range":[age_min,age_max],
+                    "variant":variant,
+                    "indication":indication["id"] if indication else None,"diagnosis":invoice.diagnosis,
+                    "gross":str(invoice.totals.gross_eur),"materials":bool(invoice.materials),
                     "primary_codes_by_visit": None if use_pathway else list(codes), "consultation": consultation,
                     "service_codes_by_visit": list(visits.values()), "scenario": invoice.scenario_id,
                     "line_count": len(invoice.line_items), "files": filenames,
@@ -359,7 +375,9 @@ def run_training_dataset(
             "case_matrix": [{"specialty": p["specialty"], "case": k, "count": case_counts[k],
                              "selected": k in (case_ids or [])} for k,p in profiles.items()] +
                            [{"specialty": name, "case": s.id, "count": case_counts[s.id], "selected": True}
-                            for name,s in scenarios.items() if case_counts[s.id]],
+                            for name,s in scenarios.items() if case_counts[s.id]]+
+                           [dict(specialty=s["specialty"],case=s["id"],count=case_counts[s["id"]],selected=False)
+                            for s in indication_library().values() if case_counts[s["id"]]],
             "combinations": [{"specialty": spec, "visits": [list(v) for v in visits], "count": n}
                              for (spec,visits),n in structure_counts.most_common()],
             "unique_structures": len(structure_counts),
@@ -404,12 +422,19 @@ def run_training_dataset(
             report["delivery_archive"] = name
         if quotas and dict(specialty_counts)!=quotas:
             raise ValueError("Die erzeugten Fachrichtungen weichen vom Plan ab.")
-        report.update(multipage=multipage, quotas=quotas, planning=planning_stats)
+        if quality_mode!="Digital":
+            with ZipFile(staged/"variants.zip","w",ZIP_DEFLATED) as scans:
+                for r in invoice_files:
+                    for kind,name in r["files"].items():
+                        path=staged/("variants" if kind=="pdf" else "pairs")/name
+                        scans.write(path,name)
+                scans.write(staged/"manifest.jsonl","manifest.jsonl")
+        report.update(quality_mode=quality_mode,multipage=multipage, quotas=quotas, planning=planning_stats)
         if planning_stats and planning_stats.get("model"):
             report.update(model=planning_stats["model"],provider=planning_stats["provider"],
                           planning_calls=planning_stats["calls"],source="ai")
         if quotas:
-            report["studio_settings"] = dict(quotas=quotas,layouts=document_layouts,ages=[age_min,age_max],
+            report["studio_settings"] = dict(quality_mode=quality_mode,quotas=quotas,layouts=document_layouts,ages=[age_min,age_max],
                                             start=period_start.isoformat(),end=period_end.isoformat(),seed=seed,
                                             max_visits=max_visits)
         quality = audit_batch(staged, report, catalog)

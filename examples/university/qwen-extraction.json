@@ -1,0 +1,21 @@
+{
+  "attempted": 1,
+  "success": 0,
+  "failed": {
+    "Ungültige Ausgabe oder fehlender Text": 1
+  },
+  "details": [],
+  "groups": {},
+  "seconds": 40.086,
+  "calls": 2,
+  "model": "qwen2.5:3b",
+  "attempts": [
+    {
+      "id": "RE-8F92D24208-0005",
+      "quality": "Digital",
+      "failure": "Ungültige Ausgabe oder fehlender Text",
+      "seconds": 40.086,
+      "calls": 2
+    }
+  ]
+}

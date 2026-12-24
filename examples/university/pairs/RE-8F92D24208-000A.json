@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.1",
+  "scenario_id": "diag_1203",
+  "billing_rule": "GOAE Stand 01.01.2002",
+  "invoice_number": "RE-8F92D24208-000A",
+  "patient_number": "P-8F92D24208-000A",
+  "issue_date": "2025-02-01",
+  "service_until": "2025-01-16",
+  "payment_due_date": "2025-02-15",
+  "currency": "EUR",
+  "diagnosis": "Probleme bei der Naheinstellung",
+  "patient": {
+    "salutation": "Herr",
+    "full_name": "Reimar Hartung, B.Sc.",
+    "birth_date": "1978-12-24",
+    "address": {
+      "street": "Dietzstr. 7137",
+      "postal_code": "12633",
+      "city": "Iserlohn",
+      "country": "DE"
+    },
+    "patient_number": "P-8F92D24208-000A",
+    "first_name": "Reimar",
+    "last_name": "Hartung",
+    "academic_title": "B.Sc.",
+    "insurance_number": null
+  },
+  "provider": {
+    "physician_name": "Dr. Stadelmann",
+    "specialty": "Augenheilkunde",
+    "address": {
+      "street": "Dogan-Losekann-Ring 4/5",
+      "postal_code": "86260",
+      "city": "Fürstenfeldbruck",
+      "country": "DE"
+    },
+    "tax_id": null,
+    "lanr": null,
+    "bsnr": null
+  },
+  "bank": {
+    "bank_name": "Wolgast Bank",
+    "iban": "DE41476788931724216330",
+    "bic": "WSQPDESS"
+  },
+  "service_period_start": "2025-01-04",
+  "service_period_end": "2025-01-16",
+  "line_items": [
+    {
+      "service_date": "2025-01-04",
+      "code": "1",
+      "description": "Beratung, auch mittels Fernsprecher",
+      "encounter_id": "V1",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "4.66",
+      "line_total_eur": "4.66"
+    },
+    {
+      "service_date": "2025-01-04",
+      "code": "1203",
+      "description": "Messung der Maximal- oder Gebrauchsakkommodation mittels Akkommodometer oder Optometer",
+      "encounter_id": "V1",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "3.50",
+      "line_total_eur": "3.50"
+    },
+    {
+      "service_date": "2025-01-16",
+      "code": "1209",
+      "description": "Nachweis der Tränensekretionsmenge (z.B. Schirmer-Test)",
+      "encounter_id": "V2",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "1.17",
+      "line_total_eur": "1.17"
+    }
+  ],
+  "materials": [],
+  "totals": {
+    "services_eur": "9.33",
+    "materials_eur": "0.00",
+    "gross_eur": "9.33",
+    "tax_eur": "0.00"
+  },
+  "notes": "Synthetisches Trainingsdokument."
+}

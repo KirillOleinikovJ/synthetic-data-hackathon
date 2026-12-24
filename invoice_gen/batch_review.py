@@ -25,11 +25,16 @@ _HEADERS = {
 }
 
 
+for variant in ("compact","ledger","timeline"):
+    _HEADERS[variant]=("Datum","Ziffer","Menge","Faktor","Betrag")
+
+
 def printed_lines(reader, layout):
     headers = _HEADERS[layout]
     result = []
     columns = {}
     for page in reader.pages:
+        columns = {}
         cells = []
         def capture(text, cm, tm, font, size):
             if text.strip():
@@ -56,7 +61,7 @@ def printed_lines(reader, layout):
 
 
 def expected_lines(invoice, layout):
-    fmt = {"letter":"%d.%m.%y", "practice":"%Y-%m-%d", "statement":"%d.%m.%Y"}[layout]
+    fmt = {"letter":"%d.%m.%y", "practice":"%Y-%m-%d", "statement":"%d.%m.%Y"}.get(layout,"%d.%m.%Y")
     return [(line.service_date.strftime(fmt), line.code, format(line.quantity.normalize(),"f"),
              f"{line.factor:.3f}".replace(".",","), f"{line.line_total_eur:.2f}".replace(".",","),
              line.encounter_id) for line in invoice.line_items]
@@ -110,6 +115,7 @@ def audit_batch(folder, report, catalog):
                 raise ValueError("Die Verteilung weicht von den angeforderten Mengen ab.")
         except (ValueError,OSError,KeyError) as exc:
             errors.append({"invoice":"—","issue":str(exc)})
+    findings=[]
     patients, ids = set(), set()
     rows = report.get("invoices")
     if (not isinstance(rows,list) or not rows or not isinstance(report.get("coverage"),dict)
@@ -127,6 +133,12 @@ def audit_batch(folder, report, catalog):
             if row["files"] != {k: ident+"."+k for k in ("pdf","json")}:
                 raise ValueError("Dateinamen passen nicht zur Rechnungsnummer.")
             pair = folder / "pairs"
+            if row.get("age_range"):
+                from .medical_v2 import findings as review
+                invoice=Invoice.model_validate_json((pair/row["files"]["json"]).read_bytes())
+                for finding in review(invoice,row):
+                    findings.append(dict(invoice=ident,**finding))
+                    errors.append({"invoice":ident,"issue":finding["message"]})
             for issue in inspect_pair(row, (pair/row["files"]["pdf"]).read_bytes(),
                                       (pair/row["files"]["json"]).read_bytes(), catalog, patients):
                 errors.append({"invoice": ident, "issue": issue})
@@ -178,6 +190,18 @@ def audit_batch(folder, report, catalog):
                          for r in coverage["combinations"]}
             if published != structures or coverage.get("unique_structures") != len(structures):
                 errors.append({"invoice":"—", "issue":"Die Häufigkeiten der Besuchsfolgen stimmen nicht überein."})
+    if report.get("quality_mode","Digital")!="Digital":
+        try:
+            with ZipFile(folder/"variants.zip") as archive:
+                for r in rows:
+                    name=r["files"]["pdf"]
+                    digest=r["variant"]["sha256"]
+                    if (hashlib.sha256((folder/"variants"/name).read_bytes()).hexdigest()!=digest or
+                        hashlib.sha256(archive.read(name)).hexdigest()!=digest or
+                        hashlib.sha256(archive.read(r["files"]["json"])).hexdigest()!=r["sha256"]["json"]):
+                        errors.append(dict(invoice=r["invoice_number"],issue="Abweichende Scan-Dateien."))
+        except (OSError,KeyError,BadZipFile,TypeError):
+            errors.append(dict(invoice="—",issue="Scan-Archiv unvollständig."))
     if report.get("delivery") in {"pdf","json"}:
         kind = report["delivery"]
         try:
@@ -196,7 +220,13 @@ def audit_batch(folder, report, catalog):
             errors.append({"invoice":"—", "issue":f"{row['case']}: falsche Rechnungsanzahl in der Fallmatrix."})
         if row["selected"] and row["count"] < 2:
             warnings.append(f"{row['case']}: {row['count']} Rechnung(en) im Datensatz.")
-    return {"checked": len(rows), "errors": errors, "warnings": warnings,
+    findings.extend(dict(invoice=e["invoice"],rule="AUDIT",severity="Fehler",field="Datei oder Rechnung",
+                         message=e["issue"],resolution="Quellen und Prüfsummen abgleichen.") for e in errors
+                    if not any(f["message"]==e["issue"] and f["invoice"]==e["invoice"] for f in findings))
+    if any(r.get("indication") for r in rows):
+        findings.append(dict(rule="S00",severity="Annahme",field="Anlass",message="Synthetischer Anlass ohne klinische Bestätigung.",resolution="Fachlich prüfen."))
+    findings.extend(dict(rule="W01",severity="Hinweis",field="Abdeckung",message=w,resolution="Stichprobe prüfen.") for w in warnings)
+    return {"findings":findings,"checked": len(rows), "errors": errors, "warnings": warnings,
             "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
 
 

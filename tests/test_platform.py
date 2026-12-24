@@ -203,7 +203,7 @@ def test_ai_visit_families_once(tmp_path,monkeypatch):
         next(b for b in a.button if b.label==label).click().run()
         assert not a.error and not a.exception
     click("Medizinische Rechnungen")
-    a.radio[0].set_value("KI-gestützte Generierung").run()
+    a.radio[0].set_value("KI-gestützt").run()
     a.text_area[0].set_value("Erstelle 40 Rechnungen Kardiologie mit 2 Besuchen").run()
     click("Angaben übernehmen")
     check=next(c for c in a.checkbox if "Wiederverwendbare" in c.label)

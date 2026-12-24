@@ -26,6 +26,7 @@ _TRANSLATE = str.maketrans(
 )
 
 TRAINING_LAYOUTS = ("letter", "practice", "statement")
+ALL_LAYOUTS = TRAINING_LAYOUTS + ("compact","ledger","timeline")
 
 
 def _t(text: str) -> str:
@@ -72,7 +73,14 @@ def _paint_row(
     y0 = pdf.get_y()
     x = x0
     for width, lines in zip(widths, wrapped):
-        pdf.rect(x, y0, width, height)
+        if x+width > pdf.w-pdf.r_margin+0.1 or y0+height>pdf.page_break_trigger+0.1:
+            raise ValueError("Die Tabelle überschreitet den Satzspiegel.")
+        if any(pdf.get_string_width(line)>width-1 for line in lines):
+            raise ValueError("Die Tabellenzeile ist zu breit.")
+        if pdf.layout in ("compact","timeline"):
+            pdf.line(x,y0+height,x+width,y0+height)
+        else:
+            pdf.rect(x, y0, width, height)
         pdf.set_xy(x + 0.4, y0 + 0.3)
         pdf.multi_cell(width - 1, line_h, "\n".join(lines), align="L")
         x += width
@@ -96,9 +104,10 @@ def write_invoice_pdf(
     out = Path(path)
     out.parent.mkdir(parents=True, exist_ok=True)
 
-    if layout is not None and layout not in TRAINING_LAYOUTS:
+    if layout is not None and layout not in ALL_LAYOUTS:
         raise ValueError(f"Unknown training layout: {layout}")
     pdf = InvoicePDF(format="A4")
+    pdf.layout = layout
     pdf.training = layout is not None
     if reproducible:
         pdf.set_creation_date(datetime.combine(invoice.issue_date, time.min, tzinfo=timezone.utc))
@@ -109,7 +118,7 @@ def write_invoice_pdf(
     pr = invoice.provider
     pa = invoice.patient
 
-    if layout in {"practice", "statement"}:
+    if layout in ALL_LAYOUTS[1:]:
         _training_heading(pdf, invoice, layout)
     else:
         pdf.set_font("Helvetica", "B", 12)
@@ -130,7 +139,7 @@ def write_invoice_pdf(
         pdf.ln(4)
 
     pdf.set_font("Helvetica", "", 10)
-    if layout in {"practice", "statement"}:
+    if layout in ALL_LAYOUTS[1:]:
         pdf.multi_cell(0, 5, _t(f"Leistungszeitraum: {_d(invoice.service_period_start)} – "
                                  f"{_d(invoice.service_until)}\nAnlass: {invoice.diagnosis}\n"
                                  f"Abrechnung: {invoice.billing_rule}"), new_x="LMARGIN", new_y="NEXT")
@@ -163,6 +172,15 @@ def write_invoice_pdf(
         order = (2, 1, 0, 3, 4, 5)
         line_height = 5
 
+    variants={
+        "compact":((1,0,2,4,3,5),(16,28,82,20,15,29),3.7),
+        "ledger":((0,3,1,4,5,2),(28,15,16,19,28,84),4.5),
+        "timeline":((0,2,1,3,5,4),(29,80,16,15,29,21),5),
+    }
+    if layout in variants:
+        order,cols,line_height=variants[layout]
+        headers=tuple(("Datum","Ziffer","Leistung","Menge","Faktor","Betrag")[i] for i in order)
+
     def _header() -> None:
         _paint_row(pdf, cols, list(headers), line_height, 8, style="B")
 
@@ -173,9 +191,15 @@ def write_invoice_pdf(
             pdf.set_font("Helvetica", "B", 10)
             pdf.cell(0, 7, f"Fortsetzung | {invoice.invoice_number}", new_x="LMARGIN", new_y="NEXT")
             _header()
+        if layout=="timeline" and (not row_index or item.service_date!=invoice.line_items[row_index-1].service_date):
+            if pdf.get_y()+34>pdf.page_break_trigger:
+                pdf.add_page()
+                _header()
+            pdf.set_font("Helvetica","B",9)
+            pdf.cell(0,7,"Termin am "+_d(item.service_date),new_x="LMARGIN",new_y="NEXT")
         quantity = str(int(item.quantity)) if item.quantity == int(item.quantity) else str(item.quantity)
         visit = item.service_date.isoformat() if layout == "practice" else (
-            _d(item.service_date) if layout == "statement" else item.service_date.strftime("%d.%m.%y")
+            _d(item.service_date) if layout in ("statement",*variants) else item.service_date.strftime("%d.%m.%y")
         )
         if item.encounter_id:
             visit = f"{visit}\n{item.encounter_id}"
@@ -281,6 +305,25 @@ def write_invoice_pdf(
 
 def _training_heading(pdf: FPDF, invoice: Invoice, layout: str) -> None:
     provider, patient = invoice.provider, invoice.patient
+    if layout in ("compact","timeline","ledger"):
+        titles={"compact":"Kurzrechnung","timeline":"Behandlungsverlauf","ledger":"Honoraraufstellung"}
+        pdf.set_font("Times" if layout=="ledger" else "Helvetica","B",16)
+        pdf.cell(0,10,titles[layout]+"   /   "+invoice.invoice_number,align="C" if layout=="ledger" else "L",new_x="LMARGIN",new_y="NEXT")
+        pdf.set_font("Helvetica","",9)
+        blocks=[f"Praxis {provider.physician_name} | {provider.specialty}\n{provider.address.street}, {provider.address.postal_code} {provider.address.city}",
+                f"{patient.full_name}, geb. {_d(patient.birth_date)} | {invoice.patient_number}\n{patient.address.street}, {patient.address.postal_code} {patient.address.city}"]
+        if layout=="compact":
+            y=pdf.get_y()
+            pdf.multi_cell(93,5,_t(blocks[0]))
+            end=pdf.get_y()
+            pdf.set_xy(106,y)
+            pdf.multi_cell(93,5,_t(blocks[1]))
+            pdf.set_y(max(end,pdf.get_y()))
+        else:
+            for block in (blocks if layout=="ledger" else reversed(blocks)):
+                pdf.multi_cell(0,5,_t(block),align="C" if layout=="ledger" else "L",new_x="LMARGIN",new_y="NEXT")
+        pdf.cell(0,7,"Ausgestellt am "+_d(invoice.issue_date),align="R",new_x="LMARGIN",new_y="NEXT")
+        return
     practice = layout == "practice"
     pdf.set_font("Helvetica" if practice else "Times", "B", 18)
     pdf.cell(0, 11, "PRAXISRECHNUNG" if practice else "Aerztliche Liquidation",

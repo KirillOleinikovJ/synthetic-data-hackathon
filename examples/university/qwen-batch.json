@@ -1,0 +1,413 @@
+{
+  "attempted": 5,
+  "success": 2,
+  "failed": {
+    "Ungültige Ausgabe oder fehlender Text": 3
+  },
+  "details": [
+    {
+      "id": "RE-8F92D24208-0002",
+      "number": "RE-8F92D24208-0002",
+      "gross": "28.44",
+      "answer": "28,44",
+      "correct": true,
+      "rows": [
+        {
+          "invoice_number": "RE-8F92D24208-0002",
+          "layout": "—",
+          "specialty": "Kardiologie",
+          "scenario": "diag_650_serie",
+          "status": "correct",
+          "errors": [],
+          "ref_index": 1,
+          "pred_index": 1,
+          "reference": {
+            "service_date": "2025-01-20",
+            "code": "1",
+            "quantity": "1",
+            "factor": "2.3",
+            "line_total_eur": "10.72",
+            "encounter_id": "V1"
+          },
+          "prediction": {
+            "service_date": "2025-01-20",
+            "code": "1",
+            "quantity": "1",
+            "factor": "2.300",
+            "line_total_eur": "10.72"
+          }
+        },
+        {
+          "invoice_number": "RE-8F92D24208-0002",
+          "layout": "—",
+          "specialty": "Kardiologie",
+          "scenario": "diag_650_serie",
+          "status": "correct",
+          "errors": [],
+          "ref_index": 2,
+          "pred_index": 2,
+          "reference": {
+            "service_date": "2025-01-20",
+            "code": "650",
+            "quantity": "1",
+            "factor": "1.0",
+            "line_total_eur": "8.86",
+            "encounter_id": "V1"
+          },
+          "prediction": {
+            "service_date": "2025-01-20",
+            "code": "650",
+            "quantity": "1",
+            "factor": "1.000",
+            "line_total_eur": "8.86"
+          }
+        },
+        {
+          "invoice_number": "RE-8F92D24208-0002",
+          "layout": "—",
+          "specialty": "Kardiologie",
+          "scenario": "diag_650_serie",
+          "status": "correct",
+          "errors": [],
+          "ref_index": 3,
+          "pred_index": 3,
+          "reference": {
+            "service_date": "2025-01-24",
+            "code": "650",
+            "quantity": "1",
+            "factor": "1.0",
+            "line_total_eur": "8.86",
+            "encounter_id": "V2"
+          },
+          "prediction": {
+            "service_date": "2025-01-24",
+            "code": "650",
+            "quantity": "1",
+            "factor": "1.000",
+            "line_total_eur": "8.86"
+          }
+        }
+      ]
+    },
+    {
+      "id": "RE-8F92D24208-0004",
+      "number": "RE-8F92D24208-0004",
+      "gross": "120.83",
+      "answer": "120,83",
+      "correct": false,
+      "rows": [
+        {
+          "invoice_number": "RE-8F92D24208-0004",
+          "layout": "—",
+          "specialty": "Pneumologie",
+          "scenario": "diag_607",
+          "status": "incorrect",
+          "errors": [
+            "service_date"
+          ],
+          "ref_index": 1,
+          "pred_index": 1,
+          "reference": {
+            "service_date": "2025-01-01",
+            "code": "607",
+            "quantity": "1",
+            "factor": "1.0",
+            "line_total_eur": "14.11",
+            "encounter_id": "V1"
+          },
+          "prediction": {
+            "service_date": "2101-02-20",
+            "code": "607",
+            "quantity": "1",
+            "factor": "1.000",
+            "line_total_eur": "14.11"
+          }
+        },
+        {
+          "invoice_number": "RE-8F92D24208-0004",
+          "layout": "—",
+          "specialty": "Pneumologie",
+          "scenario": "diag_607",
+          "status": "incorrect",
+          "errors": [
+            "service_date"
+          ],
+          "ref_index": 2,
+          "pred_index": 2,
+          "reference": {
+            "service_date": "2025-01-09",
+            "code": "610",
+            "quantity": "1",
+            "factor": "1.0",
+            "line_total_eur": "35.26",
+            "encounter_id": "V2"
+          },
+          "prediction": {
+            "service_date": "0901-01-25",
+            "code": "610",
+            "quantity": "1",
+            "factor": "1.000",
+            "line_total_eur": "35.26"
+          }
+        },
+        {
+          "invoice_number": "RE-8F92D24208-0004",
+          "layout": "—",
+          "specialty": "Pneumologie",
+          "scenario": "diag_607",
+          "status": "incorrect",
+          "errors": [
+            "service_date"
+          ],
+          "ref_index": 3,
+          "pred_index": 3,
+          "reference": {
+            "service_date": "2025-01-16",
+            "code": "610",
+            "quantity": "1",
+            "factor": "1.0",
+            "line_total_eur": "35.26",
+            "encounter_id": "V3"
+          },
+          "prediction": {
+            "service_date": "1601-01-25",
+            "code": "610",
+            "quantity": "1",
+            "factor": "1.000",
+            "line_total_eur": "35.26"
+          }
+        },
+        {
+          "invoice_number": "RE-8F92D24208-0004",
+          "layout": "—",
+          "specialty": "Pneumologie",
+          "scenario": "diag_607",
+          "status": "incorrect",
+          "errors": [
+            "service_date"
+          ],
+          "ref_index": 4,
+          "pred_index": 4,
+          "reference": {
+            "service_date": "2025-01-20",
+            "code": "606",
+            "quantity": "1",
+            "factor": "1.0",
+            "line_total_eur": "22.09",
+            "encounter_id": "V4"
+          },
+          "prediction": {
+            "service_date": "2001-01-25",
+            "code": "606",
+            "quantity": "1",
+            "factor": "1.000",
+            "line_total_eur": "22.09"
+          }
+        },
+        {
+          "invoice_number": "RE-8F92D24208-0004",
+          "layout": "—",
+          "specialty": "Pneumologie",
+          "scenario": "diag_607",
+          "status": "incorrect",
+          "errors": [
+            "service_date"
+          ],
+          "ref_index": 5,
+          "pred_index": 5,
+          "reference": {
+            "service_date": "2025-01-21",
+            "code": "605",
+            "quantity": "1",
+            "factor": "1.0",
+            "line_total_eur": "14.11",
+            "encounter_id": "V5"
+          },
+          "prediction": {
+            "service_date": "2101-01-25",
+            "code": "605",
+            "quantity": "1",
+            "factor": "1.000",
+            "line_total_eur": "14.11"
+          }
+        }
+      ]
+    }
+  ],
+  "groups": {
+    "Fachrichtung · Kardiologie": {
+      "Anzahl": 1,
+      "Exakt": 1
+    },
+    "Layout · compact": {
+      "Anzahl": 1,
+      "Exakt": 1
+    },
+    "Anlass · Verlaufskontrolle: Rhythmusaufzeichnung bei Herzstolpern": {
+      "Anzahl": 1,
+      "Exakt": 1
+    },
+    "Qualität · Digital": {
+      "Anzahl": 2,
+      "Exakt": 1
+    },
+    "Positionen · 3": {
+      "Anzahl": 1,
+      "Exakt": 1
+    },
+    "Komplexität · Einfach": {
+      "Anzahl": 1,
+      "Exakt": 1
+    },
+    "Fachrichtung · Pneumologie": {
+      "Anzahl": 1,
+      "Exakt": 0
+    },
+    "Layout · statement": {
+      "Anzahl": 1,
+      "Exakt": 0
+    },
+    "Anlass · Abklärung des pulmonalen Restvolumens": {
+      "Anzahl": 1,
+      "Exakt": 0
+    },
+    "Positionen · 5": {
+      "Anzahl": 1,
+      "Exakt": 0
+    },
+    "Komplexität · Komplex": {
+      "Anzahl": 1,
+      "Exakt": 0
+    }
+  },
+  "seconds": 263.882,
+  "calls": 9,
+  "counts": {
+    "correct": 3,
+    "incorrect": 5,
+    "missing": 0,
+    "extra": 0
+  },
+  "code_precision": 1.0,
+  "code_recall": 1.0,
+  "code_f1": 1.0,
+  "exact_lines": 0.375,
+  "field_accuracy": {
+    "service_date": 0.375,
+    "code": 1.0,
+    "quantity": 1.0,
+    "factor": 1.0,
+    "line_total_eur": 1.0
+  },
+  "exact": 0.5,
+  "number": 1.0,
+  "total": 1.0,
+  "sets": 1.0,
+  "model": "qwen2.5:3b",
+  "attempts": [
+    {
+      "id": "RE-8F92D24208-0001",
+      "quality": "Digital",
+      "failure": "Ungültige Ausgabe oder fehlender Text",
+      "seconds": 78.114,
+      "calls": 2
+    },
+    {
+      "id": "RE-8F92D24208-0002",
+      "quality": "Digital",
+      "prediction": {
+        "invoice_number": "RE-8F92D24208-0002",
+        "gross_eur": "28,44",
+        "line_items": [
+          {
+            "service_date": "2025-01-20",
+            "code": "1",
+            "quantity": "1",
+            "factor": "2,300",
+            "line_total_eur": "10,72"
+          },
+          {
+            "service_date": "2025-01-20",
+            "code": "650",
+            "quantity": "1",
+            "factor": "1,000",
+            "line_total_eur": "8,86"
+          },
+          {
+            "service_date": "2025-01-24",
+            "code": "650",
+            "quantity": "1",
+            "factor": "1,000",
+            "line_total_eur": "8,86"
+          }
+        ]
+      },
+      "seconds": 55.881,
+      "calls": 2
+    },
+    {
+      "id": "RE-8F92D24208-0003",
+      "quality": "Digital",
+      "failure": "Ungültige Ausgabe oder fehlender Text",
+      "seconds": 45.497,
+      "calls": 2
+    },
+    {
+      "id": "RE-8F92D24208-0004",
+      "quality": "Digital",
+      "prediction": {
+        "invoice_number": "RE-8F92D24208-0004",
+        "gross_eur": "120,83",
+        "line_items": [
+          {
+            "service_date": "2101-02-20",
+            "code": "607",
+            "quantity": "1",
+            "factor": "1,000",
+            "line_total_eur": "14,11"
+          },
+          {
+            "service_date": "0901-01-25",
+            "code": "610",
+            "quantity": "1",
+            "factor": "1,000",
+            "line_total_eur": "35,26"
+          },
+          {
+            "service_date": "1601-01-25",
+            "code": "610",
+            "quantity": "1",
+            "factor": "1,000",
+            "line_total_eur": "35,26"
+          },
+          {
+            "service_date": "2001-01-25",
+            "code": "606",
+            "quantity": "1",
+            "factor": "1,000",
+            "line_total_eur": "22,09"
+          },
+          {
+            "service_date": "2101-01-25",
+            "code": "605",
+            "quantity": "1",
+            "factor": "1,000",
+            "line_total_eur": "14,11"
+          }
+        ]
+      },
+      "seconds": 44.566,
+      "calls": 1
+    },
+    {
+      "id": "RE-8F92D24208-0005",
+      "quality": "Digital",
+      "failure": "Ungültige Ausgabe oder fehlender Text",
+      "seconds": 39.824,
+      "calls": 2
+    }
+  ],
+  "dataset": "university",
+  "method": "PDF-Text · Ollama",
+  "seed": 42
+}

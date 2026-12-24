@@ -29,11 +29,22 @@ def requirements(text, registry):
                     "multiple":"mehrere","to":"bis","dermatology":"dermatologie","neurology":"neurologie",
                     "radiology":"radiologie","orthopedics":"orthopädie","surgery":"operation","mri":"mrt"}
     raw = re.sub(r"\b[\w-]+\b", lambda m:translations.get(m[0],m[0]),raw)
+    dates=re.findall(r"\b\d{4}-\d{2}-\d{2}\b",raw)
+    layouts=[k for k,label in {"practice":"praxisrechnung","letter":"arztbrief","compact":"kurzrechnung",
+             "ledger":"honoraraufstellung","statement":"leistungsübersicht","timeline":"layout behandlungsverlauf"}.items() if label in raw]
+    raw=re.sub(r"\b(einfache|komplexe) rechnungen",r"rechnungen \1",raw)
     total = re.search(r"(\d+)\s+(?:synthetische[nr]? |medizinische[nr]? |ärztliche[nr]? )*rechnung(?:en)?\b",raw)
     names = {name.casefold():name for name in registry}
     names.update({"hno":"Hals-Nasen-Ohrenheilkunde","ophthalmologie":"Augenheilkunde",
                   "lungenheilkunde":"Pneumologie","augenmedizin":"Augenheilkunde"})
     areas,quotas,issues = [],{},[]
+    if dates:
+        from datetime import date
+        try:
+            if len(dates)!=2 or not 0<=(date.fromisoformat(dates[1])-date.fromisoformat(dates[0])).days<=180:
+                raise ValueError
+        except ValueError:
+            issues.append("Bitte zwei gültige Datumsangaben im Abstand von höchstens 180 Tagen eingeben.")
     pattern = r"\b(?:hno|[\wäöüß-]+(?:ologie|iatrie|medizin|heilkunde|chirurgie|pädie)|"+ "|".join(map(re.escape,names))+r")\b"
     for m in re.finditer(pattern,raw):
         area = names.get(m[0],canonical(m[0]))
@@ -42,7 +53,7 @@ def requirements(text, registry):
             continue
         if area not in areas:
             areas.append(area)
-        before = re.search(r"(\d+)\s*(?:für |aus der |mal |× )?$",raw[:m.start()])
+        before = re.search(r"(\d+)\s*(?:fällen aus der |für |aus der |mal |× )?$",raw[:m.start()])
         after = re.match(r"\s*[:=]\s*(\d+)",raw[m.end():])
         if before and re.search(r"go(?:ä|ae?)\s*(?:nr\.?|ziffer)?\s*$",raw[:before.start()]):
             before=None
@@ -85,7 +96,7 @@ def requirements(text, registry):
     for code in codes:
         if not any(code in registry[a]["codes"] or (code=="1" and registry[a]["status"]=="supported") for a in areas or registry):
             issues.append(f"GOÄ {code} ist für diese Auswahl nicht verfügbar.")
-    return dict(count=count,areas=areas,quotas=quotas,minimum=lo,maximum=hi,repeat=repeat,
+    return dict(dates=dates,layouts=layouts,count=count,areas=areas,quotas=quotas,minimum=lo,maximum=hi,repeat=repeat,
                 complex=complex_case,mixed=mixed,diverse=bool(re.search("vielf|vari|unterschied|verschieden",raw)),codes=codes,issues=issues)
 
 
@@ -98,7 +109,7 @@ def preview(options,catalog,library):
     if not 0<=span<=180 or maximum>span+1 or not options.get("document_layouts",True):
         raise ValueError("Zeitraum (maximal 180 Tage), Besuchszahl und Layouts prüfen.")
     layouts = plan.layouts if isinstance(plan,Recipe) else options.get("document_layouts")
-    if layouts is not None and (not layouts or set(layouts)-{"letter","practice","statement"}):
+    if layouts is not None and (not layouts or set(layouts)-{"letter","practice","statement","compact","ledger","timeline"}):
         raise ValueError("Bitte gültige Dokumentlayouts wählen.")
     if not 1<=options["count"]<=10000 or not 1<=maximum<=8 or not 18<=options["age_min"]<=options["age_max"]<=120:
         raise ValueError("Anzahl, Alter oder Besuchszahl liegt außerhalb des zulässigen Bereichs.")

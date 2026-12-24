@@ -1,0 +1,38 @@
+[
+  {
+    "count": 10,
+    "seconds": 0.4,
+    "peak_mib": 88.79,
+    "structures": 10,
+    "codes": 18,
+    "scenarios": 7,
+    "checked": 10
+  },
+  {
+    "count": 100,
+    "seconds": 2.86,
+    "peak_mib": 91.65,
+    "structures": 100,
+    "codes": 37,
+    "scenarios": 41,
+    "checked": 100
+  },
+  {
+    "count": 1000,
+    "seconds": 27.57,
+    "peak_mib": 104.55,
+    "structures": 1000,
+    "codes": 37,
+    "scenarios": 48,
+    "checked": 1000
+  },
+  {
+    "count": 3000,
+    "seconds": 115.55,
+    "peak_mib": 121.13,
+    "structures": 3000,
+    "codes": 37,
+    "scenarios": 48,
+    "checked": 3000
+  }
+]

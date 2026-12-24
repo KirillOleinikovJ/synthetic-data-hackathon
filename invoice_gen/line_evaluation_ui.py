@@ -34,7 +34,7 @@ def show_line_evaluation():
     pdfs = {}
     try:
         if source == "Qwen-Beispiel":
-            st.info("Gespeicherte Qwen2.5:3B-Demonstration mit dem Text einer digitalen PDF-Datei. Kein neuer Modellaufruf und keine Texterkennung aus Scans.")
+            st.info("Gespeichertes Ergebnis · Qwen2.5:3B-Demonstration mit dem Text einer digitalen PDF-Datei. Kein neuer Modellaufruf und keine Texterkennung aus Scans.")
             refs = [decode((DEMO / "invoice.json").read_bytes())]
             ident = refs[0]["invoice_number"]
             pdfs[ident] = str(DEMO / "invoice.pdf")

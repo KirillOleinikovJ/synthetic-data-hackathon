@@ -4,6 +4,19 @@ Synthetische Dokumente für Training, Test und Evaluation
 
 Das Studio erzeugt medizinische Rechnungen mit dem bestehenden GOÄ-Modul und weitere Dokumente aus bestätigten Vorlagen. Alle vier mitgelieferten Anwendungsfälle funktionieren lokal ohne API-Schlüssel. Die aktuelle Erweiterung liegt in der lokalen Arbeitskopie. Ein Klon enthält nur die jeweils veröffentlichte Version.
 
+## Hochschuldemo v2
+
+[Sechs Minuten mit genauen Klicks](docs/DEMO_GUIDE.md) · [Architektur](docs/ARCHITECTURE.md) · [Medizinische Abdeckung](docs/MEDICAL_COVERAGE.md) · [Messverfahren](docs/EVALUATION.md) · [Versuchsergebnisse](docs/EXPERIMENT_RESULTS.md) · [Grenzen](docs/LIMITATIONS.md)
+
+**Startseite → Beispiel ausprobieren → Generierungsplan erstellen → Datensatz generieren → Ergebnisse analysieren** erzeugt zehn synthetische Rechnungen. Unter **Qualität & Evaluation** stehen **Datenqualität**, **Modellbewertung** und **Experimente** bereit. Das [Offline-Beispiel](examples/university/) enthält PDF, JSON, Plan und gespeicherte Messwerte. Für exakt diesen Zeitraum die Datei `replay.json` unter **Erweiterte Einstellungen → Gespeicherten Generierungsplan laden** öffnen.
+
+Der lokale Zweig heißt `codex/university-demo-v2` und basiert auf `codex/synthetic-invoice-mvp` (1a07fca). In der vorhandenen Arbeitskopie genügt `git switch codex/university-demo-v2`. Auf einem anderen Rechner funktioniert der folgende Klon erst nach Veröffentlichung dieses Zweigs.
+
+```powershell
+git clone --branch codex/university-demo-v2 --single-branch https://github.com/KirillOleinikovJ/synthetic-data-hackathon.git
+Set-Location synthetic-data-hackathon
+```
+
 ## Installation unter Windows
 
 Python installieren und in PowerShell den Projektordner mit `app.py` öffnen. Ein Doppelklick auf `start_studio.bat` erstellt bei Bedarf die virtuelle Umgebung, installiert die Abhängigkeiten und startet Streamlit. Alternativ in PowerShell ausführen.
@@ -91,15 +104,15 @@ ollama pull qwen2.5:3b
 ollama list
 ```
 
-Falls der Dienst nicht läuft, `ollama serve` in einem separaten Terminal starten. Unter **KI-gestützte Generierung → Lokales KI-Modell (Ollama)** ein lokal installiertes Modell auswählen. Das Studio fragt den Dienst unter `127.0.0.1:11434` ab. Ein kurzer Beispielauftrag ist
+Falls der Dienst nicht läuft, `ollama serve` in einem separaten Terminal starten. Unter **KI-gestützt → Erweiterte Einstellungen → Lokales KI-Modell (Ollama)** ein lokal installiertes Modell auswählen. Das Studio fragt den Dienst unter `127.0.0.1:11434` ab. Ein kurzer Beispielauftrag ist
 
 > Erstelle 3 Rechnungen, 2 Kardiologie und 1 Pneumologie, mit 2 bis 3 Besuchen.
 
-**Angaben übernehmen** anklicken und die erkannten Vorgaben prüfen. Bei fehlender eindeutiger Fachrichtung kann das Modell eine Zuordnung vorschlagen. Freitext wird nur teilweise automatisch erkannt. Weitere Wünsche im Plan prüfen. Unter **Erweiterte Einstellungen** kann die KI wiederverwendbare Besuchsfolgen planen. Python verteilt die zugelassenen Ziffern auf die angeforderten Mengen. Bei mehr als 30 Rechnungen ist diese Option im regulären KI-Modus voreingestellt. Die alternative Einzelplanung und experimentelle Fachrichtungen verarbeiten höchstens drei Rechnungen pro Aufruf und können lange dauern. Gemeldete Aufrufzahlen beziehen sich auf die Planerstellung. Kosten sind unbekannt. Bestätigen verwendet den geprüften Plan ohne erneute Anfrage. Bei Ausfall des Anbieters erfolgt kein automatischer Wechsel. Der gespeicherte Qwen-Plan unter **Erweiterte Einstellungen** lässt sich auch offline laden.
+**Angaben übernehmen** anklicken und die erkannten Vorgaben prüfen. Bei fehlender eindeutiger Fachrichtung kann das Modell eine Zuordnung vorschlagen. Freitext wird nur teilweise automatisch erkannt. Weitere Wünsche im Plan prüfen. Unter **Erweiterte Einstellungen** kann die KI wiederverwendbare Besuchsfolgen planen. Python verteilt die zugelassenen Ziffern auf die angeforderten Mengen. Bei mehr als 30 Rechnungen ist diese Option im regulären KI-Modus fest aktiviert. Die alternative Einzelplanung und experimentelle Fachrichtungen verarbeiten höchstens drei Rechnungen pro Aufruf und können lange dauern. Gemeldete Aufrufzahlen beziehen sich auf die Planerstellung. Kosten sind unbekannt. Bestätigen verwendet den geprüften Plan ohne erneute Anfrage. Bei Ausfall des Anbieters erfolgt kein automatischer Wechsel. Der gespeicherte Qwen-Plan unter **Erweiterte Einstellungen** lässt sich auch offline laden.
 
 ### Google Gemini und weitere Anbieter
 
-Den Schlüssel unter **Einstellungen → KI-Anbieter** für die Sitzung eingeben oder `GEMINI_API_KEY` in der lokalen Datei `.env` im Projektordner hinterlegen. Optional mit `GEMINI_MODEL` eine freigeschaltete Modell-ID wählen. Nach Änderungen an der Datei die Anwendung neu starten. Unter **Datensatz erstellen → KI-gestützte Generierung** den Anbieter **Google Gemini** wählen.
+Den Schlüssel unter **Einstellungen → KI-Anbieter** für die Sitzung eingeben oder `GEMINI_API_KEY` in der lokalen Datei `.env` im Projektordner hinterlegen. Optional mit `GEMINI_MODEL` eine freigeschaltete Modell-ID wählen. Nach Änderungen an der Datei die Anwendung neu starten. Unter **Datensatz erstellen → KI-gestützt → Erweiterte Einstellungen** den Anbieter **Google Gemini** wählen.
 
 Für eine OpenAI-kompatible API `OPENAI_API_KEY`, `OPENAI_MODEL` und bei Bedarf `OPENAI_BASE_URL` setzen. Externe Anbieter erhalten den Auftrag und relevante Kataloginformationen. Es können Kosten entstehen. Keine echten Patientendaten eingeben und Schlüssel niemals ins Repository übernehmen.
 
@@ -107,15 +120,35 @@ Für eine OpenAI-kompatible API `OPENAI_API_KEY`, `OPENAI_MODEL` und bei Bedarf 
 
 Unter `output/training-…` liegen PDF und JSON in `pairs/`, das Archiv `invoices.zip`, das Dateiverzeichnis `manifest.jsonl`, der Plan und der Bericht. Im Bereich **Validierung** lassen sich die Dateien erneut prüfen. Bei aktuellen Datensätzen prüft das Studio unter anderem die gedruckten Positionen, Beträge, Zuordnungen und Prüfsummen. Ein Strich steht für einen fehlenden Messwert. Warnungen zur Abdeckung getrennt von Dateifehlern beurteilen.
 
-Verschiedene PDF-Prüfsummen können allein durch andere Namen entstehen. Für strukturelle Vielfalt zählen Fachrichtung und geordnete Ziffernfolgen je Besuch. Die technische Prüfung umfasst den implementierten Ausschnitt der GOÄ. Sie belegt weder vollständige medizinische oder rechtliche Korrektheit noch eine Verbesserung eines trainierten Modells. Die experimentellen Fachrichtungen haben eingeschränkte Prüfungen. Die PDFs enthalten digitalen Text. Eine OCR für Scans ist nicht enthalten.
+Verschiedene PDF-Prüfsummen können allein durch andere Namen entstehen. Für strukturelle Vielfalt zählen Fachrichtung und geordnete Ziffernfolgen je Besuch. Die technische Prüfung umfasst den implementierten Ausschnitt der GOÄ. Sie belegt weder vollständige medizinische oder rechtliche Korrektheit noch eine Verbesserung eines trainierten Modells. Die experimentellen Fachrichtungen haben eingeschränkte Prüfungen. Die PDFs enthalten digitalen Text. Für Scans gibt es einen optionalen, noch nicht vollständig getesteten OCR-Adapter.
 
 ## Modellbewertung
 
-**Qualität & Evaluation → Weitere Dokumente bewerten** akzeptiert eine JSON-Liste bis 10 MB mit einer Vorhersage je Dokument und `id` wie `DOC-000001`. Als Formatbeispiel die JSON-Dateien aus `pairs/` als Liste zusammenstellen. Nur tatsächliche Modellvorhersagen erlauben Aussagen zur Extraktionsleistung. Die Auswertung vergleicht Feldwerte und Typen exakt, Positionen in Reihenfolge und wiederholte Einträge einzeln. Fehlende Dokumente zählen als Fehler. Bei Tabellen ohne Positionen bleibt die Positionsquote leer.
+**Qualität & Evaluation → Modellbewertung → Weitere Dokumente bewerten** akzeptiert eine JSON-Liste bis 10 MB mit einer Vorhersage je Dokument und `id` wie `DOC-000001`. Als Formatbeispiel die JSON-Dateien aus `pairs/` als Liste zusammenstellen. Nur tatsächliche Modellvorhersagen erlauben Aussagen zur Extraktionsleistung. Die Auswertung vergleicht Feldwerte und Typen exakt, Positionen in Reihenfolge und wiederholte Einträge einzeln. Fehlende Dokumente zählen als Fehler. Bei Tabellen ohne Positionen bleibt die Positionsquote leer.
 
-**Qualität & Evaluation → Medizinische Positionen bewerten → Qwen-Beispiel → Bewertung starten** wertet eine gespeicherte Vorhersage erneut aus. Es findet kein Live-Aufruf statt. Für eigene Ergebnisse einen gespeicherten Datensatz wählen oder JSON-Referenzen hochladen. Modellvorhersagen im Format von [prediction.json](examples/line_evaluation/prediction.json) importieren und die Bewertung starten.
+**Qualität & Evaluation → Modellbewertung → Medizinische Positionen bewerten → Qwen-Beispiel → Bewertung starten** wertet eine gespeicherte Vorhersage erneut aus. Es findet kein Live-Aufruf statt. Für eigene Ergebnisse einen gespeicherten Datensatz wählen oder JSON-Referenzen hochladen. Modellvorhersagen im Format von [prediction.json](examples/line_evaluation/prediction.json) importieren und die Bewertung starten.
 
 Precision misst den Anteil zutreffender erkannter Ziffern, Recall den Anteil gefundener Referenzziffern. Der F1-Score verbindet beide Werte. Für eine vollständig richtige Position müssen zusätzlich Datum, Anzahl, Faktor und Betrag stimmen. Wiederholungen zählen einzeln. Die Betragstoleranz ist standardmäßig null. Fehlende, zusätzliche und fehlerhafte Positionen filtern, exportieren und Bewertungen für den späteren Vergleich speichern.
+
+## Reproduktion unter Windows
+
+Im Projektordner nach der Grundinstallation ausführen. Die Lernstudie benötigt zusätzlich scikit-learn. Sie schreibt die Auswertung in examples/extraction-study/study-v2.json und lässt das bisherige Archiv und die frühere Studie unverändert.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-evaluation.txt
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m scripts.study_v2
+.\.venv\Scripts\python.exe -m scripts.measure_demo 100
+```
+
+Für die lokale Planung Ollama wie oben starten und das Modell laden. Der Kurzvergleich verwendet Aufgabe 1. Die zweite Zeile startet die längere Messung mit allen Aufgaben. Für mehrere Durchläufe etwa `--seeds 11 23 47` verwenden. Ergebnisse landen unter output/experiments. Mehrere Minuten Laufzeit sind normal.
+
+```powershell
+.\.venv\Scripts\python.exe -m invoice_gen.benchmark --model qwen2.5:3b --cases 1 --seeds 42
+.\.venv\Scripts\python.exe -m invoice_gen.benchmark --model qwen2.5:3b --cases 1 2 3 4 5 6 7 8 9 10 11 12 --seeds 42
+```
+
+Für Bildvarianten muss Poppler mit `pdftoppm` im Suchpfad stehen. Für den experimentellen OCR-Versuch zusätzlich Tesseract mit deutschem Sprachpaket installieren und per `tesseract --list-langs` prüfen. Unter **Modellbewertung → Automatische Auswertung** die Methode wählen. Nur **PDF-Text · Tabellenregeln** läuft ohne Modell. Die Auswertung speichert Teilergebnisse lokal. Sie kann bei gleicher Auswahl fortgesetzt werden.
 
 ## Tests und technische Dokumentation
 

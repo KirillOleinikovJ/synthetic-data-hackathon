@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.1",
+  "scenario_id": "diag_607",
+  "billing_rule": "GOAE Stand 01.01.2002",
+  "invoice_number": "RE-8F92D24208-0005",
+  "patient_number": "P-8F92D24208-0005",
+  "issue_date": "2025-02-01",
+  "service_until": "2025-01-02",
+  "payment_due_date": "2025-02-15",
+  "currency": "EUR",
+  "diagnosis": "Abklärung des pulmonalen Restvolumens",
+  "patient": {
+    "salutation": "Herr",
+    "full_name": "Leonhard Hermann",
+    "birth_date": "1934-10-22",
+    "address": {
+      "street": "Junckweg 1",
+      "postal_code": "65497",
+      "city": "Pirmasens",
+      "country": "DE"
+    },
+    "patient_number": "P-8F92D24208-0005",
+    "first_name": "Leonhard",
+    "last_name": "Hermann",
+    "academic_title": "",
+    "insurance_number": null
+  },
+  "provider": {
+    "physician_name": "Dr. Hornig",
+    "specialty": "Pneumologie",
+    "address": {
+      "street": "Schaafring 47",
+      "postal_code": "56683",
+      "city": "Leipziger Land",
+      "country": "DE"
+    },
+    "tax_id": null,
+    "lanr": null,
+    "bsnr": null
+  },
+  "bank": {
+    "bank_name": "Northeim Bank",
+    "iban": "DE36586934621040936234",
+    "bic": "WVVCDE72"
+  },
+  "service_period_start": "2025-01-02",
+  "service_period_end": "2025-01-02",
+  "line_items": [
+    {
+      "service_date": "2025-01-02",
+      "code": "1",
+      "description": "Beratung, auch mittels Fernsprecher",
+      "encounter_id": "V1",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.8",
+      "einfachsatz_eur": "4.66",
+      "line_total_eur": "8.39"
+    },
+    {
+      "service_date": "2025-01-02",
+      "code": "607",
+      "description": "Residualvolumenbestimmung (Fremdgasmethode)",
+      "encounter_id": "V1",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "14.11",
+      "line_total_eur": "14.11"
+    }
+  ],
+  "materials": [],
+  "totals": {
+    "services_eur": "22.50",
+    "materials_eur": "0.00",
+    "gross_eur": "22.50",
+    "tax_eur": "0.00"
+  },
+  "notes": "Synthetisches Trainingsdokument."
+}

@@ -66,7 +66,7 @@ def review(spec,key):
 def design(root,base):
     custom=base is None
     title=st.text_input("Name des Anwendungsfalls","Eigener Beleg") if custom else base.name
-    text=st.text_area("Welche Dokumente benötigen Sie?",height=100,max_chars=4000,
+    text=st.text_area("Welche Dokumente benötigen Sie?",key="example_text",height=100,max_chars=4000,
         placeholder="Erstelle 20 Kfz-Rechnungen mit Ersatzteilen, Arbeitszeit und 19 % Umsatzsteuer.")
     amount=quantity(text)
     count=st.number_input("Anzahl der Dokumente",1,10000,amount or 10,key="size_"+str(amount))
@@ -109,7 +109,7 @@ def design(root,base):
             state.pop(k,None)
     if not ai and not imported:
         st.caption("Die lokale Auswertung erkennt Vorlagen, Mengen, Formate und einfache Steuerangaben. Bitte weitere Wünsche im Entwurf ergänzen.")
-    if st.button("Entwurf erstellen",type="primary",disabled=bool(ai and not select and not imported)):
+    if st.button("Entwurf erstellen",type="secondary" if "draft" in state else "primary",disabled=bool(ai and not select and not imported)):
         usage=None
         notes=[]
         replay=None
@@ -188,9 +188,11 @@ def design(root,base):
     if pdf:
         a,b=st.columns(2)
         a.pdf(pdf,height=490)
-        b.json(row,expanded=1)
+        with b.expander("Referenzdaten anzeigen"):
+            st.json(row,expanded=1)
     else:
-        st.json(row,expanded=1)
+        with st.expander("Referenzdaten anzeigen"):
+            st.json(row,expanded=1)
     st.subheader("4 · Datensatz erstellen")
     if "published" not in state and st.button("Datensatz generieren",type="primary"):
         progress=st.progress(0)

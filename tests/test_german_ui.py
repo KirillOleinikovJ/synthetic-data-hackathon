@@ -83,7 +83,7 @@ def test_live_plan_reused_with_test_provider(tmp_path,monkeypatch):
                     visits=[dict(day=0,services=[dict(code="651",quantity=1,factor="1.0")])])]}
     monkeypatch.setattr(request_ui,"provider_settings",lambda:("Test","Modell","Version",select))
     app=studio(tmp_path,monkeypatch)
-    app.radio[0].set_value("KI-gestützte Generierung").run()
+    app.radio[0].set_value("KI-gestützt").run()
     app.text_area[0].set_value("Eine Rechnung Kardiologie mit einem Besuch und GOÄ 651").run()
     assert next(b for b in app.button if b.label=="Generierungsplan erstellen").disabled
     click(app,"Angaben übernehmen")
@@ -95,6 +95,6 @@ def test_live_plan_reused_with_test_provider(tmp_path,monkeypatch):
 def test_offline_ollama(tmp_path,monkeypatch):
     monkeypatch.setattr(request_ui,"installed_models",lambda:{})
     app=studio(tmp_path,monkeypatch)
-    app.radio[0].set_value("KI-gestützte Generierung").run()
+    app.radio[0].set_value("KI-gestützt").run()
     assert any("Ollama" in msg.value for msg in app.warning)
     assert next(b for b in app.button if b.label=="Generierungsplan erstellen").disabled

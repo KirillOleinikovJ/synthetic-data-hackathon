@@ -47,13 +47,15 @@ def main():
     catalog=load_catalog(ROOT/"data/service_catalog.json")
     library=load_scenarios(ROOT/"data/demo_scenarios.json")
     root=ROOT/"output"
+    if page!=PAGES[3]:
+        st.session_state.running=None
     try:
         if page==PAGES[0]:
             home(root,templates(root),catalog,library)
         elif page==PAGES[1]:
             wizard(root,templates(root),catalog,library)
         else:
-            workspace(root,catalog,page==PAGES[3])
+            workspace(root,catalog,page==PAGES[3],library)
     except pydantic.ValidationError as exc:
         error=exc.errors(include_input=False)[0]
         msg=error["msg"].removeprefix("Value error, ")

@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.1",
+  "scenario_id": "diag_607",
+  "billing_rule": "GOAE Stand 01.01.2002",
+  "invoice_number": "RE-8F92D24208-0004",
+  "patient_number": "P-8F92D24208-0004",
+  "issue_date": "2025-02-01",
+  "service_until": "2025-01-21",
+  "payment_due_date": "2025-02-15",
+  "currency": "EUR",
+  "diagnosis": "Abklärung des pulmonalen Restvolumens",
+  "patient": {
+    "salutation": "Frau",
+    "full_name": "Tamara Conradi",
+    "birth_date": "1995-10-05",
+    "address": {
+      "street": "Gabriele-Fiebig-Straße 63-91",
+      "postal_code": "41663",
+      "city": "Feuchtwangen",
+      "country": "DE"
+    },
+    "patient_number": "P-8F92D24208-0004",
+    "first_name": "Tamara",
+    "last_name": "Conradi",
+    "academic_title": "",
+    "insurance_number": null
+  },
+  "provider": {
+    "physician_name": "Dr. Stroh",
+    "specialty": "Pneumologie",
+    "address": {
+      "street": "Mohauptweg 9",
+      "postal_code": "24471",
+      "city": "Göttingen",
+      "country": "DE"
+    },
+    "tax_id": null,
+    "lanr": null,
+    "bsnr": null
+  },
+  "bank": {
+    "bank_name": "Norden Bank",
+    "iban": "DE58717691351150797080",
+    "bic": "DFLXDEJ4XMZ"
+  },
+  "service_period_start": "2025-01-01",
+  "service_period_end": "2025-01-21",
+  "line_items": [
+    {
+      "service_date": "2025-01-01",
+      "code": "607",
+      "description": "Residualvolumenbestimmung (Fremdgasmethode)",
+      "encounter_id": "V1",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "14.11",
+      "line_total_eur": "14.11"
+    },
+    {
+      "service_date": "2025-01-09",
+      "code": "610",
+      "description": "Ganzkörperplethysmographische Untersuchung (Bestimmung des intrathorakalen Gasvolumens und des Atemwegwiderstandes) - gegebenenfalls mit Bestimmung der Lungendurchblutung -",
+      "encounter_id": "V2",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "35.26",
+      "line_total_eur": "35.26"
+    },
+    {
+      "service_date": "2025-01-16",
+      "code": "610",
+      "description": "Ganzkörperplethysmographische Untersuchung (Bestimmung des intrathorakalen Gasvolumens und des Atemwegwiderstandes) - gegebenenfalls mit Bestimmung der Lungendurchblutung -",
+      "encounter_id": "V3",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "35.26",
+      "line_total_eur": "35.26"
+    },
+    {
+      "service_date": "2025-01-20",
+      "code": "606",
+      "description": "Spiroergometrische Untersuchung - einschließlich vorausgegangener Ruhespirographie und gegebenenfalls einschließlich Oxymetrie -",
+      "encounter_id": "V4",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "22.09",
+      "line_total_eur": "22.09"
+    },
+    {
+      "service_date": "2025-01-21",
+      "code": "605",
+      "description": "Ruhespirographische Untersuchung (im geschlossenen oder offenen System) mit fortlaufend registrierenden Methoden",
+      "encounter_id": "V5",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "14.11",
+      "line_total_eur": "14.11"
+    }
+  ],
+  "materials": [],
+  "totals": {
+    "services_eur": "120.83",
+    "materials_eur": "0.00",
+    "gross_eur": "120.83",
+    "tax_eur": "0.00"
+  },
+  "notes": "Synthetisches Trainingsdokument."
+}

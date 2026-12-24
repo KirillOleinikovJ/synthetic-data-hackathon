@@ -20,6 +20,9 @@ def metrics(values):
 
 
 def downloads(folder,report,quality):
+    if (folder/"variants.zip").exists():
+        st.download_button("Dokumentvarianten mit Referenzen herunterladen",(folder/"variants.zip").read_bytes,file_name="varianten.zip")
+        st.caption("Das reguläre Archiv enthält die digitalen Originale.")
     cols=st.columns(3)
     cols[0].download_button("Gesamten Datensatz herunterladen",(folder/"invoices.zip").read_bytes,
                             file_name="invoices.zip",on_click="ignore")
@@ -66,7 +69,7 @@ def explorer(folder,rows,quality):
             return "Offen"
         return "Geprüft"
     filters=[("Fachrichtung",lambda r:r["specialty"]),("Layout",lambda r:LAYOUTS.get(r["layout"],r["layout"])),
-             ("Fallprofil",lambda r:case_name(r.get("scenario"))),("Besuche",lambda r:len(r.get("service_codes_by_visit") or r.get("primary_codes_by_visit") or [])),
+             ("Fallprofil",lambda r:case_name(r.get("indication") or r.get("scenario"))),("Besuche",lambda r:len(r.get("service_codes_by_visit") or r.get("primary_codes_by_visit") or [])),
              ("Prüfstatus",status)]
     matches=rows
     for col,(name,get) in zip(st.columns(5),filters):
@@ -88,6 +91,9 @@ def explorer(folder,rows,quality):
         return
     data=json.loads(label.read_bytes())
     left,right=st.columns([5,6])
+    if item.get("variant") and st.checkbox("Dokumentvariante anzeigen",True):
+        pdf=folder/"variants"/pdf.name
+        st.caption(item["variant"]["level"])
     left.pdf(str(pdf),height=590)
     left.download_button("Einzelne Rechnung herunterladen",pdf.read_bytes,file_name=pdf.name)
     right.write("**Referenzdaten · "+str(data["totals"]["gross_eur"]).replace(".",",")+" €**")

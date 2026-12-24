@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.1",
+  "scenario_id": "diag_1400",
+  "billing_rule": "GOAE Stand 01.01.2002",
+  "invoice_number": "RE-8F92D24208-0008",
+  "patient_number": "P-8F92D24208-0008",
+  "issue_date": "2025-02-01",
+  "service_until": "2025-01-05",
+  "payment_due_date": "2025-02-15",
+  "currency": "EUR",
+  "diagnosis": "Hörminderung im Sprachalltag",
+  "patient": {
+    "salutation": "Frau",
+    "full_name": "Friedl Lindau",
+    "birth_date": "1953-09-21",
+    "address": {
+      "street": "Roggeweg 97/43",
+      "postal_code": "14115",
+      "city": "Duderstadt",
+      "country": "DE"
+    },
+    "patient_number": "P-8F92D24208-0008",
+    "first_name": "Friedl",
+    "last_name": "Lindau",
+    "academic_title": "",
+    "insurance_number": null
+  },
+  "provider": {
+    "physician_name": "Dr. Keudel",
+    "specialty": "Hals-Nasen-Ohrenheilkunde",
+    "address": {
+      "street": "Kreuselstr. 7",
+      "postal_code": "20867",
+      "city": "Hoyerswerda",
+      "country": "DE"
+    },
+    "tax_id": null,
+    "lanr": null,
+    "bsnr": null
+  },
+  "bank": {
+    "bank_name": "Wittstock Bank",
+    "iban": "DE09356577829779538449",
+    "bic": "ICMKDE1G"
+  },
+  "service_period_start": "2025-01-03",
+  "service_period_end": "2025-01-05",
+  "line_items": [
+    {
+      "service_date": "2025-01-03",
+      "code": "1",
+      "description": "Beratung, auch mittels Fernsprecher",
+      "encounter_id": "V1",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.8",
+      "einfachsatz_eur": "4.66",
+      "line_total_eur": "8.39"
+    },
+    {
+      "service_date": "2025-01-03",
+      "code": "1400",
+      "description": "Genaue Hörprüfung mit Einschluß des Tongehörs (Umgangs- und Flüstersprache, Luft- und Knochenleitung)",
+      "encounter_id": "V1",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "4.43",
+      "line_total_eur": "4.43"
+    },
+    {
+      "service_date": "2025-01-04",
+      "code": "1409",
+      "description": "Messung otoakustischer Emissionen",
+      "encounter_id": "V2",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "23.31",
+      "line_total_eur": "23.31"
+    },
+    {
+      "service_date": "2025-01-05",
+      "code": "1413",
+      "description": "Elektronystagmographische Untersuchung",
+      "encounter_id": "V3",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "15.45",
+      "line_total_eur": "15.45"
+    }
+  ],
+  "materials": [],
+  "totals": {
+    "services_eur": "51.58",
+    "materials_eur": "0.00",
+    "gross_eur": "51.58",
+    "tax_eur": "0.00"
+  },
+  "notes": "Synthetisches Trainingsdokument."
+}

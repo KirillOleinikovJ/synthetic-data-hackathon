@@ -50,6 +50,10 @@ def provider_settings():
 
 
 def apply_description(info):
+    if info.get("dates"):
+        st.session_state.med_period=tuple(map(date.fromisoformat,info["dates"]))
+    if info.get("layouts"):
+        st.session_state.med_layouts=info["layouts"]
     if info["areas"]:
         st.session_state.areas = info["areas"]
     if info["count"] and 1<=info["count"]<=10000:
@@ -94,18 +98,21 @@ def create(catalog,library,root):
     registry = capabilities(catalog,library)
     pools = training.training_offerings(catalog,library)
     profiles = case_profiles(catalog,library,pools)
-    text = st.text_area("Beschreibung des gewünschten Datensatzes",height=100,max_chars=10000,
+    text = st.text_area("Was möchten Sie erstellen?",key="medical_text",height=100,max_chars=10000,
         placeholder="Erstelle 30 Rechnungen aus Kardiologie und Pneumologie mit 2 bis 3 Besuchen.")
     st.session_state.setdefault("total",24)
     total=st.number_input("Anzahl der Rechnungen",1,10000,key="total")
+    mode=st.radio("Generierung",["Regelbasiert","KI-gestützt"],horizontal=True)
     advanced=st.expander("Erweiterte Einstellungen")
     with advanced:
-        mode = st.radio("Generierungsmodus",["Regelbasierte Generierung","KI-gestützte Generierung"],horizontal=True)
         ai = mode.startswith("KI")
         provider,model,rev,select = provider_settings() if ai else ("Regelbasiert","","",None)
         experimental = ai and st.checkbox("Experimentelle Fachrichtungen zulassen",help="Neurologie und Gastroenterologie mit eingeschränkter Tarifprüfung.")
-        families = ai and not experimental and st.checkbox("Wiederverwendbare Besuchsfolgen planen",value=total>30,
+        families = ai and not experimental and st.checkbox("Wiederverwendbare Besuchsfolgen planen",value=total>30,disabled=total>30,
             help="Die KI wählt erlaubte Alternativen pro Besuch. Python kombiniert sie für den Datensatz.")
+        if ai and total>30 and not experimental:
+            families=True
+            st.caption("Ab 31 Rechnungen werden Besuchsfolgen wiederverwendet.")
     allowed = [a for a,v in registry.items() if v["codes"] and (experimental or a in pools)]
     info = requirements(text,registry)
     if text:
@@ -152,10 +159,14 @@ def create(catalog,library,root):
         st.session_state.setdefault("maximum",5)
         maximum=left.number_input("Maximale Anzahl der Besuche",1,8,key="maximum")
         seed=right.number_input("Zufallsstartwert (Seed)",0,2147483647,42)
-        period=left.date_input("Leistungszeitraum",(date.today()-timedelta(days=30),date.today()),format="DD.MM.YYYY")
+        st.session_state.setdefault("med_period",(date.today()-timedelta(days=30),date.today()))
+        period=left.date_input("Leistungszeitraum",key="med_period",format="DD.MM.YYYY")
         ages=right.slider("Altersbereich",18,120,(18,90))
-        layouts=st.multiselect("Dokumentlayouts",list(LAYOUTS),default=list(LAYOUTS),format_func=LAYOUTS.get)
-        style=st.selectbox("Komplexität der Behandlungsfälle",["Gemischt","Ein Besuch","Mehrere Besuche"]+([] if ai else ["Fallprofile mit Eingriffen","Eigene Fallauswahl"]))
+        st.session_state.setdefault("med_layouts",list(LAYOUTS))
+        layouts=st.multiselect("Dokumentlayouts",list(LAYOUTS),key="med_layouts",format_func=LAYOUTS.get)
+        from .scans import LEVELS
+        quality_mode=st.selectbox("Dokumentenqualität",LEVELS,help="Varianten benötigen Poppler. Die digitalen Originale bleiben erhalten.")
+        style=st.selectbox("Komplexität der Behandlungsfälle",["Gemischt","Einfach","Komplex"]+([] if ai else ["Fallprofile mit Eingriffen","Eigene Fallauswahl"]))
         selected=None
         if style in ("Eigene Fallauswahl","Fallprofile mit Eingriffen"):
             eligible=[k for k,p in profiles.items() if p["specialty"] in areas and len(p["days"])<=maximum
@@ -172,8 +183,10 @@ def create(catalog,library,root):
         st.error("Bitte eine Plandatei bis 50 MB laden.")
         return
     blob = (root.parent/"examples/request-planning/qwen-five-areas.json").read_bytes() if demo else saved.getvalue() if saved else None
-    invalidate((families,mode,text,provider,model,rev,experimental,tuple(quotas.items()),total,period,ages,maximum,seed,layouts,style,selected,delivery,blob))
+    invalidate((quality_mode,families,mode,text,provider,model,rev,experimental,tuple(quotas.items()),total,period,ages,maximum,seed,layouts,style,selected,delivery,blob))
     issues=list(info["issues"])
+    if info["dates"] and [d.isoformat() for d in period]!=info["dates"] or info["layouts"] and set(layouts)!=set(info["layouts"]):
+        issues.append("Zeitraum oder Layout weicht ab. Bitte Angaben übernehmen oder den Text anpassen.")
     if not quotas or sum(quotas.values())!=total:
         issues.append("Bitte die Rechnungsanzahl vollständig und mit mindestens einer Rechnung je Fachrichtung verteilen.")
     if ai and text.strip() and not info["areas"]:
@@ -187,14 +200,14 @@ def create(catalog,library,root):
         issues.append("Beschreibung und Auswahl weichen voneinander ab. Angaben übernehmen oder Beschreibung ändern.")
     if ai and info["issues"]:
         st.caption("Verfügbare Fachrichtungen · "+", ".join(allowed))
-    low=max(info["minimum"],2 if style=="Mehrere Besuche" or info["repeat"] else 1)
-    high=1 if style=="Ein Besuch" else info["maximum"] or maximum
+    low=max(info["minimum"],2 if style=="Komplex" or info["repeat"] else 1)
+    high=1 if style=="Einfach" else info["maximum"] or maximum
     if low>high or high>maximum or info["maximum"] and high!=info["maximum"]:
         issues.append("Besuchszahl und Komplexität widersprechen sich. Bitte die erweiterten Einstellungen prüfen.")
     if not layouts or len(period)!=2 or (period[1]-period[0]).days not in range(high-1,181):
         issues.append("Bitte ein Layout und einen Zeitraum von höchstens 180 Tagen mit genügend Besuchstagen wählen.")
     if ai and not families and total>30:
-        st.info("Die KI plant bis zu drei Rechnungen je Modellaufruf. Für große Mengen zuerst einen kleinen Probelauf durchführen.")
+        issues.append("Experimentelle Einzelpläne sind auf 30 Rechnungen begrenzt. Für größere Mengen experimentelle Fachrichtungen deaktivieren.")
     if ai and not (select and text.strip()):
         issues.append("Für die KI-Planung sind ein erreichbares Modell und eine Beschreibung erforderlich.")
     if selected==[]:
@@ -210,7 +223,7 @@ def create(catalog,library,root):
     ready = st.session_state.get("proposal")
     if st.button("Plan neu erstellen" if ready else "Generierungsplan erstellen",type="primary" if not ready else "secondary",disabled=bool(issues)):
         started=perf_counter()
-        options=dict(count=total,period_start=period[0] if period else date.today(),period_end=period[-1] if period else date.today(),
+        options=dict(count=total,quality_mode=quality_mode,period_start=period[0] if period else date.today(),period_end=period[-1] if period else date.today(),
                      age_min=ages[0],age_max=ages[1],max_visits=high,seed=seed,document_layouts=layouts)
         with st.spinner("Generierungsplan wird erstellt …"):
             if blob:
@@ -220,14 +233,14 @@ def create(catalog,library,root):
                 if "studio_settings" in data:
                     settings=data["studio_settings"]
                     quotas=settings["quotas"]
-                    options.update(quotas=quotas,count=sum(quotas.values()),period_start=date.fromisoformat(settings["start"]),
+                    options.update(quality_mode=settings.get("quality_mode","Digital"),quotas=quotas,count=sum(quotas.values()),period_start=date.fromisoformat(settings["start"]),
                                    period_end=date.fromisoformat(settings["end"]),seed=settings["seed"],max_visits=settings["max_visits"],
                                    age_min=settings["ages"][0],age_max=settings["ages"][1],document_layouts=settings["layouts"])
                     data=data["plan"]
                 plan=read_plan(json.dumps(data))
             elif families:
                 eligible={a:pools[a] for a in areas}
-                plan,calls=request_training_plan(select,text+f" Mindestens {low} Besuche je Rechnung. Mengen: {quotas}",eligible,total,high)
+                plan,calls=request_training_plan(select,text+f" Mindestens {low} Besuche je Rechnung. Mengen: {quotas}",eligible,total,high,low,True)
                 if any(len(pool.visits)<low for pool in plan.pools):
                     raise ValueError("Der KI-Plan unterschreitet die gewünschte Besuchszahl. Bitte neu planen.")
                 options.update(quotas=quotas,model_name=model)
@@ -288,6 +301,7 @@ def create(catalog,library,root):
     if stats:=options.get("planning_stats"):
         if stats.get("calls"):
             st.caption(f"Modellaufrufe für den Plan · {stats['calls']} · Kosten unbekannt")
+    st.caption(f"{len(summary)} Fachrichtungen · {options['quality_mode']} · Mengen und anwendbare Planregeln geprüft")
     st.caption("Ein Pfeil trennt Besuche, ein Pluszeichen verbindet Leistungen desselben Besuchs. Bei Operationen sind die möglichen Ziffern des Profils angegeben.")
     if isinstance(plan,Recipe) and not blob and not families:
         with st.expander("Fachrichtung nachbearbeiten"):

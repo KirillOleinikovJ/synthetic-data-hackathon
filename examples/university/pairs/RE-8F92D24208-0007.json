@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.1",
+  "scenario_id": "diag_1413",
+  "billing_rule": "GOAE Stand 01.01.2002",
+  "invoice_number": "RE-8F92D24208-0007",
+  "patient_number": "P-8F92D24208-0007",
+  "issue_date": "2025-02-01",
+  "service_until": "2025-01-27",
+  "payment_due_date": "2025-02-15",
+  "currency": "EUR",
+  "diagnosis": "Augenbewegungen bei Schwindel",
+  "patient": {
+    "salutation": "Herr",
+    "full_name": "Karl-Ernst Haering",
+    "birth_date": "1936-04-01",
+    "address": {
+      "street": "Josef-Schmiedt-Allee 27/96",
+      "postal_code": "93204",
+      "city": "Peine",
+      "country": "DE"
+    },
+    "patient_number": "P-8F92D24208-0007",
+    "first_name": "Karl-Ernst",
+    "last_name": "Haering",
+    "academic_title": "",
+    "insurance_number": null
+  },
+  "provider": {
+    "physician_name": "Dr. Eimer",
+    "specialty": "Hals-Nasen-Ohrenheilkunde",
+    "address": {
+      "street": "Carolina-Kambs-Straße 79/93",
+      "postal_code": "16009",
+      "city": "Jülich",
+      "country": "DE"
+    },
+    "tax_id": null,
+    "lanr": null,
+    "bsnr": null
+  },
+  "bank": {
+    "bank_name": "Parsberg Bank",
+    "iban": "DE28378238437263011549",
+    "bic": "NYGSDEG5"
+  },
+  "service_period_start": "2025-01-18",
+  "service_period_end": "2025-01-27",
+  "line_items": [
+    {
+      "service_date": "2025-01-18",
+      "code": "1413",
+      "description": "Elektronystagmographische Untersuchung",
+      "encounter_id": "V1",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "15.45",
+      "line_total_eur": "15.45"
+    },
+    {
+      "service_date": "2025-01-22",
+      "code": "1412",
+      "description": "Experimentelle Prüfung des statischen Gleichgewichts (Drehversuch, kalorische Prüfung und Lagenystagmus)",
+      "encounter_id": "V2",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "5.30",
+      "line_total_eur": "5.30"
+    },
+    {
+      "service_date": "2025-01-27",
+      "code": "1400",
+      "description": "Genaue Hörprüfung mit Einschluß des Tongehörs (Umgangs- und Flüstersprache, Luft- und Knochenleitung)",
+      "encounter_id": "V3",
+      "factor_justification": null,
+      "quantity": "1",
+      "factor": "1.0",
+      "einfachsatz_eur": "4.43",
+      "line_total_eur": "4.43"
+    }
+  ],
+  "materials": [],
+  "totals": {
+    "services_eur": "25.18",
+    "materials_eur": "0.00",
+    "gross_eur": "25.18",
+    "tax_eur": "0.00"
+  },
+  "notes": "Synthetisches Trainingsdokument."
+}

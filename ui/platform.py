@@ -22,9 +22,19 @@ def templates(root):
     return entries
 
 
+def load_demo():
+    choice=st.session_state.demo_choice
+    st.session_state.page="Datensatz erstellen"
+    st.session_state.usecase=CUSTOM if choice=="Eigene Dokumentvorlage" else choice
+    st.session_state.demo_ready=choice
+
+
 def home(root,entries,catalog,library):
     st.subheader("Welche Dokumente möchten Sie erzeugen?")
-    st.button("Neuen Datensatz erstellen",type="primary",on_click=st.session_state.update,
+    left,right=st.columns([2,1],vertical_alignment="bottom")
+    left.selectbox("Beispiel",[MED,"Versicherungsschäden","Eigene Dokumentvorlage"],key="demo_choice")
+    right.button("Beispiel ausprobieren",type="primary",on_click=load_demo,width="stretch")
+    st.button("Neuen Datensatz erstellen",on_click=st.session_state.update,
               args=({"page":"Datensatz erstellen","usecase":MED},))
     st.write("**Anwendungsfälle**")
     for i,name in enumerate(entries):
@@ -63,11 +73,24 @@ def home(root,entries,catalog,library):
 
 def wizard(root,entries,catalog,library):
     st.subheader("1 · Datensatz beschreiben")
-    name=st.selectbox("Anwendungsfall",list(entries),key="usecase")
+    name=st.selectbox("Dokumenttyp",list(entries),key="usecase")
     if st.session_state.get("last_case")!=name:
         for key in ("proposal","created","draft","proof","published","med_sample"):
             st.session_state.pop(key,None)
         st.session_state.last_case=name
+    demo=st.session_state.pop("demo_ready",None)
+    if demo:
+        for key in ("proposal","created","draft","proof","published","med_sample"):
+            st.session_state.pop(key,None)
+        if name==MED:
+            st.session_state.update(total=10,medical_text="Erstelle 10 Rechnungen: 3 Kardiologie, 3 Pneumologie, 2 HNO und 2 Augenheilkunde.",
+                areas=["Kardiologie","Pneumologie","Hals-Nasen-Ohrenheilkunde","Augenheilkunde"],split="Individuelle Verteilung",
+                amount_Kardiologie=3,amount_Pneumologie=3,amount_Augenheilkunde=2,maximum=5)
+            st.session_state["amount_Hals-Nasen-Ohrenheilkunde"]=2
+            st.info("Offline-Beispiel · Die gespeicherte Vergleichsauswertung finden Sie unter Qualität & Evaluation → Modellbewertung → Offline-Beispiel.")
+        else:
+            st.session_state.example_text=("Erstelle 10 Versicherungsschäden als CSV und JSON." if name!=CUSTOM else
+                                           "Erstelle 10 Mietrechnungen mit verschiedenen Zahlungszeiträumen.")
     if name==MED:
         create(catalog,library,root)
     else:
@@ -168,18 +191,36 @@ def score_documents(root):
     st.download_button("Bewertung herunterladen",json.dumps(r,ensure_ascii=False),file_name="bewertung.json")
 
 
-def workspace(root,catalog,quality=False):
+def workspace(root,catalog,quality=False,library=None):
     if quality:
-        section=st.selectbox("Auswertung",["Qualität der Datensätze","Medizinische Positionen bewerten","Weitere Dokumente bewerten","Bewertungen vergleichen"])
-        if section=="Medizinische Positionen bewerten":
-            return show_line_evaluation()
-        if section=="Weitere Dokumente bewerten":
-            return score_documents(root)
-        if section=="Bewertungen vergleichen":
-            return show_history(root)
+        from ui import research
+        section=st.segmented_control("Ansicht",["Datenqualität","Modellbewertung","Experimente"],
+                                     default="Datenqualität",width="stretch",key="quality_tab")
+        if section!="Modellbewertung":
+            st.session_state.running=None
+        if section=="Experimente":
+            return research.experiments(root)
+        if section=="Modellbewertung":
+            task=st.selectbox("Auswertung",["Automatische Auswertung","Medizinische Positionen bewerten","Weitere Dokumente bewerten","Bewertungen vergleichen","Offline-Beispiel"])
+            if task!="Automatische Auswertung":
+                st.session_state.running=None
+            if task=="Medizinische Positionen bewerten":
+                return show_line_evaluation()
+            if task=="Weitere Dokumente bewerten":
+                return score_documents(root)
+            if task=="Bewertungen vergleichen":
+                return show_history(root)
+            if task=="Offline-Beispiel":
+                example=st.radio("Gespeichertes Ergebnis",["Tabellenregeln · 10 PDF","Qwen2.5:3B · 5 PDF"],horizontal=True)
+                file="evaluation.json" if example.startswith("Tabellen") else "qwen-batch.json"
+                st.caption("Gespeichertes Ergebnis · digitale Beispielrechnungen, kein Live-Aufruf.")
+                return research.show_score(json.loads((research.DEMO/file).read_bytes()))
+            return research.automatic(root)
     st.session_state.setdefault("workspace",MED)
     choice=st.segmented_control("Dokumentgruppe",[MED,OTHER],key="workspace")
     if choice==OTHER:
         documents(root,quality)
+    elif quality:
+        research.quality(root,catalog,library)
     else:
-        analyse(root,catalog,quality)
+        analyse(root,catalog)
