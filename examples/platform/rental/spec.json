@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "name": "Mietrechnung",
+  "document_type": "Rechnung",
+  "fields": [
+    {
+      "label": "Mieter",
+      "kind": "Name",
+      "low": 1,
+      "high": 100,
+      "choices": [],
+      "chance": 100,
+      "source": "",
+      "second": "",
+      "condition": "",
+      "equals": "",
+      "origin": "Annahme"
+    },
+    {
+      "label": "Mietobjekt",
+      "kind": "Anschrift",
+      "low": 1,
+      "high": 100,
+      "choices": [],
+      "chance": 100,
+      "source": "",
+      "second": "",
+      "condition": "",
+      "equals": "",
+      "origin": "Annahme"
+    },
+    {
+      "label": "Periodenbeginn",
+      "kind": "Datum",
+      "low": 1,
+      "high": 100,
+      "choices": [],
+      "chance": 100,
+      "source": "",
+      "second": "",
+      "condition": "",
+      "equals": "",
+      "origin": "Annahme"
+    },
+    {
+      "label": "Periodenende",
+      "kind": "Fällig am",
+      "low": 27,
+      "high": 30,
+      "choices": [],
+      "chance": 100,
+      "source": "Periodenbeginn",
+      "second": "",
+      "condition": "",
+      "equals": "",
+      "origin": "Annahme"
+    }
+  ],
+  "layouts": [
+    "Klassisch",
+    "Kompakt"
+  ],
+  "formats": [
+    "PDF",
+    "JSON"
+  ],
+  "labor": [
+    "Monatsmiete"
+  ],
+  "parts": [],
+  "max_items": 1,
+  "tax_percent": 0,
+  "origin": "Annahme",
+  "confirmed": true
+}

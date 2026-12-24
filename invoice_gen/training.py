@@ -8,7 +8,9 @@ from time import perf_counter
 import json
 from collections import Counter
 from dataclasses import replace
-from invoice_gen.batch_review import audit_batch
+from invoice_gen.batch_review import audit_batch, expected_lines, printed_lines
+from io import BytesIO
+from pypdf import PdfReader
 from invoice_gen.case_profiles import CaseSelection, case_profiles, choose_cases, schedule_cases
 from datetime import date, datetime
 from decimal import Decimal
@@ -156,8 +158,11 @@ def run_training_dataset(
     specialties: list[str] | None = None, max_visits: int = 5, age_min: int = 18, age_max: int = 90,
     request: str = "", select=None, model_name: str | None = None, plan: TrainingPlan | CaseSelection | Recipe | None = None,
     progress=None, balance_specialties=False, complex_visits=False, case_ids=None, document_layouts=None,
-    quotas=None, planning_stats=None,
+    quotas=None, planning_stats=None, preview_limit=0,
 ) -> dict:
+    samples = []
+    if not 0 <= preview_limit <= 20:
+        raise ValueError("Bitte höchstens 20 Vorschauen anfordern.")
     started = perf_counter()
     dynamic = isinstance(plan, Recipe)
     if dynamic:
@@ -306,6 +311,13 @@ def run_training_dataset(
                 if (not pdf_bytes.startswith(b"%PDF-") or not pdf_bytes.rstrip().endswith(b"%%EOF")
                         or Invoice.model_validate_json(json_bytes) != invoice):
                     raise ValueError(f"Training export failed verification for {invoice.invoice_number}.")
+                if preview_limit:
+                    printed = printed_lines(PdfReader(BytesIO(pdf_bytes)),layout)
+                    if printed!=expected_lines(invoice,layout):
+                        raise ValueError("Die Vorschau enthält unvollständige Positionen.")
+                    samples.append((pdf_bytes,json.loads(json_bytes)))
+                    if len(samples)==min(count,preview_limit):
+                        return {"samples":samples}
                 multipage += int(len(re.findall(rb"/Type /Page\b", pdf_bytes)) > 1)
                 for kind, blob in (("pdf", pdf_bytes), ("json", json_bytes)):
                     info = ZipInfo(filenames[kind])
@@ -393,6 +405,9 @@ def run_training_dataset(
         if quotas and dict(specialty_counts)!=quotas:
             raise ValueError("Die erzeugten Fachrichtungen weichen vom Plan ab.")
         report.update(multipage=multipage, quotas=quotas, planning=planning_stats)
+        if planning_stats and planning_stats.get("model"):
+            report.update(model=planning_stats["model"],provider=planning_stats["provider"],
+                          planning_calls=planning_stats["calls"],source="ai")
         if quotas:
             report["studio_settings"] = dict(quotas=quotas,layouts=document_layouts,ages=[age_min,age_max],
                                             start=period_start.isoformat(),end=period_end.isoformat(),seed=seed,

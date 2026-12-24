@@ -23,6 +23,12 @@ def requirements(text, registry):
     raw = re.sub(r"(?<=\d)\.(?=\d{3}\b)","",text.casefold())
     raw = re.sub(r"\b(ein|einen|eine|einem|zwei|drei|vier|fünf|sechs|sieben|acht)\b(?=\s+(?:bis|besuch|termin|visite|rechnung))",
                  lambda m:str({"ein":1,"einem":1,"einen":1,"eine":1,"zwei":2,"drei":3,"vier":4,"fünf":5,"sechs":6,"sieben":7,"acht":8}[m[0]]),raw)
+    translations = {"cardiology":"kardiologie","ophthalmology":"augenheilkunde","pulmonology":"pneumologie",
+                    "ent":"hno","invoices":"rechnungen","invoice":"rechnung","medical":"medizinische",
+                    "visits":"besuche","visit":"besuch","follow-up":"kontrolle","repeated":"wiederholte",
+                    "multiple":"mehrere","to":"bis","dermatology":"dermatologie","neurology":"neurologie",
+                    "radiology":"radiologie","orthopedics":"orthopädie","surgery":"operation","mri":"mrt"}
+    raw = re.sub(r"\b[\w-]+\b", lambda m:translations.get(m[0],m[0]),raw)
     total = re.search(r"(\d+)\s+(?:synthetische[nr]? |medizinische[nr]? |ärztliche[nr]? )*rechnung(?:en)?\b",raw)
     names = {name.casefold():name for name in registry}
     names.update({"hno":"Hals-Nasen-Ohrenheilkunde","ophthalmologie":"Augenheilkunde",
@@ -57,22 +63,30 @@ def requirements(text, registry):
         issues.append("Die Einzelmengen stimmen nicht mit der beschriebenen Gesamtzahl überein.")
     visits = re.search(r"(\d+)\s*(?:(?:bis|–|-)\s*(\d+)\s*)?(?:besuch|termin|visite)",raw)
     repeat = "wiederhol" in raw
-    complex_case = "komplex" in raw or "kontroll" in raw
-    lo = int(visits[1]) if visits else 2 if repeat or complex_case else 1
+    complex_case = bool(re.search(r"komplex|complex|kontroll|mehrere (?:behandlungs)?(?:besuche|termine)", raw))
+    mixed=bool(not visits and complex_case and re.search(r"\b(einige|teilweise|some|mixed)\b",raw))
+    lo = int(visits[1]) if visits else 2 if repeat or (complex_case and not mixed) else 1
     hi = int(visits[2] or visits[1]) if visits else 1 if "einfach" in raw else None
     if (repeat or complex_case) and hi==1 or not 1<=lo<=8 or hi is not None and not lo<=hi<=8:
         issues.append("Bitte den Besuchsbereich und die gewünschten Wiederholungen prüfen.")
-    for word in ("chemotherapie","dialyse","impfung","biopsie","mrt","ct","röntgen","operation","laboranalyse","ultraschall","sonographie","sonografie","anästhesie"):
+    for word in ("ultrasound","x-ray","dental","dental care","oncology","chemotherapie","dialyse","impfung","biopsie","mrt","ct","röntgen","operation","laboranalyse","ultraschall","sonographie","sonografie","anästhesie"):
         if re.search(r"\b"+word,raw):
             issues.append(f"„{word}“ ist in der diagnostischen KI-Planung nicht freigegeben.")
     codes = []
     for group in re.findall(r"go(?:ä|ae?)\s*[- ]?(?:nr\.?|ziffern?)?\s*(\d+(?:(?:,\s*| und )\d+)*)",raw):
         codes.extend(re.findall(r"\d+",group))
+    if re.search(r"\b(?:ecg|ekg|elektrokardiogra\w*)\b",raw):
+        if areas and "Kardiologie" not in areas:
+            issues.append("Bitte für ein EKG die Kardiologie auswählen.")
+        if not areas:
+            areas.append("Kardiologie")
+    if re.search(r"\b(?:consultations?|beratung(?:en)?)\b",raw) and not re.search(r"\b(?:without|ohne|keine)\b",raw):
+        codes.append("1")
     for code in codes:
         if not any(code in registry[a]["codes"] or (code=="1" and registry[a]["status"]=="supported") for a in areas or registry):
             issues.append(f"GOÄ {code} ist für diese Auswahl nicht verfügbar.")
     return dict(count=count,areas=areas,quotas=quotas,minimum=lo,maximum=hi,repeat=repeat,
-                complex=complex_case,diverse=bool(re.search("vielf|vari|unterschied|verschieden",raw)),codes=codes,issues=issues)
+                complex=complex_case,mixed=mixed,diverse=bool(re.search("vielf|vari|unterschied|verschieden",raw)),codes=codes,issues=issues)
 
 
 def preview(options,catalog,library):
@@ -109,13 +123,15 @@ def preview(options,catalog,library):
                 stream = ((*row,None) for row in _structures(plan,Random(options["seed"]),options["count"]))
     summary = {}
     for area,consult,codes,key in stream:
-        group = summary.setdefault(area,dict(count=0,codes=set(),patterns=Counter()))
+        group = summary.setdefault(area,dict(count=0,codes=set(),patterns=Counter(),repeated=0,multiple=0))
         group["count"] += 1
+        group["repeated"] += len(codes)!=len(set(codes))
         group["codes"].update(codes)
         if consult:
             group["codes"].add("1")
         profile = profiles.get(key,{})
         pattern = profile["title"] if profile.get("surgery") else ("1 + " if consult else "")+" → ".join(codes)
+        group["multiple"] += len(profile.get("days",codes))>1
         group["patterns"][pattern] += 1
     if sum(g["count"] for g in summary.values()) != options["count"]:
         raise ValueError("Die geplante Anzahl stimmt nicht mit der Anforderung überein.")

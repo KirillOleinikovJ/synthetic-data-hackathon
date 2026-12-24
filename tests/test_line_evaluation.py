@@ -87,7 +87,8 @@ def test_explicit_positions_and_missing_document(case):
 def test_demo_screen():
     from streamlit.testing.v1 import AppTest
     app = AppTest.from_file(str(DEMO.parents[1] / "app.py"), default_timeout=45).run()
-    app.get("segmented_control")[0].set_value("Modellbewertung").run()
+    app.get("segmented_control")[0].set_value("Qualität & Evaluation").run()
+    app.selectbox[0].select("Medizinische Positionen bewerten").run()
     next(b for b in app.button if b.label=="Bewertung starten").click().run()
     assert not app.exception and app.metric[0].value == "100.0%"
     assert app.metric[1].value == "0.0%"

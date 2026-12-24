@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "name": "Kfz-Rechnung",
+  "document_type": "Rechnung",
+  "fields": [
+    {
+      "label": "Kundennummer",
+      "kind": "Kennung",
+      "low": 1,
+      "high": 100,
+      "choices": [],
+      "chance": 100,
+      "source": "",
+      "second": "",
+      "condition": "",
+      "equals": "",
+      "origin": "Annahme"
+    },
+    {
+      "label": "Kunde",
+      "kind": "Name",
+      "low": 1,
+      "high": 100,
+      "choices": [],
+      "chance": 100,
+      "source": "",
+      "second": "",
+      "condition": "",
+      "equals": "",
+      "origin": "Annahme"
+    },
+    {
+      "label": "Anschrift",
+      "kind": "Anschrift",
+      "low": 1,
+      "high": 100,
+      "choices": [],
+      "chance": 100,
+      "source": "",
+      "second": "",
+      "condition": "",
+      "equals": "",
+      "origin": "Annahme"
+    },
+    {
+      "label": "Werkstatt",
+      "kind": "Auswahl",
+      "low": 1,
+      "high": 100,
+      "choices": [
+        "Musterwerkstatt Nord GmbH",
+        "Testgarage Süd GmbH"
+      ],
+      "chance": 100,
+      "source": "",
+      "second": "",
+      "condition": "",
+      "equals": "",
+      "origin": "Annahme"
+    },
+    {
+      "label": "Werkstattanschrift",
+      "kind": "Anschrift",
+      "low": 1,
+      "high": 100,
+      "choices": [],
+      "chance": 100,
+      "source": "",
+      "second": "",
+      "condition": "",
+      "equals": "",
+      "origin": "Annahme"
+    },
+    {
+      "label": "Fahrzeug",
+      "kind": "Auswahl",
+      "low": 1,
+      "high": 100,
+      "choices": [
+        "Kombi",
+        "Kleinwagen",
+        "Transporter"
+      ],
+      "chance": 100,
+      "source": "",
+      "second": "",
+      "condition": "",
+      "equals": "",
+      "origin": "Annahme"
+    },
+    {
+      "label": "Baujahr",
+      "kind": "Ganzzahl",
+      "low": 2005,
+      "high": 2024,
+      "choices": [],
+      "chance": 100,
+      "source": "",
+      "second": "",
+      "condition": "",
+      "equals": "",
+      "origin": "Annahme"
+    },
+    {
+      "label": "Kilometerstand",
+      "kind": "Ganzzahl",
+      "low": 1,
+      "high": 250000,
+      "choices": [],
+      "chance": 100,
+      "source": "",
+      "second": "",
+      "condition": "",
+      "equals": "",
+      "origin": "Annahme"
+    },
+    {
+      "label": "Rechnungsdatum",
+      "kind": "Datum",
+      "low": 1,
+      "high": 100,
+      "choices": [],
+      "chance": 100,
+      "source": "",
+      "second": "",
+      "condition": "",
+      "equals": "",
+      "origin": "Annahme"
+    },
+    {
+      "label": "Zahlungsziel",
+      "kind": "Fällig am",
+      "low": 7,
+      "high": 30,
+      "choices": [],
+      "chance": 100,
+      "source": "Rechnungsdatum",
+      "second": "",
+      "condition": "",
+      "equals": "",
+      "origin": "Annahme"
+    }
+  ],
+  "layouts": [
+    "Klassisch",
+    "Kompakt"
+  ],
+  "formats": [
+    "PDF",
+    "JSON"
+  ],
+  "labor": [
+    "Inspektion",
+    "Bremsenservice",
+    "Montage",
+    "Diagnose"
+  ],
+  "parts": [
+    "Ölfilter",
+    "Dichtung",
+    "Bremsscheibe",
+    "Zündkerze"
+  ],
+  "max_items": 6,
+  "tax_percent": 19,
+  "origin": "Annahme",
+  "confirmed": true
+}

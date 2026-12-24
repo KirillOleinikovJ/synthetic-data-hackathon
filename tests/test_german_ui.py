@@ -48,7 +48,9 @@ def studio(tmp_path,monkeypatch):
         options["output_root"]=tmp_path
         return original(**options)
     monkeypatch.setattr(training,"run_training_dataset",run)
-    return AppTest.from_file(str(ROOT/"app.py"),default_timeout=45).run()
+    app=AppTest.from_file(str(ROOT/"app.py"),default_timeout=45).run()
+    click(app,"Neuen Datensatz erstellen")
+    return app
 
 
 def test_selection_complex_export(tmp_path,monkeypatch):
@@ -59,7 +61,7 @@ def test_selection_complex_export(tmp_path,monkeypatch):
     assert len(app.multiselect[0].value)==4
     app.multiselect[0].set_value(["Augenheilkunde"]).run()
     app.number_input[0].set_value(3).run()
-    app.selectbox[0].select("Fallprofile mit Eingriffen").run()
+    next(w for w in app.selectbox if w.label=="Komplexität der Behandlungsfälle").select("Fallprofile mit Eingriffen").run()
     click(app,"Generierungsplan erstellen")
     click(app,"Datensatz generieren")
     folder=next(tmp_path.glob("training-*"))

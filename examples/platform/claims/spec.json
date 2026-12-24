@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "name": "Versicherungsschäden",
+  "document_type": "Tabelle",
+  "fields": [
+    {
+      "label": "Schadennummer",
+      "kind": "Kennung",
+      "low": 1,
+      "high": 100,
+      "choices": [],
+      "chance": 100,
+      "source": "",
+      "second": "",
+      "condition": "",
+      "equals": "",
+      "origin": "Annahme"
+    },
+    {
+      "label": "Police",
+      "kind": "Kennung",
+      "low": 1,
+      "high": 100,
+      "choices": [],
+      "chance": 100,
+      "source": "",
+      "second": "",
+      "condition": "",
+      "equals": "",
+      "origin": "Annahme"
+    },
+    {
+      "label": "Kundennummer",
+      "kind": "Kennung",
+      "low": 1,
+      "high": 100,
+      "choices": [],
+      "chance": 100,
+      "source": "",
+      "second": "",
+      "condition": "",
+      "equals": "",
+      "origin": "Annahme"
+    },
+    {
+      "label": "Schadentag",
+      "kind": "Datum",
+      "low": 1,
+      "high": 100,
+      "choices": [],
+      "chance": 100,
+      "source": "",
+      "second": "",
+      "condition": "",
+      "equals": "",
+      "origin": "Annahme"
+    },
+    {
+      "label": "Kategorie",
+      "kind": "Auswahl",
+      "low": 1,
+      "high": 100,
+      "choices": [
+        "Wasser",
+        "Glas",
+        "Diebstahl",
+        "Sturm"
+      ],
+      "chance": 100,
+      "source": "",
+      "second": "",
+      "condition": "",
+      "equals": "",
+      "origin": "Annahme"
+    },
+    {
+      "label": "Forderung",
+      "kind": "Betrag",
+      "low": 50,
+      "high": 20000,
+      "choices": [],
+      "chance": 100,
+      "source": "",
+      "second": "",
+      "condition": "",
+      "equals": "",
+      "origin": "Annahme"
+    },
+    {
+      "label": "Status",
+      "kind": "Auswahl",
+      "low": 1,
+      "high": 100,
+      "choices": [
+        "Reguliert",
+        "Abgelehnt",
+        "Offen"
+      ],
+      "chance": 100,
+      "source": "",
+      "second": "",
+      "condition": "",
+      "equals": "",
+      "origin": "Annahme"
+    },
+    {
+      "label": "Bewilligt",
+      "kind": "Anteil",
+      "low": 10,
+      "high": 100,
+      "choices": [],
+      "chance": 100,
+      "source": "Forderung",
+      "second": "",
+      "condition": "Status",
+      "equals": "Reguliert",
+      "origin": "Annahme"
+    }
+  ],
+  "layouts": [],
+  "formats": [
+    "CSV",
+    "JSON"
+  ],
+  "labor": [],
+  "parts": [],
+  "max_items": 6,
+  "tax_percent": 0,
+  "origin": "Annahme",
+  "confirmed": true
+}

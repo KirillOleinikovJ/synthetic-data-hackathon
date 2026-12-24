@@ -103,7 +103,7 @@ def explorer(folder,rows,quality):
     right.download_button("JSON herunterladen",label.read_bytes,file_name=label.name)
 
 
-def analyse(root,catalog):
+def analyse(root,catalog,quality_view=False):
     folders=[p.parent for p in sorted(root.glob("training-*/report.json"),reverse=True)]
     demo=root.parent/"examples/visit-batch"
     folders.append(demo)
@@ -122,6 +122,9 @@ def analyse(root,catalog):
     ids={e["invoice"] for e in errors}
     valid=len(rows)-len(ids) if quality.get("checked")==len(rows) and ids<={r["invoice_number"] for r in rows} else None
     st.subheader("Datensatzübersicht")
+    if folder!=demo:
+        stamp=folder.name.split("-")[1]
+        st.caption(f"Medizinische Rechnungen · {stamp[6:8]}.{stamp[4:6]}.{stamp[:4]}")
     if report.get("request_mode")=="experimental":
         st.warning("Experimentelle Daten · Die Anwendbarkeit der GOÄ ist nicht bestätigt.")
     if valid==len(rows):
@@ -147,7 +150,14 @@ def analyse(root,catalog):
                    if all(r.get("sha256",{}).get("pdf") for r in rows) else None))
     metrics(values)
     st.caption("Die PDF-Anzahl beruht auf den gespeicherten Prüfsummen. Eine Rechnungsstruktur zählt Fachrichtung und Ziffernfolge je Besuch. Eine Besuchsstruktur zählt die Anzahl der Positionen je Besuch. Eigene Rechnungsnummern allein erhöhen die Strukturvielfalt nicht. Fehlende Messwerte sind mit „–“ gekennzeichnet.")
-    view=st.radio("Ansicht",["Verteilungen","Rechnungen","Validierung","Downloads"],horizontal=True)
+    view="Validierung" if quality_view else st.radio("Ansicht",["Verteilungen","Rechnungen","Validierung","Downloads"],horizontal=True)
+    if quality_view and quality:
+        st.write("**Umfang der technischen Prüfung**")
+        st.caption("Geprüft werden Pflichtfelder, Datumsfolge, Katalog, Beträge, Prüfsummen und Dateizuordnung. Fehler und Einschränkungen stehen im Prüflauf.")
+        if all(r.get("line_audit_version")==1 for r in rows):
+            st.caption("Die gedruckten Leistungszeilen werden mit den JSON-Referenzen verglichen.")
+        else:
+            st.warning("Die vollständige gedruckte Zeilenprüfung ist für diesen älteren Lauf nicht belegt.")
     if view=="Verteilungen":
         distribution(cov)
     elif view=="Rechnungen":

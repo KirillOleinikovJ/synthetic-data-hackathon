@@ -39,6 +39,7 @@ def test_demo_entrypoint_and_results(tmp_path, monkeypatch):
         return original(**kwargs)
     monkeypatch.setattr(training, "run_training_dataset", run)
     app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"), default_timeout=45).run()
+    next(b for b in app.button if b.label=="Neuen Datensatz erstellen").click().run()
     assert app.get("segmented_control")[0].value == "Datensatz erstellen"
     def click(label):
         next(b for b in app.button if b.label==label).click().run()
