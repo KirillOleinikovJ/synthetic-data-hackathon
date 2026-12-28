@@ -12,7 +12,7 @@ LABELS = dict(zip(FIELDS, ("Datum", "GOÄ", "Anzahl", "Faktor", "Betrag")))
 DEMO = Path(__file__).resolve().parents[1] / "examples/line_evaluation"
 
 
-def show_line_evaluation():
+def show_line_evaluation(selected_folder=None):
     st.subheader("Referenzdaten auswählen")
     st.caption("Eine richtige GOÄ-Ziffer zählt für den F1-Score. Für eine vollständige Position müssen zusätzlich Datum, Anzahl, Faktor und Betrag stimmen. Wiederholungen werden einzeln gezählt.")
     current = st.session_state.get("training_report")
@@ -26,7 +26,12 @@ def show_line_evaluation():
         sources.append("Gespeicherter Datensatz")
     if current:
         sources.append("Letzter Datensatz")
+    if selected_folder:
+        current=dict(json.loads((selected_folder/"report.json").read_bytes()),run_dir=str(selected_folder))
+        sources=["Ausgewählter Datensatz","Referenzen hochladen"]
     source = st.radio("Datenquelle", sources, horizontal=True)
+    if source=="Ausgewählter Datensatz":
+        source="Letzter Datensatz"
     tolerance = st.number_input("Betragstoleranz in Euro", min_value=0.0, value=0.0, step=0.01, format="%.4f")
     uploaded = None
     batch_name = source
@@ -34,6 +39,7 @@ def show_line_evaluation():
     pdfs = {}
     try:
         if source == "Qwen-Beispiel":
+            st.info("Gespeicherte Demonstration – kein aktueller Modellaufruf. Ein Dokument.")
             st.info("Gespeichertes Ergebnis · Qwen2.5:3B-Demonstration mit dem Text einer digitalen PDF-Datei. Kein neuer Modellaufruf und keine Texterkennung aus Scans.")
             refs = [decode((DEMO / "invoice.json").read_bytes())]
             ident = refs[0]["invoice_number"]
@@ -85,7 +91,7 @@ def show_line_evaluation():
     st.subheader("Ergebnisse analysieren")
     columns = st.columns(3)
     for col, field, label in zip(columns, ("code_f1", "exact_lines", "exact_invoices"),
-                                 ("F1-Score der GOÄ-Ziffern", "Vollständig korrekte Positionen", "Vollständig erkannte Rechnungen")):
+                                 ("F1-Score der GOÄ-Ziffern", "Vollständig korrekte Positionen", "Alle Leistungszeilen korrekt")):
         value = report[field]
         col.metric(label, "—" if value is None else f"{value:.1%}")
     st.caption("Fehlende und zusätzliche Positionen zählen als Feldfehler. Die Toleranz gilt nur für den Betrag.")

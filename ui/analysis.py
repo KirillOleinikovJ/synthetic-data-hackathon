@@ -134,7 +134,7 @@ def analyse(root,catalog,quality_view=False):
     if report.get("request_mode")=="experimental":
         st.warning("Experimentelle Daten · Die Anwendbarkeit der GOÄ ist nicht bestätigt.")
     if valid==len(rows):
-        st.info("Letzte technische Prüfung ohne Befund. Wiederholungen unter Qualität & Evaluation → Datenqualität prüfen. Die medizinische Plausibilität und Extraktion wurden hier nicht bewertet.")
+        st.info("Letzte technische Prüfung ohne Befund. Wiederholungen unter Qualität & Evaluation → Datenvielfalt prüfen. Die medizinische Plausibilität und Extraktion wurden hier nicht bewertet.")
     elif errors:
         st.error("Der letzte Prüflauf enthält Fehler.")
     else:
@@ -154,7 +154,10 @@ def analyse(root,catalog,quality_view=False):
             values.extend([("Planprüfung" if stats["provider"]=="Gespeicherter Plan" else "Planungsdauer",f"{stats['seconds']:.1f} s"),("Korrekturversuche",stats["corrections"])])
     values.append(("Unterschiedliche PDF-Dateien",len({r["sha256"]["pdf"] for r in rows})
                    if all(r.get("sha256",{}).get("pdf") for r in rows) else None))
-    metrics(values)
+    metrics([values[i] for i in (0,1,3,5)])
+    with st.expander("Weitere Kennzahlen"):
+        st.table([{"Merkmal":k,"Wert":str(v) if v is not None else "Nicht verfügbar"}
+                  for i,(k,v) in enumerate(values) if i not in (0,1,2,3,5)])
     st.caption("Die PDF-Anzahl beruht auf den gespeicherten Prüfsummen. Eine Rechnungsstruktur zählt Fachrichtung und Ziffernfolge je Besuch. Eine Besuchsstruktur zählt die Anzahl der Positionen je Besuch. Eigene Rechnungsnummern allein erhöhen die Strukturvielfalt nicht. Fehlende Messwerte sind mit „–“ gekennzeichnet.")
     view="Validierung" if quality_view else st.radio("Ansicht",["Verteilungen","Rechnungen","Validierung","Downloads"],horizontal=True)
     if quality_view and quality:

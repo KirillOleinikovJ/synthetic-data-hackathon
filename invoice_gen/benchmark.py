@@ -60,6 +60,10 @@ def trial(index,seed,model,catalog,library,select=None):
                 period_end=date.fromisoformat(dates[1]),catalog=catalog,library=library,seed=seed,plan=plan,
                 quotas=quotas,max_visits=high,document_layouts=info["layouts"] or None,output_root=Path(tmp))
             result["render_s"]=round(perf_counter()-t,3)
+            from .analytics import records
+            result.update(issue_dates=len({d["issue_date"] for _,d in records(Path(report["run_dir"]))}),
+                          checked=report["quality"]["checked"],per_second=round(report["count"]/max(.001,result["render_s"]),2),
+                          eligible_codes=len(report["eligible"]["codes"]),strategy=report["sampling"]["strategy"])
         c=report["coverage"]
         checks={"Mengen":c["specialties"]==expected,"Besuche":all(constraints[0]<=int(n)<=constraints[1] for n in c["visits"])}
         if len(constraints)>2 and constraints[2]:

@@ -49,10 +49,20 @@ def main():
     parser.add_argument("run", type=Path)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
+    print(json.dumps(experiment(args.run,args.output)))
+
+
+def experiment(run,output):
+    from types import SimpleNamespace
+    args=SimpleNamespace(run=run,output=output)
     rows = load_examples(args.run)
+    patients={r[5]:json.loads((run/"pairs"/(r[5]+".json")).read_bytes())["patient_number"] for r in rows}
     test = [r for r in rows if r[3] == "statement"]
     heldout = {r[2] for r in test}
-    train = [r for r in rows if r[3] != "statement" and r[2] not in heldout]
+    people={patients[r[5]] for r in test}
+    texts={r[0] for r in test}
+    train = [r for r in rows if r[3] != "statement" and r[2] not in heldout
+             and patients[r[5]] not in people and r[0] not in texts]
     simple = [r for r in train if not r[4]]
     if len(simple) < 48 or not test:
         raise ValueError("Generate a larger dataset for a disjoint test and training split.")
@@ -96,7 +106,7 @@ def main():
                          if r["arm"] == name])), 4) for metric in ("micro_f1", "exact_code_set")}
                        for name in ("small", "simple_only", "augmented")}
     args.output.write_text(json.dumps(result, indent=2), encoding="utf-8")
-    print(json.dumps(result))
+    return result
 
 
 if __name__ == "__main__":

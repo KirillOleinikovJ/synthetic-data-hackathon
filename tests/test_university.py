@@ -34,7 +34,7 @@ def test_indications_and_checked_coverage():
 def test_replay_demo_and_all_layouts(tmp_path):
     p=json.loads((DEMO/"replay.json").read_bytes())
     s=p["studio_settings"]
-    report=run_training_dataset(count=10,seed=s["seed"],period_start=date.fromisoformat(s["start"]),
+    report=run_training_dataset(count=10,sampling="legacy",seed=s["seed"],period_start=date.fromisoformat(s["start"]),
         period_end=date.fromisoformat(s["end"]),quotas=s["quotas"],document_layouts=s["layouts"],
         output_root=tmp_path,catalog=CAT,library=LIB,plan=benchmark.offline_training_plan(
             benchmark.training_offerings(CAT,LIB),s["max_visits"]))
@@ -119,12 +119,12 @@ def test_demo_and_research_tabs():
     assert a.session_state["proposal"][0]["count"]==10
     a.get("segmented_control")[0].set_value("Qualität & Evaluation").run()
     assert a.metric[0].value=="10" and not a.exception
-    a.get("segmented_control")[1].set_value("Modellbewertung").run()
-    a.selectbox[0].select("Offline-Beispiel").run()
+    a.get("segmented_control")[1].set_value("Modellevaluation").run()
+    a.selectbox[1].select("Gespeichertes Beispiel").run()
     assert a.metric[0].value=="10 / 10" and not a.exception
     a.radio[0].set_value("Qwen2.5:3B · 5 PDF").run()
     assert a.metric[0].value=="1 / 5" and not a.exception
-    a.get("segmented_control")[1].set_value("Experimente").run()
+    a.selectbox[1].select("Trainingsexperiment").run()
     assert not a.exception and not a.error
 
 

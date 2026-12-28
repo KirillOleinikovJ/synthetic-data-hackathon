@@ -58,10 +58,11 @@ def test_statistics_screens():
     from streamlit.testing.v1 import AppTest
     app=AppTest.from_file(str(DEMO.parents[1]/"app.py"),default_timeout=45).run()
     app.get("segmented_control")[0].set_value("Qualität & Evaluation").run()
-    assert app.metric[1].label=="Leistungssets" and not app.exception
-    app.get("segmented_control")[1].set_value("Modellbewertung").run()
-    app.selectbox[0].select("Offline-Beispiel").run()
+    app.get("segmented_control")[1].set_value("Datenvielfalt").run()
+    assert app.metric[0].label=="Leistungssets" and not app.exception
+    app.get("segmented_control")[1].set_value("Modellevaluation").run()
+    app.selectbox[1].select("Gespeichertes Beispiel").run()
     app.radio[0].set_value("OCR + Qwen · 1 Scan").run()
     assert app.metric[0].value=="0 / 1" and not app.exception and not app.error
-    app.get("segmented_control")[1].set_value("Experimente").run()
+    app.selectbox[1].select("Trainingsexperiment").run()
     assert not app.exception and not app.error

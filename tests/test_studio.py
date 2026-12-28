@@ -56,4 +56,5 @@ def test_demo_entrypoint_and_results(tmp_path, monkeypatch):
     click("Ergebnisse analysieren")
     assert app.metric[0].value=="24"
     assert app.metric[1].value=="24"
-    assert app.metric[2].value=="100.0%"
+    assert app.metric[2].label=="Validierungsfehler" and app.metric[2].value=="0"
+    assert app.metric[3].label=="Rechnungsstrukturen"

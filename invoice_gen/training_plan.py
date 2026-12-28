@@ -94,7 +94,7 @@ def _request_json(request, provider, *, timeout=60):
         raise LLMUnavailable(f"{provider} could not complete training dataset planning.") from exc
 
 
-def _ollama_training_planner(model,seed=42):
+def _ollama_training_planner(model,seed=42,timeout=120):
     def select(messages, schema):
         body = {
             "model": model, "messages": messages, "stream": False,
@@ -106,7 +106,7 @@ def _ollama_training_planner(model,seed=42):
             headers={"Content-Type": "application/json"},
         )
         select.calls+=1
-        response = _request_json(request, "Ollama", timeout=120)
+        response = _request_json(request, "Ollama", timeout=timeout)
         if "prompt_eval_count" in response and "eval_count" in response:
             select.tokens.append(response["prompt_eval_count"]+response["eval_count"])
         try:
@@ -130,7 +130,7 @@ def training_planner_from_env(*, local_model: str = ""):
     return gemini_training_planner(key)
 
 
-def gemini_training_planner(key):
+def gemini_training_planner(key,timeout=60):
     if not key.strip():
         raise ValueError("Enter your Gemini API key to plan this dataset.")
     model = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
@@ -151,7 +151,7 @@ def gemini_training_planner(key):
             data=json.dumps(body).encode("utf-8"),
             headers={"Content-Type": "application/json", "x-goog-api-key": key},
         )
-        payload = _request_json(request, "Gemini")
+        payload = _request_json(request, "Gemini") if timeout == 60 else _request_json(request, "Gemini", timeout=timeout)
         try:
             parts = payload["candidates"][0]["content"]["parts"]
             return json.loads("".join(part.get("text", "") for part in parts if not part.get("thought")))

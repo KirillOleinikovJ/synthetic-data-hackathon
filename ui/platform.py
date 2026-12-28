@@ -1,11 +1,9 @@
 import json
-from pathlib import Path
 
 import streamlit as st
 
 from usecases.spec import car,claims,rental,saved,Plan
 from invoice_gen.request_ui import create
-from invoice_gen.line_evaluation_ui import show_line_evaluation,show_history
 from ui.analysis import analyse,metrics
 from ui.designer import design
 from ui.special import settings
@@ -27,6 +25,12 @@ def load_demo():
     st.session_state.page="Datensatz erstellen"
     st.session_state.usecase=CUSTOM if choice=="Eigene Dokumentvorlage" else choice
     st.session_state.demo_ready=choice
+
+
+@st.cache_data(max_entries=32,show_spinner=False)
+def recent_summary(path,stamp):
+    data=json.loads(path.read_bytes())
+    return {k:data[k] for k in ("count","name","quality","errors") if k in data}
 
 
 def home(root,entries,catalog,library):
@@ -51,8 +55,7 @@ def home(root,entries,catalog,library):
         folder=path.parent
         medical=folder.name.startswith("training-")
         try:
-            from ui.analysis import read_report
-            report=read_report(path,path.stat().st_mtime_ns)
+            report=recent_summary(path,path.stat().st_mtime_ns)
             status=(report.get("quality") or {}) if medical else report
             if medical and (folder/"quality.json").exists():
                 status=json.loads((folder/"quality.json").read_bytes())
@@ -112,6 +115,12 @@ def documents(root,quality=False):
     r=reports[folder]
     plan=Plan.model_validate_json((folder/"plan.json").read_bytes())
     st.subheader(r["name"])
+    with st.expander("Feldvielfalt prüfen"):
+        if st.button("Feldstatistik berechnen"):
+            from invoice_gen.analytics import generic
+            data=generic([json.loads(f.read_bytes()) for f in (folder/"pairs").glob("DOC-*.json") if not f.name.endswith(".positions.json")])
+            st.dataframe([{"Feld":k,"Verschieden":v["distinct"],"Fehlend":v["missing"],"Häufigster Anteil":v["share"],"Konstant":v["constant"]} for k,v in data.items()],hide_index=True)
+
     metrics([("Dokumente",r["count"]),("Fehler beim Export",len(r["errors"])),
              ("Strukturen",r["unique"]),("Wiederholungen",r["duplicates"])])
     st.caption("Eine Struktur umfasst die vorhandenen Felder und die Reihenfolge der Positionsarten. Andere Namen, Beträge und Layouts allein zählen nicht als neue Struktur.")
@@ -193,40 +202,11 @@ def score_documents(root):
 
 def workspace(root,catalog,quality=False,library=None):
     if quality:
-        from ui import research
-        section=st.segmented_control("Ansicht",["Datenqualität","Modellbewertung","Experimente"],
-                                     default="Datenqualität",width="stretch",key="quality_tab")
-        if section!="Modellbewertung":
-            st.session_state.running=None
-        if section=="Experimente":
-            return research.experiments(root)
-        if section=="Modellbewertung":
-            task=st.selectbox("Auswertung",["Automatische Auswertung","Medizinische Positionen bewerten","Weitere Dokumente bewerten","Bewertungen vergleichen","Offline-Beispiel"])
-            if task!="Automatische Auswertung":
-                st.session_state.running=None
-            if task=="Medizinische Positionen bewerten":
-                return show_line_evaluation()
-            if task=="Weitere Dokumente bewerten":
-                return score_documents(root)
-            if task=="Bewertungen vergleichen":
-                return show_history(root)
-            if task=="Offline-Beispiel":
-                saved={"Tabellenregeln · 10 PDF":"evaluation.json","Qwen2.5:3B · 5 PDF":"qwen-batch.json",
-                       "Qwen liest Ziffern · 10 PDF":"hybrid.json","Qwen wählt Spalte · 10 PDF":"columns.json","OCR + Qwen · 1 Scan":"ocr-qwen.json"}
-                example=st.radio("Gespeichertes Ergebnis",list(saved),horizontal=True)
-                file=saved[example]
-                st.caption("Gespeichertes Ergebnis · kein Live-Aufruf. Die Tabellenregeln kennen die Studio-Layouts.")
-                if file=="columns.json":
-                    st.caption("Die KI unterscheidet Ziffer und Menge anhand der Überschriften. Python liest die Werte. Nur für bekannte Studio-Tabellen.")
-                if file=="hybrid.json":
-                    st.caption("Qwen liest die Ziffernfolge. Die übrigen Werte kommen aus dem Tabellenparser. Die ersten fünf Dokumente entsprechen dem reinen Qwen-Test.")
-                return research.show_score(json.loads((research.DEMO/file).read_bytes()))
-            return research.automatic(root)
+        from ui.quality import page
+        return page(root,catalog)
     st.session_state.setdefault("workspace",MED)
     choice=st.segmented_control("Dokumentgruppe",[MED,OTHER],key="workspace")
     if choice==OTHER:
         documents(root,quality)
-    elif quality:
-        research.quality(root,catalog,library)
     else:
         analyse(root,catalog)
