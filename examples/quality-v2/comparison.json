@@ -1,0 +1,1390 @@
+[
+  {
+    "n": 600,
+    "strategy": "Archiv",
+    "profiles": 7,
+    "diagnoses": 4,
+    "codes": 48,
+    "issues": 1,
+    "due": 1,
+    "lines": 2756,
+    "qty": 0.9637155297532656,
+    "factor": 0.7376632801161103,
+    "weekend": 341,
+    "ordered": 543,
+    "multi": null,
+    "materials": 75,
+    "baseline": {
+      "train": 446,
+      "test": 154,
+      "rows": [
+        {
+          "Feld": "Rechnungsdatum",
+          "Tipp": "2026-03-03",
+          "Treffer": 154,
+          "Testwerte": 154,
+          "Anteil": 1.0
+        },
+        {
+          "Feld": "Faktor",
+          "Tipp": "1.0",
+          "Treffer": 502,
+          "Testwerte": 704,
+          "Anteil": 0.7130681818181818
+        },
+        {
+          "Feld": "Menge",
+          "Tipp": "1",
+          "Treffer": 688,
+          "Testwerte": 704,
+          "Anteil": 0.9772727272727273
+        }
+      ],
+      "seed": 42
+    },
+    "requirements": [
+      {
+        "Merkmal": "Dokumente",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "600",
+        "Ist": "600",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Augenheilkunde",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "150",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Hals-Nasen-Ohrenheilkunde",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "150",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Kardiologie",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "150",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Pneumologie",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "150",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "letter",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "200",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "practice",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "200",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "statement",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "200",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Fachrichtungen",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "['Augenheilkunde', 'Hals-Nasen-Ohrenheilkunde', 'Kardiologie', 'Pneumologie']",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Layouts",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "['letter', 'practice', 'statement']",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Besuche",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "[1, 5]",
+        "Art": "Grenzen",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Alter",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "[45, 85]",
+        "Ist": "[45, 85]",
+        "Art": "Grenzen",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Leistungstag",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "['2026-01-06', '2026-03-03']",
+        "Ist": "['2026-01-06', '2026-03-03']",
+        "Art": "Grenzen",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "GOÄ-Ziffern",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "48",
+        "Art": "Mindestens",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Fallprofile",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "7",
+        "Art": "Abdeckung",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      }
+    ],
+    "valid": null,
+    "source": "4aea68a0ae6beb55896fdea7c0f8aeb220bfda0ed7e268a8c509196210d58260"
+  },
+  {
+    "n": 100,
+    "strategy": "Ausgewogen",
+    "profiles": 42,
+    "diagnoses": 42,
+    "codes": 48,
+    "issues": 45,
+    "due": 49,
+    "lines": 409,
+    "qty": 0.960880195599022,
+    "factor": 0.7114914425427873,
+    "weekend": 0,
+    "ordered": 100,
+    "multi": 7,
+    "materials": 12,
+    "baseline": {
+      "train": 75,
+      "test": 25,
+      "rows": [
+        {
+          "Feld": "Rechnungsdatum",
+          "Tipp": "2026-02-07",
+          "Treffer": 0,
+          "Testwerte": 25,
+          "Anteil": 0.0
+        },
+        {
+          "Feld": "Faktor",
+          "Tipp": "1.0",
+          "Treffer": 75,
+          "Testwerte": 96,
+          "Anteil": 0.78125
+        },
+        {
+          "Feld": "Menge",
+          "Tipp": "1",
+          "Treffer": 94,
+          "Testwerte": 96,
+          "Anteil": 0.9791666666666666
+        }
+      ],
+      "seed": 42
+    },
+    "requirements": [
+      {
+        "Merkmal": "Dokumente",
+        "Anforderung": "100",
+        "Plan": "100",
+        "Ist": "100",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Augenheilkunde",
+        "Anforderung": "25",
+        "Plan": "25",
+        "Ist": "25",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Hals-Nasen-Ohrenheilkunde",
+        "Anforderung": "25",
+        "Plan": "25",
+        "Ist": "25",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Kardiologie",
+        "Anforderung": "25",
+        "Plan": "25",
+        "Ist": "25",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Pneumologie",
+        "Anforderung": "25",
+        "Plan": "25",
+        "Ist": "25",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "compact",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "17",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "ledger",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "17",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "letter",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "17",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "practice",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "16",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "statement",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "17",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "timeline",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "16",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Fachrichtungen",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "['Kardiologie', 'Pneumologie', 'Hals-Nasen-Ohrenheilkunde', 'Augenheilkunde']",
+        "Ist": "['Augenheilkunde', 'Hals-Nasen-Ohrenheilkunde', 'Kardiologie', 'Pneumologie']",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Layouts",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "['letter', 'practice', 'statement', 'compact', 'ledger', 'timeline']",
+        "Ist": "['compact', 'ledger', 'letter', 'practice', 'statement', 'timeline']",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Besuche",
+        "Anforderung": "[1, 5]",
+        "Plan": "5",
+        "Ist": "[1, 5]",
+        "Art": "Grenzen",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Alter",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "[18, 90]",
+        "Ist": "[18, 90]",
+        "Art": "Grenzen",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Leistungstag",
+        "Anforderung": "['2026-01-01', '2026-03-03']",
+        "Plan": "['2026-01-01', '2026-03-03']",
+        "Ist": "['2026-01-01', '2026-03-03']",
+        "Art": "Grenzen",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "GOÄ-Ziffern",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "50",
+        "Ist": "48",
+        "Art": "Mindestens",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Fallprofile",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "51",
+        "Ist": "42",
+        "Art": "Abdeckung",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Materialfälle",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "50 % der Augenheilkunde",
+        "Ist": "12",
+        "Art": "Ziel",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      }
+    ],
+    "valid": 100,
+    "source": "86069271a29f8efef8a1c97399a92b4a2cefc987f867f7bd289b46e03e0ab91e"
+  },
+  {
+    "n": 600,
+    "strategy": "Ausgewogen",
+    "profiles": 51,
+    "diagnoses": 51,
+    "codes": 50,
+    "issues": 62,
+    "due": 71,
+    "lines": 2808,
+    "qty": 0.9643874643874644,
+    "factor": 0.7428774928774928,
+    "weekend": 0,
+    "ordered": 543,
+    "multi": 73,
+    "materials": 75,
+    "baseline": {
+      "train": 456,
+      "test": 144,
+      "rows": [
+        {
+          "Feld": "Rechnungsdatum",
+          "Tipp": "2026-02-26",
+          "Treffer": 2,
+          "Testwerte": 144,
+          "Anteil": 0.013888888888888888
+        },
+        {
+          "Feld": "Faktor",
+          "Tipp": "1.0",
+          "Treffer": 473,
+          "Testwerte": 667,
+          "Anteil": 0.7091454272863568
+        },
+        {
+          "Feld": "Menge",
+          "Tipp": "1",
+          "Treffer": 635,
+          "Testwerte": 667,
+          "Anteil": 0.952023988005997
+        }
+      ],
+      "seed": 42
+    },
+    "requirements": [
+      {
+        "Merkmal": "Dokumente",
+        "Anforderung": "600",
+        "Plan": "600",
+        "Ist": "600",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Augenheilkunde",
+        "Anforderung": "150",
+        "Plan": "150",
+        "Ist": "150",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Hals-Nasen-Ohrenheilkunde",
+        "Anforderung": "150",
+        "Plan": "150",
+        "Ist": "150",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Kardiologie",
+        "Anforderung": "150",
+        "Plan": "150",
+        "Ist": "150",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Pneumologie",
+        "Anforderung": "150",
+        "Plan": "150",
+        "Ist": "150",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "compact",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "100",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "ledger",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "100",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "letter",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "100",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "practice",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "100",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "statement",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "100",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "timeline",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "100",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Fachrichtungen",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "['Kardiologie', 'Pneumologie', 'Hals-Nasen-Ohrenheilkunde', 'Augenheilkunde']",
+        "Ist": "['Augenheilkunde', 'Hals-Nasen-Ohrenheilkunde', 'Kardiologie', 'Pneumologie']",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Layouts",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "['letter', 'practice', 'statement', 'compact', 'ledger', 'timeline']",
+        "Ist": "['compact', 'ledger', 'letter', 'practice', 'statement', 'timeline']",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Besuche",
+        "Anforderung": "[1, 5]",
+        "Plan": "5",
+        "Ist": "[1, 5]",
+        "Art": "Grenzen",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Alter",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "[18, 90]",
+        "Ist": "[18, 90]",
+        "Art": "Grenzen",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Leistungstag",
+        "Anforderung": "['2026-01-01', '2026-03-03']",
+        "Plan": "['2026-01-01', '2026-03-03']",
+        "Ist": "['2026-01-01', '2026-03-03']",
+        "Art": "Grenzen",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "GOÄ-Ziffern",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "50",
+        "Ist": "50",
+        "Art": "Mindestens",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Fallprofile",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "51",
+        "Ist": "51",
+        "Art": "Abdeckung",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Materialfälle",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "50 % der Augenheilkunde",
+        "Ist": "75",
+        "Art": "Ziel",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      }
+    ],
+    "valid": 600,
+    "source": "e8693dcae0cf797681f010314d63d08d6708cf45bb3b87a99c47bb6d8adae708"
+  },
+  {
+    "n": 1000,
+    "strategy": "Ausgewogen",
+    "profiles": 51,
+    "diagnoses": 51,
+    "codes": 50,
+    "issues": 63,
+    "due": 73,
+    "lines": 4817,
+    "qty": 0.9655387170438032,
+    "factor": 0.754619057504671,
+    "weekend": 0,
+    "ordered": 893,
+    "multi": 121,
+    "materials": 125,
+    "baseline": {
+      "train": 749,
+      "test": 251,
+      "rows": [
+        {
+          "Feld": "Rechnungsdatum",
+          "Tipp": "2026-03-04",
+          "Treffer": 6,
+          "Testwerte": 251,
+          "Anteil": 0.02390438247011952
+        },
+        {
+          "Feld": "Faktor",
+          "Tipp": "1.0",
+          "Treffer": 949,
+          "Testwerte": 1183,
+          "Anteil": 0.8021978021978022
+        },
+        {
+          "Feld": "Menge",
+          "Tipp": "1",
+          "Treffer": 1169,
+          "Testwerte": 1183,
+          "Anteil": 0.9881656804733728
+        }
+      ],
+      "seed": 42
+    },
+    "requirements": [
+      {
+        "Merkmal": "Dokumente",
+        "Anforderung": "1000",
+        "Plan": "1000",
+        "Ist": "1000",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Augenheilkunde",
+        "Anforderung": "250",
+        "Plan": "250",
+        "Ist": "250",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Hals-Nasen-Ohrenheilkunde",
+        "Anforderung": "250",
+        "Plan": "250",
+        "Ist": "250",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Kardiologie",
+        "Anforderung": "250",
+        "Plan": "250",
+        "Ist": "250",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Pneumologie",
+        "Anforderung": "250",
+        "Plan": "250",
+        "Ist": "250",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "compact",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "167",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "ledger",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "167",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "letter",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "167",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "practice",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "166",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "statement",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "167",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "timeline",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "166",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Fachrichtungen",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "['Kardiologie', 'Pneumologie', 'Hals-Nasen-Ohrenheilkunde', 'Augenheilkunde']",
+        "Ist": "['Augenheilkunde', 'Hals-Nasen-Ohrenheilkunde', 'Kardiologie', 'Pneumologie']",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Layouts",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "['letter', 'practice', 'statement', 'compact', 'ledger', 'timeline']",
+        "Ist": "['compact', 'ledger', 'letter', 'practice', 'statement', 'timeline']",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Besuche",
+        "Anforderung": "[1, 5]",
+        "Plan": "5",
+        "Ist": "[1, 5]",
+        "Art": "Grenzen",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Alter",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "[18, 90]",
+        "Ist": "[18, 90]",
+        "Art": "Grenzen",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Leistungstag",
+        "Anforderung": "['2026-01-01', '2026-03-03']",
+        "Plan": "['2026-01-01', '2026-03-03']",
+        "Ist": "['2026-01-01', '2026-03-03']",
+        "Art": "Grenzen",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "GOÄ-Ziffern",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "50",
+        "Ist": "50",
+        "Art": "Mindestens",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Fallprofile",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "51",
+        "Ist": "51",
+        "Art": "Abdeckung",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Materialfälle",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "50 % der Augenheilkunde",
+        "Ist": "125",
+        "Art": "Ziel",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      }
+    ],
+    "valid": 1000,
+    "source": "41026ad5436c2b1f8297d6b32a3f73d8a357cd1393ac51b859a9fe51b39bb4af"
+  },
+  {
+    "n": 600,
+    "strategy": "Grenzfälle",
+    "profiles": 51,
+    "diagnoses": 51,
+    "codes": 50,
+    "issues": 55,
+    "due": 66,
+    "lines": 3209,
+    "qty": 0.9688376441258959,
+    "factor": 0.7793705204113431,
+    "weekend": 0,
+    "ordered": 543,
+    "multi": 90,
+    "materials": 75,
+    "baseline": {
+      "train": 459,
+      "test": 141,
+      "rows": [
+        {
+          "Feld": "Rechnungsdatum",
+          "Tipp": "2026-03-05",
+          "Treffer": 7,
+          "Testwerte": 141,
+          "Anteil": 0.04964539007092199
+        },
+        {
+          "Feld": "Faktor",
+          "Tipp": "1.0",
+          "Treffer": 590,
+          "Testwerte": 704,
+          "Anteil": 0.8380681818181818
+        },
+        {
+          "Feld": "Menge",
+          "Tipp": "1",
+          "Treffer": 684,
+          "Testwerte": 704,
+          "Anteil": 0.9715909090909091
+        }
+      ],
+      "seed": 42
+    },
+    "requirements": [
+      {
+        "Merkmal": "Dokumente",
+        "Anforderung": "600",
+        "Plan": "600",
+        "Ist": "600",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Augenheilkunde",
+        "Anforderung": "150",
+        "Plan": "150",
+        "Ist": "150",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Hals-Nasen-Ohrenheilkunde",
+        "Anforderung": "150",
+        "Plan": "150",
+        "Ist": "150",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Kardiologie",
+        "Anforderung": "150",
+        "Plan": "150",
+        "Ist": "150",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Pneumologie",
+        "Anforderung": "150",
+        "Plan": "150",
+        "Ist": "150",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "compact",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "100",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "ledger",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "100",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "letter",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "100",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "practice",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "100",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "statement",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "100",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "timeline",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "100",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Fachrichtungen",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "['Kardiologie', 'Pneumologie', 'Hals-Nasen-Ohrenheilkunde', 'Augenheilkunde']",
+        "Ist": "['Augenheilkunde', 'Hals-Nasen-Ohrenheilkunde', 'Kardiologie', 'Pneumologie']",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Layouts",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "['letter', 'practice', 'statement', 'compact', 'ledger', 'timeline']",
+        "Ist": "['compact', 'ledger', 'letter', 'practice', 'statement', 'timeline']",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Besuche",
+        "Anforderung": "[1, 5]",
+        "Plan": "5",
+        "Ist": "[1, 5]",
+        "Art": "Grenzen",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Alter",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "[18, 90]",
+        "Ist": "[18, 90]",
+        "Art": "Grenzen",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Leistungstag",
+        "Anforderung": "['2026-01-01', '2026-03-03']",
+        "Plan": "['2026-01-01', '2026-03-03']",
+        "Ist": "['2026-01-01', '2026-03-03']",
+        "Art": "Grenzen",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "GOÄ-Ziffern",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "50",
+        "Ist": "50",
+        "Art": "Mindestens",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Fallprofile",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "51",
+        "Ist": "51",
+        "Art": "Abdeckung",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Materialfälle",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "50 % der Augenheilkunde",
+        "Ist": "75",
+        "Art": "Ziel",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      }
+    ],
+    "valid": 600,
+    "source": "a7935795b21209a7a3cfded39debc62296a6f0098418b573883b52ad1ca395c0"
+  },
+  {
+    "n": 600,
+    "strategy": "Realitätsnah",
+    "profiles": 49,
+    "diagnoses": 49,
+    "codes": 50,
+    "issues": 69,
+    "due": 81,
+    "lines": 2290,
+    "qty": 0.9563318777292577,
+    "factor": 0.6838427947598253,
+    "weekend": 0,
+    "ordered": 411,
+    "multi": 44,
+    "materials": 75,
+    "baseline": {
+      "train": 447,
+      "test": 153,
+      "rows": [
+        {
+          "Feld": "Rechnungsdatum",
+          "Tipp": "2026-02-27",
+          "Treffer": 5,
+          "Testwerte": 153,
+          "Anteil": 0.032679738562091505
+        },
+        {
+          "Feld": "Faktor",
+          "Tipp": "1.0",
+          "Treffer": 389,
+          "Testwerte": 624,
+          "Anteil": 0.6233974358974359
+        },
+        {
+          "Feld": "Menge",
+          "Tipp": "1",
+          "Treffer": 586,
+          "Testwerte": 624,
+          "Anteil": 0.9391025641025641
+        }
+      ],
+      "seed": 42
+    },
+    "requirements": [
+      {
+        "Merkmal": "Dokumente",
+        "Anforderung": "600",
+        "Plan": "600",
+        "Ist": "600",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Augenheilkunde",
+        "Anforderung": "150",
+        "Plan": "150",
+        "Ist": "150",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Hals-Nasen-Ohrenheilkunde",
+        "Anforderung": "150",
+        "Plan": "150",
+        "Ist": "150",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Kardiologie",
+        "Anforderung": "150",
+        "Plan": "150",
+        "Ist": "150",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Pneumologie",
+        "Anforderung": "150",
+        "Plan": "150",
+        "Ist": "150",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "compact",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "95",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "ledger",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "90",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "letter",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "103",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "practice",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "98",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "statement",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "116",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "timeline",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "98",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Fachrichtungen",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "['Kardiologie', 'Pneumologie', 'Hals-Nasen-Ohrenheilkunde', 'Augenheilkunde']",
+        "Ist": "['Augenheilkunde', 'Hals-Nasen-Ohrenheilkunde', 'Kardiologie', 'Pneumologie']",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Layouts",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "['letter', 'practice', 'statement', 'compact', 'ledger', 'timeline']",
+        "Ist": "['compact', 'ledger', 'letter', 'practice', 'statement', 'timeline']",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Besuche",
+        "Anforderung": "[1, 5]",
+        "Plan": "5",
+        "Ist": "[1, 5]",
+        "Art": "Grenzen",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Alter",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "[18, 90]",
+        "Ist": "[18, 90]",
+        "Art": "Grenzen",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Leistungstag",
+        "Anforderung": "['2026-01-01', '2026-03-03']",
+        "Plan": "['2026-01-01', '2026-03-03']",
+        "Ist": "['2026-01-01', '2026-03-03']",
+        "Art": "Grenzen",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "GOÄ-Ziffern",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "50",
+        "Ist": "50",
+        "Art": "Mindestens",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Fallprofile",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "51",
+        "Ist": "49",
+        "Art": "Abdeckung",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Materialfälle",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "50 % der Augenheilkunde",
+        "Ist": "75",
+        "Art": "Ziel",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      }
+    ],
+    "valid": 600,
+    "source": "d3c810523fb05d09249c8182660f71d0c4c90dcdb0e93c316e71f377c795bb85"
+  }
+]

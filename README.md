@@ -4,18 +4,20 @@ Synthetische Dokumente für Training, Test und Evaluation
 
 Das Studio erzeugt medizinische Rechnungen mit dem bestehenden GOÄ-Modul und weitere Dokumente aus bestätigten Vorlagen. Alle vier mitgelieferten Anwendungsfälle funktionieren lokal ohne API-Schlüssel. Die aktuelle Erweiterung liegt in der lokalen Arbeitskopie. Ein Klon enthält nur die jeweils veröffentlichte Version.
 
-## Hochschuldemo v2
+## Wie gut eignet sich der Datensatz für das Training und die Evaluation von KI-Modellen?
 
-[Neue Belastungstests, OCR-Installation und Profilstudie](docs/ROBUSTHEIT.md). Unter **Qualität & Evaluation → Datenqualität** zeigt das Studio, wie viele Rechnungen dieselben Leistungen enthalten. **Experimente** vergleicht 9 und 48 Profile sowie separat gesetzte Kontrollauszüge.
+**Startseite → Beispiel ausprobieren → Generierungsplan erstellen → Datensatz generieren → Ergebnisse analysieren** erzeugt zehn Rechnungen. Unter **Qualität & Evaluation** den Datensatz wählen. **Übersicht** zeigt die wichtigsten Befunde, **Datenvielfalt** vergleicht Vorgaben und Verteilungen, **Datenqualität** dokumentiert die Prüfungen und **Modellevaluation** misst Extraktion oder startet ein Training.
 
-[Sechs Minuten mit genauen Klicks](docs/DEMO_GUIDE.md) · [Architektur](docs/ARCHITECTURE.md) · [Medizinische Abdeckung](docs/MEDICAL_COVERAGE.md) · [Messverfahren](docs/EVALUATION.md) · [Versuchsergebnisse](docs/EXPERIMENT_RESULTS.md) · [Grenzen](docs/LIMITATIONS.md)
+[Hochschuldemo und Befehle](docs/university-demo.md) · [Strategien](docs/generation-strategies.md) · [Datenqualität](docs/data-quality.md) · [Evaluation](docs/evaluation-methodology.md) · [Laufzeiten](docs/performance-benchmarks.md) · [Grenzen](docs/limitations.md)
 
-**Startseite → Beispiel ausprobieren → Generierungsplan erstellen → Datensatz generieren → Ergebnisse analysieren** erzeugt zehn synthetische Rechnungen. Unter **Qualität & Evaluation** stehen **Datenqualität**, **Modellbewertung** und **Experimente** bereit. Das [Offline-Beispiel](examples/university/) enthält PDF, JSON, Plan und gespeicherte Messwerte. Für exakt diesen Zeitraum die Datei `replay.json` unter **Erweiterte Einstellungen → Gespeicherten Generierungsplan laden** öffnen.
+Bei 600 neuen ausgewogenen Rechnungen gab es 62 Rechnungsdaten, 51 Fallprofile und 245 unterschiedliche Leistungssets. 479 Belege teilten ihr Set mit mindestens einem anderen Beleg. Für die Ziffernerkennung liefert die gemischte Trainingsauswahl einen höheren Mikro-F1 als die einfache Kontrolle, bei vollständig richtigen Ziffernmengen liegt die einfache Kontrolle vorn. [Messwerte](examples/quality-v2/)
 
-Der lokale Zweig heißt `codex/university-demo-v2` und basiert auf `codex/synthetic-invoice-mvp` (1a07fca). In der vorhandenen Arbeitskopie genügt `git switch codex/university-demo-v2`. Auf einem anderen Rechner funktioniert der folgende Klon erst nach Veröffentlichung dieses Zweigs.
+[Architektur](docs/ARCHITECTURE.md) · [Medizinische Abdeckung](docs/MEDICAL_COVERAGE.md) · [OCR und Profilstudie](docs/ROBUSTHEIT.md) · [Offline-Beispiel](examples/university/)
+
+Der lokale Zweig heißt `codex/data-quality-evaluation-performance` und basiert auf `codex/synthetic-invoice-mvp` (1a07fca). In der vorhandenen Arbeitskopie genügt `git switch codex/data-quality-evaluation-performance`. Auf einem anderen Rechner funktioniert der folgende Klon erst nach Veröffentlichung dieses Zweigs.
 
 ```powershell
-git clone --branch codex/university-demo-v2 --single-branch https://github.com/KirillOleinikovJ/synthetic-data-hackathon.git
+git clone --branch codex/data-quality-evaluation-performance --single-branch https://github.com/KirillOleinikovJ/synthetic-data-hackathon.git
 Set-Location synthetic-data-hackathon
 ```
 
@@ -50,7 +52,7 @@ python -m streamlit run app.py
 
 **Meine Datensätze** enthält die Gruppen **Medizinische Rechnungen** und **Weitere Dokumente**. Dort Dokumente, Berichte und Downloads öffnen. Alle Dateien bleiben im lokalen Projektordner. Die Datensätze sind für alle Benutzer derselben Serverinstanz sichtbar. Den Server nur lokal betreiben.
 
-**Qualität & Evaluation** zeigt die tatsächlich ausgeführten Prüfungen. Bei der Modellbewertung zwischen medizinischen Positionen und eigenen Dokumenttypen wählen. Fehlende Messwerte und nicht ausgeführte Prüfungen sind gesondert bezeichnet.
+**Qualität & Evaluation** zeigt die tatsächlich ausgeführten Prüfungen. Bei der Modellevaluation zwischen medizinischen Positionen und eigenen Dokumenttypen wählen. Fehlende Messwerte und nicht ausgeführte Prüfungen sind gesondert bezeichnet.
 
 ## Drei Demonstrationen
 
@@ -124,11 +126,11 @@ Unter `output/training-…` liegen PDF und JSON in `pairs/`, das Archiv `invoice
 
 Verschiedene PDF-Prüfsummen können allein durch andere Namen entstehen. Für strukturelle Vielfalt zählen Fachrichtung und geordnete Ziffernfolgen je Besuch. Die technische Prüfung umfasst den implementierten Ausschnitt der GOÄ. Sie belegt weder vollständige medizinische oder rechtliche Korrektheit noch eine Verbesserung eines trainierten Modells. Die experimentellen Fachrichtungen haben eingeschränkte Prüfungen. Die PDFs enthalten digitalen Text. Für Scans gibt es einen optionalen, mit 18 synthetischen Varianten getesteten OCR-Adapter.
 
-## Modellbewertung
+## Modellevaluation
 
-**Qualität & Evaluation → Modellbewertung → Weitere Dokumente bewerten** akzeptiert eine JSON-Liste bis 10 MB mit einer Vorhersage je Dokument und `id` wie `DOC-000001`. Als Formatbeispiel die JSON-Dateien aus `pairs/` als Liste zusammenstellen. Nur tatsächliche Modellvorhersagen erlauben Aussagen zur Extraktionsleistung. Die Auswertung vergleicht Feldwerte und Typen exakt, Positionen in Reihenfolge und wiederholte Einträge einzeln. Fehlende Dokumente zählen als Fehler. Bei Tabellen ohne Positionen bleibt die Positionsquote leer.
+**Qualität & Evaluation → Modellevaluation → Weitere Dokumente bewerten** akzeptiert eine JSON-Liste bis 10 MB mit einer Vorhersage je Dokument und `id` wie `DOC-000001`. Als Formatbeispiel die JSON-Dateien aus `pairs/` als Liste zusammenstellen. Nur tatsächliche Modellvorhersagen erlauben Aussagen zur Extraktionsleistung. Die Auswertung vergleicht Feldwerte und Typen exakt, Positionen in Reihenfolge und wiederholte Einträge einzeln. Fehlende Dokumente zählen als Fehler. Bei Tabellen ohne Positionen bleibt die Positionsquote leer.
 
-**Qualität & Evaluation → Modellbewertung → Medizinische Positionen bewerten → Qwen-Beispiel → Bewertung starten** wertet eine gespeicherte Vorhersage erneut aus. Es findet kein Live-Aufruf statt. Für eigene Ergebnisse einen gespeicherten Datensatz wählen oder JSON-Referenzen hochladen. Modellvorhersagen im Format von [prediction.json](examples/line_evaluation/prediction.json) importieren und die Bewertung starten.
+**Qualität & Evaluation → Modellevaluation → Gespeichertes Beispiel → Qwen · Einzelbeleg → Bewertung starten** wertet eine gespeicherte Vorhersage erneut aus. Es findet kein Live-Aufruf statt. Für eigene Ergebnisse einen gespeicherten Datensatz wählen oder JSON-Referenzen hochladen. Modellvorhersagen im Format von [prediction.json](examples/line_evaluation/prediction.json) importieren und die Bewertung starten.
 
 Precision misst den Anteil zutreffender erkannter Ziffern, Recall den Anteil gefundener Referenzziffern. Der F1-Score verbindet beide Werte. Für eine vollständig richtige Position müssen zusätzlich Datum, Anzahl, Faktor und Betrag stimmen. Wiederholungen zählen einzeln. Die Betragstoleranz ist standardmäßig null. Fehlende, zusätzliche und fehlerhafte Positionen filtern, exportieren und Bewertungen für den späteren Vergleich speichern.
 
@@ -150,7 +152,7 @@ Für die lokale Planung Ollama wie oben starten und das Modell laden. Der Kurzve
 .\.venv\Scripts\python.exe -m invoice_gen.benchmark --model qwen2.5:3b --cases 1 2 3 4 5 6 7 8 9 10 11 12 --seeds 42
 ```
 
-Für Bildvarianten muss Poppler mit `pdftoppm` im Suchpfad stehen. Für OCR die lokale Node-Variante aus [Robustheit](docs/ROBUSTHEIT.md) installieren oder Tesseract mit deutschem Sprachpaket verwenden. Unter **Modellbewertung → Automatische Auswertung** die Methode wählen. Nur **PDF-Text · Tabellenregeln** läuft ohne Modell. Die Auswertung speichert Teilergebnisse lokal. Sie kann bei gleicher Auswahl fortgesetzt werden.
+Für Bildvarianten muss Poppler mit `pdftoppm` im Suchpfad stehen. Für OCR die lokale Node-Variante aus [Robustheit](docs/ROBUSTHEIT.md) installieren oder Tesseract mit deutschem Sprachpaket verwenden. Unter **Modellevaluation → Live-Evaluation** die Methode wählen. Nur **PDF-Text · Tabellenregeln** läuft ohne Modell. Die Auswertung speichert Teilergebnisse lokal. Sie kann bei gleicher Auswahl fortgesetzt werden.
 
 ## Tests und technische Dokumentation
 

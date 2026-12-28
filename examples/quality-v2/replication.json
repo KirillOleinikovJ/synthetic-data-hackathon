@@ -1,0 +1,50 @@
+{
+  "task": "Set of billed GO\u00c4 codes per digital PDF, from its embedded text",
+  "test_layout": "statement",
+  "test_documents": 200,
+  "surgical_test_documents": 25,
+  "split": "Test layout and full service-code multisets excluded from training",
+  "catalog_token_baseline": {
+    "micro_f1": 0.8869,
+    "exact_code_set": 0.25,
+    "surgical_micro_f1": 0.9542
+  },
+  "dataset": {
+    "count": 600,
+    "seed": 731,
+    "period_start": "2026-01-06",
+    "period_end": "2026-03-03",
+    "age_min": 45,
+    "age_max": 85,
+    "catalog_version": "goae_diagnostics_v5",
+    "balance_specialties": true,
+    "complex_pathway_invoices": 75,
+    "manifest_sha256": "abdaed975f8f640b6661a109d7ab0985eeac84668af4bb7936d19d7b88892f49"
+  },
+  "software": {
+    "pypdf": "7.3.0",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1"
+  },
+  "classifier": {
+    "features": "word TF-IDF, sublinear_tf",
+    "estimator": "one-vs-rest logistic regression",
+    "C": 8,
+    "class_weight": "balanced",
+    "max_iter": 500
+  },
+  "means": {
+    "small": {
+      "micro_f1": 0.5472,
+      "exact_code_set": 0.085
+    },
+    "simple_only": {
+      "micro_f1": 0.7848,
+      "exact_code_set": 0.46
+    },
+    "augmented": {
+      "micro_f1": 0.8773,
+      "exact_code_set": 0.4817
+    }
+  }
+}

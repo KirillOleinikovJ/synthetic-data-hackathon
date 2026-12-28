@@ -1,0 +1,4418 @@
+[
+  {
+    "n": 600,
+    "strategy": null,
+    "requirements": null,
+    "checked": null,
+    "errors": null,
+    "eligible": null,
+    "evidence": null,
+    "metrics": {
+      "Menge": {
+        "n": 2756,
+        "distinct": 2,
+        "mode": 1.0,
+        "share": 0.9637155297532656,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.2249892189180415,
+        "top5": 1.0,
+        "min": 1.0,
+        "q25": 1.0,
+        "median": 1.0,
+        "q75": 1.0,
+        "max": 2.0,
+        "sd": 0.18699707876233854,
+        "mean": 1.0362844702467344
+      },
+      "Faktor": {
+        "n": 2756,
+        "distinct": 4,
+        "mode": 1.0,
+        "share": 0.7376632801161103,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.5028038628282215,
+        "top5": 1.0,
+        "min": 1.0,
+        "q25": 1.0,
+        "median": 1.0,
+        "q75": 1.8,
+        "max": 3.5,
+        "sd": 0.5652747301980879,
+        "mean": 1.3295718432510886
+      },
+      "GOÄ": {
+        "n": 2756,
+        "distinct": 48,
+        "mode": "1",
+        "share": 0.13062409288824384,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.9129740434066412,
+        "top5": 0.3164005805515239
+      },
+      "Zeilenbetrag": {
+        "n": 2756,
+        "distinct": 36,
+        "mode": 14.75,
+        "share": 0.09579100145137881,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.9066146517229922,
+        "top5": 0.3555878084179971,
+        "min": 1.17,
+        "q25": 5.36,
+        "median": 10.72,
+        "q75": 22.09,
+        "max": 452.9,
+        "sd": 46.66994718040847,
+        "mean": 22.174840348330914
+      },
+      "Leistungstag": {
+        "n": 2756,
+        "distinct": 57,
+        "mode": "2026-01-20",
+        "share": 0.12445573294629898,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.9293382995299143,
+        "top5": 0.3214804063860668
+      },
+      "Fachrichtung": {
+        "n": 600,
+        "distinct": 4,
+        "mode": "Hals-Nasen-Ohrenheilkunde",
+        "share": 0.25,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 1.0,
+        "top5": 1.0
+      },
+      "Layout": {
+        "n": 600,
+        "distinct": 3,
+        "mode": "practice",
+        "share": 0.3333333333333333,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.9999999999999998,
+        "top5": 1.0
+      },
+      "Rechnungsdatum": {
+        "n": 600,
+        "distinct": 1,
+        "mode": "2026-03-03",
+        "share": 1.0,
+        "missing": 0.0,
+        "constant": true,
+        "rare": 0,
+        "evenness": 0,
+        "top5": 1.0
+      },
+      "Zahlungsziel": {
+        "n": 600,
+        "distinct": 1,
+        "mode": "2026-03-17",
+        "share": 1.0,
+        "missing": 0.0,
+        "constant": true,
+        "rare": 0,
+        "evenness": 0,
+        "top5": 1.0
+      },
+      "Alter": {
+        "n": 600,
+        "distinct": 41,
+        "mode": 80,
+        "share": 0.035,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.9928748240808536,
+        "top5": 0.16833333333333333,
+        "min": 45,
+        "q25": 56.0,
+        "median": 66.0,
+        "q75": 75.25,
+        "max": 85,
+        "sd": 11.705397496691667,
+        "mean": 65.39833333333333
+      },
+      "Anlass": {
+        "n": 600,
+        "distinct": 4,
+        "mode": "Ambulante Diagnostik",
+        "share": 0.875,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.37084237789487046,
+        "top5": 1.0
+      },
+      "Positionen": {
+        "n": 600,
+        "distinct": 9,
+        "mode": 5,
+        "share": 0.225,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.8915913831956109,
+        "top5": 0.8466666666666667,
+        "min": 1,
+        "q25": 3.0,
+        "median": 4.0,
+        "q75": 5.0,
+        "max": 10,
+        "sd": 2.1411730948763164,
+        "mean": 4.593333333333334
+      },
+      "Besuche": {
+        "n": 600,
+        "distinct": 5,
+        "mode": 5,
+        "share": 0.265,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.9428006729235869,
+        "top5": 1.0,
+        "min": 1,
+        "q25": 3.0,
+        "median": 4.0,
+        "q75": 5.0,
+        "max": 5,
+        "sd": 1.224689303002557,
+        "mean": 3.4883333333333333
+      },
+      "Fallprofil": {
+        "n": 600,
+        "distinct": 7,
+        "mode": "training-Hals-Nasen-Ohrenheilkunde",
+        "share": 0.25,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.8720380502497473,
+        "top5": 0.9166666666666666
+      },
+      "Ablauf": {
+        "n": 600,
+        "distinct": 543,
+        "mode": "Augenheilkunde 1+6 / 1240 / 34 / 1304+440+444+491 / 2007",
+        "share": 0.013333333333333334,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 528,
+        "evenness": 0.9861365656433714,
+        "top5": 0.05
+      },
+      "Gesamtbetrag": {
+        "n": 600,
+        "distinct": 409,
+        "mode": 527.61,
+        "share": 0.013333333333333334,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 369,
+        "evenness": 0.971641489641917,
+        "top5": 0.06166666666666667,
+        "min": 3.5,
+        "q25": 31.814999999999998,
+        "median": 48.265,
+        "q75": 73.22749999999999,
+        "max": 708.6,
+        "sd": 158.35834180185475,
+        "mean": 104.55198333333334
+      }
+    },
+    "extras": {
+      "Wochenendtermine": 341,
+      "Mehrere Behandlungstage": 566,
+      "Wiederholte Untersuchung": 289,
+      "Wiederholte Ziffer": 289,
+      "Material": 75,
+      "Begründung": 12,
+      "Beschreibung über 120 Zeichen": 320,
+      "Mindestens vier Positionen": 399
+    },
+    "duplicates": 28,
+    "core": 238,
+    "repeated": 485,
+    "correlations": {
+      "Fachrichtung × Layout": 0.0,
+      "Fachrichtung × Besuche": 0.11743787030723421,
+      "Fachrichtung × Komplex": 0.2888750174132966,
+      "Fachrichtung × Betragsklasse": null,
+      "Fachrichtung × Material": 0.6513611753805411,
+      "Layout × Anlass": 0.0,
+      "Layout × Höchstfaktor": null,
+      "Layout × Wochentag": 0.036938301968748186,
+      "Nummernblock × Fachrichtung": 0.0,
+      "Nummernblock × Fallprofil": 0.0,
+      "Patientenkennung × Fachrichtung": 0.0,
+      "Patientenkennung × Layout": 0.0,
+      "Patientenkennung × Fallprofil": 0.0,
+      "Rechnungskennung × Fachrichtung": 0.0,
+      "Rechnungskennung × Layout": 0.0,
+      "Rechnungskennung × Fallprofil": 0.0
+    },
+    "comparison": [
+      {
+        "Merkmal": "Dokumente",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "600",
+        "Ist": "600",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Augenheilkunde",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "150",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Hals-Nasen-Ohrenheilkunde",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "150",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Kardiologie",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "150",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Pneumologie",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "150",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "letter",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "200",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "practice",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "200",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "statement",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "200",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Fachrichtungen",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "['Augenheilkunde', 'Hals-Nasen-Ohrenheilkunde', 'Kardiologie', 'Pneumologie']",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Layouts",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "['letter', 'practice', 'statement']",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Besuche",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "[1, 5]",
+        "Art": "Grenzen",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Alter",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "[45, 85]",
+        "Ist": "[45, 85]",
+        "Art": "Grenzen",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Leistungstag",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "['2026-01-06', '2026-03-03']",
+        "Ist": "['2026-01-06', '2026-03-03']",
+        "Art": "Grenzen",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "GOÄ-Ziffern",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "48",
+        "Art": "Mindestens",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Fallprofile",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "7",
+        "Art": "Abdeckung",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      }
+    ],
+    "seed": 731,
+    "layouts": {
+      "practice": 200,
+      "letter": 200,
+      "statement": 200
+    },
+    "areas": {
+      "Hals-Nasen-Ohrenheilkunde": 150,
+      "Pneumologie": 150,
+      "Kardiologie": 150,
+      "Augenheilkunde": 150
+    },
+    "manifest": "abdaed975f8f640b6661a109d7ab0985eeac84668af4bb7936d19d7b88892f49"
+  },
+  {
+    "n": 100,
+    "strategy": {
+      "version": "sampling-v2",
+      "strategy": "Ausgewogen",
+      "saturday": false,
+      "sunday": false,
+      "holidays": [],
+      "delay": [
+        0,
+        10
+      ],
+      "deadline": [
+        10,
+        30
+      ],
+      "issue": null,
+      "due": null,
+      "min_gap": 1,
+      "factors": [
+        "1.0",
+        "1.8",
+        "2.3"
+      ],
+      "weights": {},
+      "intervention_percent": 50,
+      "target": 0,
+      "layout_counts": {}
+    },
+    "requirements": {
+      "count": 100,
+      "quotas": {
+        "Kardiologie": 25,
+        "Pneumologie": 25,
+        "Hals-Nasen-Ohrenheilkunde": 25,
+        "Augenheilkunde": 25
+      },
+      "minimum": 1,
+      "maximum": 5,
+      "dates": [
+        "2026-01-01",
+        "2026-03-03"
+      ]
+    },
+    "checked": 100,
+    "errors": 0,
+    "eligible": {
+      "codes": [
+        "1",
+        "1200",
+        "1201",
+        "1202",
+        "1203",
+        "1204",
+        "1209",
+        "1216",
+        "1217",
+        "1225",
+        "1226",
+        "1227",
+        "1228",
+        "1229",
+        "1233",
+        "1234",
+        "1235",
+        "1236",
+        "1240",
+        "1241",
+        "1244",
+        "1303",
+        "1304",
+        "1306",
+        "1311",
+        "1400",
+        "1401",
+        "1407",
+        "1409",
+        "1412",
+        "1413",
+        "200",
+        "2007",
+        "34",
+        "440",
+        "444",
+        "491",
+        "5",
+        "6",
+        "602",
+        "603",
+        "605",
+        "606",
+        "607",
+        "608",
+        "610",
+        "650",
+        "651",
+        "652",
+        "653"
+      ],
+      "profiles": [
+        "diag_1200",
+        "diag_1201",
+        "diag_1202",
+        "diag_1203",
+        "diag_1203_serie",
+        "diag_1204",
+        "diag_1209",
+        "diag_1209_serie",
+        "diag_1216",
+        "diag_1217",
+        "diag_1225",
+        "diag_1226",
+        "diag_1226_serie",
+        "diag_1227",
+        "diag_1228",
+        "diag_1229",
+        "diag_1233",
+        "diag_1234",
+        "diag_1235",
+        "diag_1236",
+        "diag_1241",
+        "diag_1244",
+        "diag_1400",
+        "diag_1400_serie",
+        "diag_1401",
+        "diag_1407",
+        "diag_1407_serie",
+        "diag_1409",
+        "diag_1412",
+        "diag_1412_serie",
+        "diag_1413",
+        "diag_602",
+        "diag_602_serie",
+        "diag_603",
+        "diag_603_serie",
+        "diag_605",
+        "diag_605_serie",
+        "diag_606",
+        "diag_607",
+        "diag_608",
+        "diag_610",
+        "diag_650",
+        "diag_650_serie",
+        "diag_651",
+        "diag_651_serie",
+        "diag_652",
+        "diag_652_serie",
+        "diag_653",
+        "dermatochalasis_bds",
+        "entropium",
+        "ptosis_bds"
+      ]
+    },
+    "evidence": {
+      "profile": {
+        "passed": 100
+      },
+      "required_fields": {
+        "passed": 100
+      },
+      "chronology": {
+        "passed": 100
+      },
+      "invoice_amounts": {
+        "passed": 100
+      },
+      "goae_catalog_and_rules": {
+        "passed": 100
+      },
+      "official": {
+        "passed": 100
+      },
+      "metadata": {
+        "passed": 100
+      },
+      "hash": {
+        "passed": 100
+      },
+      "printed_fields": {
+        "passed": 100
+      },
+      "printed_lines": {
+        "passed": 100
+      },
+      "printed_total": {
+        "passed": 100
+      },
+      "files": {
+        "passed": 1
+      },
+      "manifest": {
+        "passed": 1
+      },
+      "archive": {
+        "passed": 1
+      }
+    },
+    "metrics": {
+      "Menge": {
+        "n": 409,
+        "distinct": 2,
+        "mode": 1.0,
+        "share": 0.960880195599022,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.23824186817981152,
+        "top5": 1.0,
+        "min": 1.0,
+        "q25": 1.0,
+        "median": 1.0,
+        "q75": 1.0,
+        "max": 2.0,
+        "sd": 0.19387997654375558,
+        "mean": 1.039119804400978
+      },
+      "Faktor": {
+        "n": 409,
+        "distinct": 4,
+        "mode": 1.0,
+        "share": 0.7114914425427873,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 1,
+        "evenness": 0.5230469817251332,
+        "top5": 1.0,
+        "min": 1.0,
+        "q25": 1.0,
+        "median": 1.0,
+        "q75": 2.3,
+        "max": 3.5,
+        "sd": 0.585877029350429,
+        "mean": 1.3650366748166258
+      },
+      "GOÄ": {
+        "n": 409,
+        "distinct": 48,
+        "mode": "1",
+        "share": 0.1466992665036675,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 13,
+        "evenness": 0.8920110156486685,
+        "top5": 0.33007334963325186
+      },
+      "Zeilenbetrag": {
+        "n": 409,
+        "distinct": 37,
+        "mode": 10.72,
+        "share": 0.09535452322738386,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 6,
+        "evenness": 0.9001694538174563,
+        "top5": 0.38141809290953543,
+        "min": 2.62,
+        "q25": 5.36,
+        "median": 10.72,
+        "q75": 22.09,
+        "max": 452.9,
+        "sd": 48.568133942931155,
+        "mean": 22.83210268948655
+      },
+      "Leistungstag": {
+        "n": 409,
+        "distinct": 44,
+        "mode": "2026-02-10",
+        "share": 0.06356968215158924,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 2,
+        "evenness": 0.9609546416565365,
+        "top5": 0.2396088019559902
+      },
+      "Fachrichtung": {
+        "n": 100,
+        "distinct": 4,
+        "mode": "Kardiologie",
+        "share": 0.25,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 1.0,
+        "top5": 1.0
+      },
+      "Layout": {
+        "n": 100,
+        "distinct": 6,
+        "mode": "ledger",
+        "share": 0.17,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.9997752218856173,
+        "top5": 0.84
+      },
+      "Rechnungsdatum": {
+        "n": 100,
+        "distinct": 45,
+        "mode": "2026-02-12",
+        "share": 0.06,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 31,
+        "evenness": 0.956903959954918,
+        "top5": 0.25
+      },
+      "Zahlungsziel": {
+        "n": 100,
+        "distinct": 49,
+        "mode": "2026-03-13",
+        "share": 0.1,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 38,
+        "evenness": 0.944905724917496,
+        "top5": 0.27
+      },
+      "Alter": {
+        "n": 100,
+        "distinct": 57,
+        "mode": 50,
+        "share": 0.06,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 47,
+        "evenness": 0.9634709202793688,
+        "top5": 0.21,
+        "min": 18,
+        "q25": 32.75,
+        "median": 48.0,
+        "q75": 69.25,
+        "max": 90,
+        "sd": 21.063722368090595,
+        "mean": 50.14
+      },
+      "Anlass": {
+        "n": 100,
+        "distinct": 42,
+        "mode": "Verlaufskontrolle: Rhythmusaufzeichnung bei Herzstolpern",
+        "share": 0.04,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 18,
+        "evenness": 0.967214076154901,
+        "top5": 0.2
+      },
+      "Positionen": {
+        "n": 100,
+        "distinct": 9,
+        "mode": 2,
+        "share": 0.19,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.9366916943340593,
+        "top5": 0.76,
+        "min": 1,
+        "q25": 2.0,
+        "median": 4.0,
+        "q75": 5.0,
+        "max": 10,
+        "sd": 2.4003958006962103,
+        "mean": 4.09
+      },
+      "Besuche": {
+        "n": 100,
+        "distinct": 5,
+        "mode": 1,
+        "share": 0.26,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.984222265797752,
+        "top5": 1.0,
+        "min": 1,
+        "q25": 1.0,
+        "median": 3.0,
+        "q75": 4.0,
+        "max": 5,
+        "sd": 1.5132415537514161,
+        "mean": 3.01
+      },
+      "Fallprofil": {
+        "n": 100,
+        "distinct": 42,
+        "mode": "diag_650_serie",
+        "share": 0.04,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 18,
+        "evenness": 0.967214076154901,
+        "top5": 0.2
+      },
+      "Ablauf": {
+        "n": 100,
+        "distinct": 100,
+        "mode": "Kardiologie 1+650 / 650",
+        "share": 0.01,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 100,
+        "evenness": 0.9999999999999998,
+        "top5": 0.05
+      },
+      "Gesamtbetrag": {
+        "n": 100,
+        "distinct": 96,
+        "mode": 527.61,
+        "share": 0.02,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 96,
+        "evenness": 0.9967947712771151,
+        "top5": 0.09,
+        "min": 3.5,
+        "q25": 21.869999999999997,
+        "median": 41.0,
+        "q75": 71.81,
+        "max": 681.37,
+        "sd": 157.9938255462852,
+        "mean": 95.9745
+      }
+    },
+    "extras": {
+      "Wochenendtermine": 0,
+      "Mehrere Behandlungstage": 74,
+      "Wiederholte Untersuchung": 43,
+      "Wiederholte Ziffer": 43,
+      "Material": 12,
+      "Begründung": 2,
+      "Beschreibung über 120 Zeichen": 50,
+      "Mindestens vier Positionen": 54
+    },
+    "duplicates": 0,
+    "core": 83,
+    "repeated": 31,
+    "correlations": {
+      "Fachrichtung × Layout": null,
+      "Fachrichtung × Besuche": null,
+      "Fachrichtung × Komplex": 0.0,
+      "Fachrichtung × Betragsklasse": null,
+      "Fachrichtung × Material": null,
+      "Layout × Anlass": null,
+      "Layout × Höchstfaktor": null,
+      "Layout × Wochentag": null,
+      "Nummernblock × Fachrichtung": 0.0,
+      "Nummernblock × Fallprofil": null,
+      "Patientenkennung × Fachrichtung": 0.0,
+      "Patientenkennung × Layout": null,
+      "Patientenkennung × Fallprofil": null,
+      "Rechnungskennung × Fachrichtung": 0.0,
+      "Rechnungskennung × Layout": null,
+      "Rechnungskennung × Fallprofil": null
+    },
+    "comparison": [
+      {
+        "Merkmal": "Dokumente",
+        "Anforderung": "100",
+        "Plan": "100",
+        "Ist": "100",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Augenheilkunde",
+        "Anforderung": "25",
+        "Plan": "25",
+        "Ist": "25",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Hals-Nasen-Ohrenheilkunde",
+        "Anforderung": "25",
+        "Plan": "25",
+        "Ist": "25",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Kardiologie",
+        "Anforderung": "25",
+        "Plan": "25",
+        "Ist": "25",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Pneumologie",
+        "Anforderung": "25",
+        "Plan": "25",
+        "Ist": "25",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "compact",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "17",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "ledger",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "17",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "letter",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "17",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "practice",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "16",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "statement",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "17",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "timeline",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "16",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Fachrichtungen",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "['Kardiologie', 'Pneumologie', 'Hals-Nasen-Ohrenheilkunde', 'Augenheilkunde']",
+        "Ist": "['Augenheilkunde', 'Hals-Nasen-Ohrenheilkunde', 'Kardiologie', 'Pneumologie']",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Layouts",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "['letter', 'practice', 'statement', 'compact', 'ledger', 'timeline']",
+        "Ist": "['compact', 'ledger', 'letter', 'practice', 'statement', 'timeline']",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Besuche",
+        "Anforderung": "[1, 5]",
+        "Plan": "5",
+        "Ist": "[1, 5]",
+        "Art": "Grenzen",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Alter",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "[18, 90]",
+        "Ist": "[18, 90]",
+        "Art": "Grenzen",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Leistungstag",
+        "Anforderung": "['2026-01-01', '2026-03-03']",
+        "Plan": "['2026-01-01', '2026-03-03']",
+        "Ist": "['2026-01-01', '2026-03-03']",
+        "Art": "Grenzen",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "GOÄ-Ziffern",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "50",
+        "Ist": "48",
+        "Art": "Mindestens",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Fallprofile",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "51",
+        "Ist": "42",
+        "Art": "Abdeckung",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Materialfälle",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "50 % der Augenheilkunde",
+        "Ist": "12",
+        "Art": "Ziel",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      }
+    ],
+    "seed": 42,
+    "layouts": {
+      "practice": 16,
+      "timeline": 16,
+      "ledger": 17,
+      "statement": 17,
+      "compact": 17,
+      "letter": 17
+    },
+    "areas": {
+      "Kardiologie": 25,
+      "Hals-Nasen-Ohrenheilkunde": 25,
+      "Augenheilkunde": 25,
+      "Pneumologie": 25
+    },
+    "manifest": "86069271a29f8efef8a1c97399a92b4a2cefc987f867f7bd289b46e03e0ab91e"
+  },
+  {
+    "n": 600,
+    "strategy": {
+      "version": "sampling-v2",
+      "strategy": "Ausgewogen",
+      "saturday": false,
+      "sunday": false,
+      "holidays": [],
+      "delay": [
+        0,
+        10
+      ],
+      "deadline": [
+        10,
+        30
+      ],
+      "issue": null,
+      "due": null,
+      "min_gap": 1,
+      "factors": [
+        "1.0",
+        "1.8",
+        "2.3"
+      ],
+      "weights": {},
+      "intervention_percent": 50,
+      "target": 0,
+      "layout_counts": {}
+    },
+    "requirements": {
+      "count": 600,
+      "quotas": {
+        "Kardiologie": 150,
+        "Pneumologie": 150,
+        "Hals-Nasen-Ohrenheilkunde": 150,
+        "Augenheilkunde": 150
+      },
+      "minimum": 1,
+      "maximum": 5,
+      "dates": [
+        "2026-01-01",
+        "2026-03-03"
+      ]
+    },
+    "checked": 600,
+    "errors": 0,
+    "eligible": {
+      "codes": [
+        "1",
+        "1200",
+        "1201",
+        "1202",
+        "1203",
+        "1204",
+        "1209",
+        "1216",
+        "1217",
+        "1225",
+        "1226",
+        "1227",
+        "1228",
+        "1229",
+        "1233",
+        "1234",
+        "1235",
+        "1236",
+        "1240",
+        "1241",
+        "1244",
+        "1303",
+        "1304",
+        "1306",
+        "1311",
+        "1400",
+        "1401",
+        "1407",
+        "1409",
+        "1412",
+        "1413",
+        "200",
+        "2007",
+        "34",
+        "440",
+        "444",
+        "491",
+        "5",
+        "6",
+        "602",
+        "603",
+        "605",
+        "606",
+        "607",
+        "608",
+        "610",
+        "650",
+        "651",
+        "652",
+        "653"
+      ],
+      "profiles": [
+        "diag_1200",
+        "diag_1201",
+        "diag_1202",
+        "diag_1203",
+        "diag_1203_serie",
+        "diag_1204",
+        "diag_1209",
+        "diag_1209_serie",
+        "diag_1216",
+        "diag_1217",
+        "diag_1225",
+        "diag_1226",
+        "diag_1226_serie",
+        "diag_1227",
+        "diag_1228",
+        "diag_1229",
+        "diag_1233",
+        "diag_1234",
+        "diag_1235",
+        "diag_1236",
+        "diag_1241",
+        "diag_1244",
+        "diag_1400",
+        "diag_1400_serie",
+        "diag_1401",
+        "diag_1407",
+        "diag_1407_serie",
+        "diag_1409",
+        "diag_1412",
+        "diag_1412_serie",
+        "diag_1413",
+        "diag_602",
+        "diag_602_serie",
+        "diag_603",
+        "diag_603_serie",
+        "diag_605",
+        "diag_605_serie",
+        "diag_606",
+        "diag_607",
+        "diag_608",
+        "diag_610",
+        "diag_650",
+        "diag_650_serie",
+        "diag_651",
+        "diag_651_serie",
+        "diag_652",
+        "diag_652_serie",
+        "diag_653",
+        "dermatochalasis_bds",
+        "entropium",
+        "ptosis_bds"
+      ]
+    },
+    "evidence": {
+      "profile": {
+        "passed": 600
+      },
+      "required_fields": {
+        "passed": 600
+      },
+      "chronology": {
+        "passed": 600
+      },
+      "invoice_amounts": {
+        "passed": 600
+      },
+      "goae_catalog_and_rules": {
+        "passed": 600
+      },
+      "official": {
+        "passed": 600
+      },
+      "metadata": {
+        "passed": 600
+      },
+      "hash": {
+        "passed": 600
+      },
+      "printed_fields": {
+        "passed": 600
+      },
+      "printed_lines": {
+        "passed": 600
+      },
+      "printed_total": {
+        "passed": 600
+      },
+      "files": {
+        "passed": 1
+      },
+      "manifest": {
+        "passed": 1
+      },
+      "archive": {
+        "passed": 1
+      }
+    },
+    "metrics": {
+      "Menge": {
+        "n": 2808,
+        "distinct": 2,
+        "mode": 1.0,
+        "share": 0.9643874643874644,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.2218008033463828,
+        "top5": 1.0,
+        "min": 1.0,
+        "q25": 1.0,
+        "median": 1.0,
+        "q75": 1.0,
+        "max": 2.0,
+        "sd": 0.1853221058583716,
+        "mean": 1.0356125356125356
+      },
+      "Faktor": {
+        "n": 2808,
+        "distinct": 4,
+        "mode": 1.0,
+        "share": 0.7428774928774928,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.4942061307043978,
+        "top5": 1.0,
+        "min": 1.0,
+        "q25": 1.0,
+        "median": 1.0,
+        "q75": 1.8,
+        "max": 3.5,
+        "sd": 0.5628872812376634,
+        "mean": 1.324074074074074
+      },
+      "GOÄ": {
+        "n": 2808,
+        "distinct": 50,
+        "mode": "1",
+        "share": 0.12357549857549857,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.895171900405469,
+        "top5": 0.3215811965811966
+      },
+      "Zeilenbetrag": {
+        "n": 2808,
+        "distinct": 40,
+        "mode": 14.75,
+        "share": 0.09223646723646724,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.8788734237243642,
+        "top5": 0.38603988603988604,
+        "min": 1.17,
+        "q25": 5.36,
+        "median": 10.72,
+        "q75": 22.09,
+        "max": 452.9,
+        "sd": 46.256834477950584,
+        "mean": 21.94787037037037
+      },
+      "Leistungstag": {
+        "n": 2808,
+        "distinct": 44,
+        "mode": "2026-01-28",
+        "share": 0.03668091168091168,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.994411187259427,
+        "top5": 0.15491452991452992
+      },
+      "Fachrichtung": {
+        "n": 600,
+        "distinct": 4,
+        "mode": "Augenheilkunde",
+        "share": 0.25,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 1.0,
+        "top5": 1.0
+      },
+      "Layout": {
+        "n": 600,
+        "distinct": 6,
+        "mode": "statement",
+        "share": 0.16666666666666666,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 1.0,
+        "top5": 0.8333333333333334
+      },
+      "Rechnungsdatum": {
+        "n": 600,
+        "distinct": 62,
+        "mode": "2026-03-01",
+        "share": 0.05,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 15,
+        "evenness": 0.9177539170313571,
+        "top5": 0.22
+      },
+      "Zahlungsziel": {
+        "n": 600,
+        "distinct": 71,
+        "mode": "2026-03-11",
+        "share": 0.04,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 19,
+        "evenness": 0.9215003109123882,
+        "top5": 0.185
+      },
+      "Alter": {
+        "n": 600,
+        "distinct": 73,
+        "mode": 18,
+        "share": 0.03,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.9840964126494252,
+        "top5": 0.11666666666666667,
+        "min": 18,
+        "q25": 35.0,
+        "median": 55.0,
+        "q75": 72.0,
+        "max": 90,
+        "sd": 21.537607354475462,
+        "mean": 54.288333333333334
+      },
+      "Anlass": {
+        "n": 600,
+        "distinct": 51,
+        "mode": "Dermatochalasis bds. Oberlid",
+        "share": 0.041666666666666664,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 7,
+        "evenness": 0.9353279772044196,
+        "top5": 0.19833333333333333
+      },
+      "Positionen": {
+        "n": 600,
+        "distinct": 9,
+        "mode": 5,
+        "share": 0.22166666666666668,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.8947388563616749,
+        "top5": 0.8416666666666667,
+        "min": 1,
+        "q25": 3.0,
+        "median": 4.0,
+        "q75": 6.0,
+        "max": 10,
+        "sd": 2.1262486527528557,
+        "mean": 4.68
+      },
+      "Besuche": {
+        "n": 600,
+        "distinct": 5,
+        "mode": 4,
+        "share": 0.29333333333333333,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.9297162405462766,
+        "top5": 1.0,
+        "min": 1,
+        "q25": 3.0,
+        "median": 4.0,
+        "q75": 5.0,
+        "max": 5,
+        "sd": 1.201660887642137,
+        "mean": 3.5966666666666667
+      },
+      "Fallprofil": {
+        "n": 600,
+        "distinct": 51,
+        "mode": "dermatochalasis_bds",
+        "share": 0.041666666666666664,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 7,
+        "evenness": 0.9353279772044196,
+        "top5": 0.19833333333333333
+      },
+      "Ablauf": {
+        "n": 600,
+        "distinct": 543,
+        "mode": "Augenheilkunde 1+6 / 1240 / 34 / 1304+440+444+491 / 2007",
+        "share": 0.013333333333333334,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 528,
+        "evenness": 0.9861365656433714,
+        "top5": 0.05
+      },
+      "Gesamtbetrag": {
+        "n": 600,
+        "distinct": 429,
+        "mode": 527.61,
+        "share": 0.013333333333333334,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 391,
+        "evenness": 0.9727685434448499,
+        "top5": 0.058333333333333334,
+        "min": 1.17,
+        "q25": 31.7975,
+        "median": 52.565,
+        "q75": 75.715,
+        "max": 708.6,
+        "sd": 158.07888051853433,
+        "mean": 105.41158333333333
+      }
+    },
+    "extras": {
+      "Wochenendtermine": 0,
+      "Mehrere Behandlungstage": 564,
+      "Wiederholte Untersuchung": 317,
+      "Wiederholte Ziffer": 317,
+      "Material": 75,
+      "Begründung": 12,
+      "Beschreibung über 120 Zeichen": 319,
+      "Mindestens vier Positionen": 422
+    },
+    "duplicates": 17,
+    "core": 245,
+    "repeated": 479,
+    "correlations": {
+      "Fachrichtung × Layout": 0.0,
+      "Fachrichtung × Besuche": 0.06840836202869179,
+      "Fachrichtung × Komplex": 0.019251484100261267,
+      "Fachrichtung × Betragsklasse": null,
+      "Fachrichtung × Material": 0.6513611753805411,
+      "Layout × Anlass": null,
+      "Layout × Höchstfaktor": null,
+      "Layout × Wochentag": 0.0,
+      "Nummernblock × Fachrichtung": 0.0,
+      "Nummernblock × Fallprofil": null,
+      "Patientenkennung × Fachrichtung": 0.021806324409230835,
+      "Patientenkennung × Layout": 0.03791745027093027,
+      "Patientenkennung × Fallprofil": null,
+      "Rechnungskennung × Fachrichtung": 0.021806324409230835,
+      "Rechnungskennung × Layout": 0.03791745027093027,
+      "Rechnungskennung × Fallprofil": null
+    },
+    "comparison": [
+      {
+        "Merkmal": "Dokumente",
+        "Anforderung": "600",
+        "Plan": "600",
+        "Ist": "600",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Augenheilkunde",
+        "Anforderung": "150",
+        "Plan": "150",
+        "Ist": "150",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Hals-Nasen-Ohrenheilkunde",
+        "Anforderung": "150",
+        "Plan": "150",
+        "Ist": "150",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Kardiologie",
+        "Anforderung": "150",
+        "Plan": "150",
+        "Ist": "150",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Pneumologie",
+        "Anforderung": "150",
+        "Plan": "150",
+        "Ist": "150",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "compact",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "100",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "ledger",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "100",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "letter",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "100",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "practice",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "100",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "statement",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "100",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "timeline",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "100",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Fachrichtungen",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "['Kardiologie', 'Pneumologie', 'Hals-Nasen-Ohrenheilkunde', 'Augenheilkunde']",
+        "Ist": "['Augenheilkunde', 'Hals-Nasen-Ohrenheilkunde', 'Kardiologie', 'Pneumologie']",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Layouts",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "['letter', 'practice', 'statement', 'compact', 'ledger', 'timeline']",
+        "Ist": "['compact', 'ledger', 'letter', 'practice', 'statement', 'timeline']",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Besuche",
+        "Anforderung": "[1, 5]",
+        "Plan": "5",
+        "Ist": "[1, 5]",
+        "Art": "Grenzen",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Alter",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "[18, 90]",
+        "Ist": "[18, 90]",
+        "Art": "Grenzen",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Leistungstag",
+        "Anforderung": "['2026-01-01', '2026-03-03']",
+        "Plan": "['2026-01-01', '2026-03-03']",
+        "Ist": "['2026-01-01', '2026-03-03']",
+        "Art": "Grenzen",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "GOÄ-Ziffern",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "50",
+        "Ist": "50",
+        "Art": "Mindestens",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Fallprofile",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "51",
+        "Ist": "51",
+        "Art": "Abdeckung",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Materialfälle",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "50 % der Augenheilkunde",
+        "Ist": "75",
+        "Art": "Ziel",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      }
+    ],
+    "seed": 42,
+    "layouts": {
+      "statement": 100,
+      "ledger": 100,
+      "practice": 100,
+      "compact": 100,
+      "letter": 100,
+      "timeline": 100
+    },
+    "areas": {
+      "Augenheilkunde": 150,
+      "Hals-Nasen-Ohrenheilkunde": 150,
+      "Pneumologie": 150,
+      "Kardiologie": 150
+    },
+    "manifest": "e8693dcae0cf797681f010314d63d08d6708cf45bb3b87a99c47bb6d8adae708"
+  },
+  {
+    "n": 1000,
+    "strategy": {
+      "version": "sampling-v2",
+      "strategy": "Ausgewogen",
+      "saturday": false,
+      "sunday": false,
+      "holidays": [],
+      "delay": [
+        0,
+        10
+      ],
+      "deadline": [
+        10,
+        30
+      ],
+      "issue": null,
+      "due": null,
+      "min_gap": 1,
+      "factors": [
+        "1.0",
+        "1.8",
+        "2.3"
+      ],
+      "weights": {},
+      "intervention_percent": 50,
+      "target": 0,
+      "layout_counts": {}
+    },
+    "requirements": {
+      "count": 1000,
+      "quotas": {
+        "Kardiologie": 250,
+        "Pneumologie": 250,
+        "Hals-Nasen-Ohrenheilkunde": 250,
+        "Augenheilkunde": 250
+      },
+      "minimum": 1,
+      "maximum": 5,
+      "dates": [
+        "2026-01-01",
+        "2026-03-03"
+      ]
+    },
+    "checked": 1000,
+    "errors": 0,
+    "eligible": {
+      "codes": [
+        "1",
+        "1200",
+        "1201",
+        "1202",
+        "1203",
+        "1204",
+        "1209",
+        "1216",
+        "1217",
+        "1225",
+        "1226",
+        "1227",
+        "1228",
+        "1229",
+        "1233",
+        "1234",
+        "1235",
+        "1236",
+        "1240",
+        "1241",
+        "1244",
+        "1303",
+        "1304",
+        "1306",
+        "1311",
+        "1400",
+        "1401",
+        "1407",
+        "1409",
+        "1412",
+        "1413",
+        "200",
+        "2007",
+        "34",
+        "440",
+        "444",
+        "491",
+        "5",
+        "6",
+        "602",
+        "603",
+        "605",
+        "606",
+        "607",
+        "608",
+        "610",
+        "650",
+        "651",
+        "652",
+        "653"
+      ],
+      "profiles": [
+        "diag_1200",
+        "diag_1201",
+        "diag_1202",
+        "diag_1203",
+        "diag_1203_serie",
+        "diag_1204",
+        "diag_1209",
+        "diag_1209_serie",
+        "diag_1216",
+        "diag_1217",
+        "diag_1225",
+        "diag_1226",
+        "diag_1226_serie",
+        "diag_1227",
+        "diag_1228",
+        "diag_1229",
+        "diag_1233",
+        "diag_1234",
+        "diag_1235",
+        "diag_1236",
+        "diag_1241",
+        "diag_1244",
+        "diag_1400",
+        "diag_1400_serie",
+        "diag_1401",
+        "diag_1407",
+        "diag_1407_serie",
+        "diag_1409",
+        "diag_1412",
+        "diag_1412_serie",
+        "diag_1413",
+        "diag_602",
+        "diag_602_serie",
+        "diag_603",
+        "diag_603_serie",
+        "diag_605",
+        "diag_605_serie",
+        "diag_606",
+        "diag_607",
+        "diag_608",
+        "diag_610",
+        "diag_650",
+        "diag_650_serie",
+        "diag_651",
+        "diag_651_serie",
+        "diag_652",
+        "diag_652_serie",
+        "diag_653",
+        "dermatochalasis_bds",
+        "entropium",
+        "ptosis_bds"
+      ]
+    },
+    "evidence": {
+      "profile": {
+        "passed": 1000
+      },
+      "required_fields": {
+        "passed": 1000
+      },
+      "chronology": {
+        "passed": 1000
+      },
+      "invoice_amounts": {
+        "passed": 1000
+      },
+      "goae_catalog_and_rules": {
+        "passed": 1000
+      },
+      "official": {
+        "passed": 1000
+      },
+      "metadata": {
+        "passed": 1000
+      },
+      "hash": {
+        "passed": 1000
+      },
+      "printed_fields": {
+        "passed": 1000
+      },
+      "printed_lines": {
+        "passed": 1000
+      },
+      "printed_total": {
+        "passed": 1000
+      },
+      "files": {
+        "passed": 1
+      },
+      "manifest": {
+        "passed": 1
+      },
+      "archive": {
+        "passed": 1
+      }
+    },
+    "metrics": {
+      "Menge": {
+        "n": 4817,
+        "distinct": 2,
+        "mode": 1.0,
+        "share": 0.9655387170438032,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.2162936813153234,
+        "top5": 1.0,
+        "min": 1.0,
+        "q25": 1.0,
+        "median": 1.0,
+        "q75": 1.0,
+        "max": 2.0,
+        "sd": 0.18241080815897326,
+        "mean": 1.0344612829561968
+      },
+      "Faktor": {
+        "n": 4817,
+        "distinct": 4,
+        "mode": 1.0,
+        "share": 0.754619057504671,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.48172500052452755,
+        "top5": 1.0,
+        "min": 1.0,
+        "q25": 1.0,
+        "median": 1.0,
+        "q75": 1.0,
+        "max": 3.5,
+        "sd": 0.5551086186068321,
+        "mean": 1.3096948308075564
+      },
+      "GOÄ": {
+        "n": 4817,
+        "distinct": 50,
+        "mode": "1",
+        "share": 0.11500934191405439,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.8991781663818398,
+        "top5": 0.32156944156113765
+      },
+      "Zeilenbetrag": {
+        "n": 4817,
+        "distinct": 40,
+        "mode": 14.75,
+        "share": 0.10151546605771226,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.8855714827722362,
+        "top5": 0.370770188914262,
+        "min": 1.17,
+        "q25": 5.36,
+        "median": 10.72,
+        "q75": 22.09,
+        "max": 452.9,
+        "sd": 45.84546465220406,
+        "mean": 21.832225451525847
+      },
+      "Leistungstag": {
+        "n": 4817,
+        "distinct": 44,
+        "mode": "2026-01-02",
+        "share": 0.029478928793855098,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.9963867611217183,
+        "top5": 0.14448827070790948
+      },
+      "Fachrichtung": {
+        "n": 1000,
+        "distinct": 4,
+        "mode": "Augenheilkunde",
+        "share": 0.25,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 1.0,
+        "top5": 1.0
+      },
+      "Layout": {
+        "n": 1000,
+        "distinct": 6,
+        "mode": "statement",
+        "share": 0.167,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.999997766064725,
+        "top5": 0.834
+      },
+      "Rechnungsdatum": {
+        "n": 1000,
+        "distinct": 63,
+        "mode": "2026-03-02",
+        "share": 0.044,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 11,
+        "evenness": 0.9124423742857561,
+        "top5": 0.208
+      },
+      "Zahlungsziel": {
+        "n": 1000,
+        "distinct": 73,
+        "mode": "2026-03-22",
+        "share": 0.037,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 9,
+        "evenness": 0.9258701969026253,
+        "top5": 0.167
+      },
+      "Alter": {
+        "n": 1000,
+        "distinct": 73,
+        "mode": 78,
+        "share": 0.025,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.9868970602385029,
+        "top5": 0.117,
+        "min": 18,
+        "q25": 35.0,
+        "median": 54.0,
+        "q75": 72.25,
+        "max": 90,
+        "sd": 20.978642377427573,
+        "mean": 53.742
+      },
+      "Anlass": {
+        "n": 1000,
+        "distinct": 51,
+        "mode": "Dermatochalasis bds. Oberlid",
+        "share": 0.042,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 1,
+        "evenness": 0.9370612509108285,
+        "top5": 0.197
+      },
+      "Positionen": {
+        "n": 1000,
+        "distinct": 9,
+        "mode": 5,
+        "share": 0.268,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.8626498158582746,
+        "top5": 0.859,
+        "min": 1,
+        "q25": 4.0,
+        "median": 5.0,
+        "q75": 6.0,
+        "max": 10,
+        "sd": 2.029657852939751,
+        "mean": 4.817
+      },
+      "Besuche": {
+        "n": 1000,
+        "distinct": 5,
+        "mode": 4,
+        "share": 0.325,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.8822084767124382,
+        "top5": 1.0,
+        "min": 1,
+        "q25": 3.0,
+        "median": 4.0,
+        "q75": 5.0,
+        "max": 5,
+        "sd": 1.10132601894262,
+        "mean": 3.759
+      },
+      "Fallprofil": {
+        "n": 1000,
+        "distinct": 51,
+        "mode": "dermatochalasis_bds",
+        "share": 0.042,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 1,
+        "evenness": 0.9370612509108285,
+        "top5": 0.197
+      },
+      "Ablauf": {
+        "n": 1000,
+        "distinct": 893,
+        "mode": "Augenheilkunde 1+6 / 1240 / 34 / 1304+440+444+491 / 2007",
+        "share": 0.014,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 875,
+        "evenness": 0.9795225332044752,
+        "top5": 0.05
+      },
+      "Gesamtbetrag": {
+        "n": 1000,
+        "distinct": 616,
+        "mode": 327.02,
+        "share": 0.014,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 535,
+        "evenness": 0.9600552711690788,
+        "top5": 0.057,
+        "min": 2.91,
+        "q25": 35.3275,
+        "median": 54.295,
+        "q75": 79.05,
+        "max": 708.6,
+        "sd": 157.66402230044875,
+        "mean": 107.82706
+      }
+    },
+    "extras": {
+      "Wochenendtermine": 0,
+      "Mehrere Behandlungstage": 966,
+      "Wiederholte Untersuchung": 559,
+      "Wiederholte Ziffer": 559,
+      "Material": 125,
+      "Begründung": 21,
+      "Beschreibung über 120 Zeichen": 544,
+      "Mindestens vier Positionen": 751
+    },
+    "duplicates": 43,
+    "core": 306,
+    "repeated": 860,
+    "correlations": {
+      "Fachrichtung × Layout": 0.0,
+      "Fachrichtung × Besuche": 0.0751193282160023,
+      "Fachrichtung × Komplex": 0.1055552721883553,
+      "Fachrichtung × Betragsklasse": null,
+      "Fachrichtung × Material": 0.6526828072168978,
+      "Layout × Anlass": null,
+      "Layout × Höchstfaktor": null,
+      "Layout × Wochentag": 0.0,
+      "Nummernblock × Fachrichtung": 0.02323686311077542,
+      "Nummernblock × Fallprofil": null,
+      "Patientenkennung × Fachrichtung": 0.0,
+      "Patientenkennung × Layout": 0.0,
+      "Patientenkennung × Fallprofil": null,
+      "Rechnungskennung × Fachrichtung": 0.0,
+      "Rechnungskennung × Layout": 0.0,
+      "Rechnungskennung × Fallprofil": null
+    },
+    "comparison": [
+      {
+        "Merkmal": "Dokumente",
+        "Anforderung": "1000",
+        "Plan": "1000",
+        "Ist": "1000",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Augenheilkunde",
+        "Anforderung": "250",
+        "Plan": "250",
+        "Ist": "250",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Hals-Nasen-Ohrenheilkunde",
+        "Anforderung": "250",
+        "Plan": "250",
+        "Ist": "250",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Kardiologie",
+        "Anforderung": "250",
+        "Plan": "250",
+        "Ist": "250",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Pneumologie",
+        "Anforderung": "250",
+        "Plan": "250",
+        "Ist": "250",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "compact",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "167",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "ledger",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "167",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "letter",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "167",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "practice",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "166",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "statement",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "167",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "timeline",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "166",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Fachrichtungen",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "['Kardiologie', 'Pneumologie', 'Hals-Nasen-Ohrenheilkunde', 'Augenheilkunde']",
+        "Ist": "['Augenheilkunde', 'Hals-Nasen-Ohrenheilkunde', 'Kardiologie', 'Pneumologie']",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Layouts",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "['letter', 'practice', 'statement', 'compact', 'ledger', 'timeline']",
+        "Ist": "['compact', 'ledger', 'letter', 'practice', 'statement', 'timeline']",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Besuche",
+        "Anforderung": "[1, 5]",
+        "Plan": "5",
+        "Ist": "[1, 5]",
+        "Art": "Grenzen",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Alter",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "[18, 90]",
+        "Ist": "[18, 90]",
+        "Art": "Grenzen",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Leistungstag",
+        "Anforderung": "['2026-01-01', '2026-03-03']",
+        "Plan": "['2026-01-01', '2026-03-03']",
+        "Ist": "['2026-01-01', '2026-03-03']",
+        "Art": "Grenzen",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "GOÄ-Ziffern",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "50",
+        "Ist": "50",
+        "Art": "Mindestens",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Fallprofile",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "51",
+        "Ist": "51",
+        "Art": "Abdeckung",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Materialfälle",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "50 % der Augenheilkunde",
+        "Ist": "125",
+        "Art": "Ziel",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      }
+    ],
+    "seed": 42,
+    "layouts": {
+      "practice": 166,
+      "statement": 167,
+      "compact": 167,
+      "timeline": 166,
+      "letter": 167,
+      "ledger": 167
+    },
+    "areas": {
+      "Augenheilkunde": 250,
+      "Hals-Nasen-Ohrenheilkunde": 250,
+      "Kardiologie": 250,
+      "Pneumologie": 250
+    },
+    "manifest": "41026ad5436c2b1f8297d6b32a3f73d8a357cd1393ac51b859a9fe51b39bb4af"
+  },
+  {
+    "n": 600,
+    "strategy": {
+      "version": "sampling-v2",
+      "strategy": "Grenzfälle",
+      "saturday": false,
+      "sunday": false,
+      "holidays": [],
+      "delay": [
+        0,
+        10
+      ],
+      "deadline": [
+        10,
+        30
+      ],
+      "issue": null,
+      "due": null,
+      "min_gap": 1,
+      "factors": [
+        "1.0",
+        "1.8",
+        "2.3"
+      ],
+      "weights": {},
+      "intervention_percent": 50,
+      "target": 0,
+      "layout_counts": {}
+    },
+    "requirements": {
+      "count": 600,
+      "quotas": {
+        "Kardiologie": 150,
+        "Pneumologie": 150,
+        "Hals-Nasen-Ohrenheilkunde": 150,
+        "Augenheilkunde": 150
+      },
+      "minimum": 1,
+      "maximum": 5,
+      "dates": [
+        "2026-01-01",
+        "2026-03-03"
+      ]
+    },
+    "checked": 600,
+    "errors": 0,
+    "eligible": {
+      "codes": [
+        "1",
+        "1200",
+        "1201",
+        "1202",
+        "1203",
+        "1204",
+        "1209",
+        "1216",
+        "1217",
+        "1225",
+        "1226",
+        "1227",
+        "1228",
+        "1229",
+        "1233",
+        "1234",
+        "1235",
+        "1236",
+        "1240",
+        "1241",
+        "1244",
+        "1303",
+        "1304",
+        "1306",
+        "1311",
+        "1400",
+        "1401",
+        "1407",
+        "1409",
+        "1412",
+        "1413",
+        "200",
+        "2007",
+        "34",
+        "440",
+        "444",
+        "491",
+        "5",
+        "6",
+        "602",
+        "603",
+        "605",
+        "606",
+        "607",
+        "608",
+        "610",
+        "650",
+        "651",
+        "652",
+        "653"
+      ],
+      "profiles": [
+        "diag_1200",
+        "diag_1201",
+        "diag_1202",
+        "diag_1203",
+        "diag_1203_serie",
+        "diag_1204",
+        "diag_1209",
+        "diag_1209_serie",
+        "diag_1216",
+        "diag_1217",
+        "diag_1225",
+        "diag_1226",
+        "diag_1226_serie",
+        "diag_1227",
+        "diag_1228",
+        "diag_1229",
+        "diag_1233",
+        "diag_1234",
+        "diag_1235",
+        "diag_1236",
+        "diag_1241",
+        "diag_1244",
+        "diag_1400",
+        "diag_1400_serie",
+        "diag_1401",
+        "diag_1407",
+        "diag_1407_serie",
+        "diag_1409",
+        "diag_1412",
+        "diag_1412_serie",
+        "diag_1413",
+        "diag_602",
+        "diag_602_serie",
+        "diag_603",
+        "diag_603_serie",
+        "diag_605",
+        "diag_605_serie",
+        "diag_606",
+        "diag_607",
+        "diag_608",
+        "diag_610",
+        "diag_650",
+        "diag_650_serie",
+        "diag_651",
+        "diag_651_serie",
+        "diag_652",
+        "diag_652_serie",
+        "diag_653",
+        "dermatochalasis_bds",
+        "entropium",
+        "ptosis_bds"
+      ]
+    },
+    "evidence": {
+      "profile": {
+        "passed": 600
+      },
+      "required_fields": {
+        "passed": 600
+      },
+      "chronology": {
+        "passed": 600
+      },
+      "invoice_amounts": {
+        "passed": 600
+      },
+      "goae_catalog_and_rules": {
+        "passed": 600
+      },
+      "official": {
+        "passed": 600
+      },
+      "metadata": {
+        "passed": 600
+      },
+      "hash": {
+        "passed": 600
+      },
+      "printed_fields": {
+        "passed": 600
+      },
+      "printed_lines": {
+        "passed": 600
+      },
+      "printed_total": {
+        "passed": 600
+      },
+      "files": {
+        "passed": 1
+      },
+      "manifest": {
+        "passed": 1
+      },
+      "archive": {
+        "passed": 1
+      }
+    },
+    "metrics": {
+      "Menge": {
+        "n": 3209,
+        "distinct": 2,
+        "mode": 1.0,
+        "share": 0.9688376441258959,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.20018793490915535,
+        "top5": 1.0,
+        "min": 1.0,
+        "q25": 1.0,
+        "median": 1.0,
+        "q75": 1.0,
+        "max": 2.0,
+        "sd": 0.17375633355500966,
+        "mean": 1.031162355874104
+      },
+      "Faktor": {
+        "n": 3209,
+        "distinct": 4,
+        "mode": 1.0,
+        "share": 0.7793705204113431,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.4558503409813434,
+        "top5": 1.0,
+        "min": 1.0,
+        "q25": 1.0,
+        "median": 1.0,
+        "q75": 1.0,
+        "max": 3.5,
+        "sd": 0.5318450546676861,
+        "mean": 1.2768152072296666
+      },
+      "GOÄ": {
+        "n": 3209,
+        "distinct": 50,
+        "mode": "1",
+        "share": 0.10532876285447179,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.9027461431387769,
+        "top5": 0.31473979432845123
+      },
+      "Zeilenbetrag": {
+        "n": 3209,
+        "distinct": 40,
+        "mode": 14.75,
+        "share": 0.10501713929573075,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.882740377815105,
+        "top5": 0.36833904643191023,
+        "min": 1.17,
+        "q25": 5.36,
+        "median": 13.41,
+        "q75": 22.09,
+        "max": 452.9,
+        "sd": 43.42858612081146,
+        "mean": 21.21699283265815
+      },
+      "Leistungstag": {
+        "n": 3209,
+        "distinct": 44,
+        "mode": "2026-01-02",
+        "share": 0.029292614521657837,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.996140793957634,
+        "top5": 0.14054222499220942
+      },
+      "Fachrichtung": {
+        "n": 600,
+        "distinct": 4,
+        "mode": "Augenheilkunde",
+        "share": 0.25,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 1.0,
+        "top5": 1.0
+      },
+      "Layout": {
+        "n": 600,
+        "distinct": 6,
+        "mode": "statement",
+        "share": 0.16666666666666666,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 1.0,
+        "top5": 0.8333333333333334
+      },
+      "Rechnungsdatum": {
+        "n": 600,
+        "distinct": 55,
+        "mode": "2026-02-27",
+        "share": 0.05333333333333334,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 12,
+        "evenness": 0.9110054282384444,
+        "top5": 0.24333333333333335
+      },
+      "Zahlungsziel": {
+        "n": 600,
+        "distinct": 66,
+        "mode": "2026-03-22",
+        "share": 0.041666666666666664,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 16,
+        "evenness": 0.9267805390570717,
+        "top5": 0.18333333333333332
+      },
+      "Alter": {
+        "n": 600,
+        "distinct": 73,
+        "mode": 40,
+        "share": 0.023333333333333334,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.9862166809782873,
+        "top5": 0.11,
+        "min": 18,
+        "q25": 37.0,
+        "median": 54.0,
+        "q75": 74.0,
+        "max": 90,
+        "sd": 21.343075314698417,
+        "mean": 54.62833333333333
+      },
+      "Anlass": {
+        "n": 600,
+        "distinct": 51,
+        "mode": "Telemetrische Rhythmusbeobachtung",
+        "share": 0.056666666666666664,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 8,
+        "evenness": 0.9203418909071814,
+        "top5": 0.23833333333333334
+      },
+      "Positionen": {
+        "n": 600,
+        "distinct": 9,
+        "mode": 5,
+        "share": 0.38666666666666666,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.7779420646743065,
+        "top5": 0.875,
+        "min": 1,
+        "q25": 5.0,
+        "median": 5.0,
+        "q75": 6.0,
+        "max": 10,
+        "sd": 1.8421899709011795,
+        "mean": 5.348333333333334
+      },
+      "Besuche": {
+        "n": 600,
+        "distinct": 5,
+        "mode": 5,
+        "share": 0.6033333333333334,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.705749579626566,
+        "top5": 1.0,
+        "min": 1,
+        "q25": 4.0,
+        "median": 5.0,
+        "q75": 5.0,
+        "max": 5,
+        "sd": 1.0653324989567028,
+        "mean": 4.28
+      },
+      "Fallprofil": {
+        "n": 600,
+        "distinct": 51,
+        "mode": "diag_653",
+        "share": 0.056666666666666664,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 8,
+        "evenness": 0.9203418909071814,
+        "top5": 0.23833333333333334
+      },
+      "Ablauf": {
+        "n": 600,
+        "distinct": 543,
+        "mode": "Augenheilkunde 1+6 / 1240 / 34 / 1304+440+444+491 / 2007",
+        "share": 0.013333333333333334,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 528,
+        "evenness": 0.9861365656433714,
+        "top5": 0.05
+      },
+      "Gesamtbetrag": {
+        "n": 600,
+        "distinct": 418,
+        "mode": 90.24,
+        "share": 0.021666666666666667,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 382,
+        "evenness": 0.9662542344724656,
+        "top5": 0.07666666666666666,
+        "min": 4.43,
+        "q25": 43.28,
+        "median": 65.805,
+        "q75": 90.24,
+        "max": 708.6,
+        "sd": 154.4834259355676,
+        "mean": 116.1711
+      }
+    },
+    "extras": {
+      "Wochenendtermine": 0,
+      "Mehrere Behandlungstage": 588,
+      "Wiederholte Untersuchung": 386,
+      "Wiederholte Ziffer": 386,
+      "Material": 75,
+      "Begründung": 12,
+      "Beschreibung über 120 Zeichen": 336,
+      "Mindestens vier Positionen": 512
+    },
+    "duplicates": 18,
+    "core": 249,
+    "repeated": 477,
+    "correlations": {
+      "Fachrichtung × Layout": 0.053545439525320274,
+      "Fachrichtung × Besuche": 0.18599121471043834,
+      "Fachrichtung × Komplex": 0.06640425887460774,
+      "Fachrichtung × Betragsklasse": null,
+      "Fachrichtung × Material": 0.6513611753805411,
+      "Layout × Anlass": null,
+      "Layout × Höchstfaktor": null,
+      "Layout × Wochentag": 0.0,
+      "Nummernblock × Fachrichtung": 0.0717689556686097,
+      "Nummernblock × Fallprofil": null,
+      "Patientenkennung × Fachrichtung": 0.0,
+      "Patientenkennung × Layout": 0.03791745027093027,
+      "Patientenkennung × Fallprofil": null,
+      "Rechnungskennung × Fachrichtung": 0.0,
+      "Rechnungskennung × Layout": 0.03791745027093027,
+      "Rechnungskennung × Fallprofil": null
+    },
+    "comparison": [
+      {
+        "Merkmal": "Dokumente",
+        "Anforderung": "600",
+        "Plan": "600",
+        "Ist": "600",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Augenheilkunde",
+        "Anforderung": "150",
+        "Plan": "150",
+        "Ist": "150",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Hals-Nasen-Ohrenheilkunde",
+        "Anforderung": "150",
+        "Plan": "150",
+        "Ist": "150",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Kardiologie",
+        "Anforderung": "150",
+        "Plan": "150",
+        "Ist": "150",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Pneumologie",
+        "Anforderung": "150",
+        "Plan": "150",
+        "Ist": "150",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "compact",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "100",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "ledger",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "100",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "letter",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "100",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "practice",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "100",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "statement",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "100",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "timeline",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "100",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Fachrichtungen",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "['Kardiologie', 'Pneumologie', 'Hals-Nasen-Ohrenheilkunde', 'Augenheilkunde']",
+        "Ist": "['Augenheilkunde', 'Hals-Nasen-Ohrenheilkunde', 'Kardiologie', 'Pneumologie']",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Layouts",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "['letter', 'practice', 'statement', 'compact', 'ledger', 'timeline']",
+        "Ist": "['compact', 'ledger', 'letter', 'practice', 'statement', 'timeline']",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Besuche",
+        "Anforderung": "[1, 5]",
+        "Plan": "5",
+        "Ist": "[1, 5]",
+        "Art": "Grenzen",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Alter",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "[18, 90]",
+        "Ist": "[18, 90]",
+        "Art": "Grenzen",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Leistungstag",
+        "Anforderung": "['2026-01-01', '2026-03-03']",
+        "Plan": "['2026-01-01', '2026-03-03']",
+        "Ist": "['2026-01-01', '2026-03-03']",
+        "Art": "Grenzen",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "GOÄ-Ziffern",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "50",
+        "Ist": "50",
+        "Art": "Mindestens",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Fallprofile",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "51",
+        "Ist": "51",
+        "Art": "Abdeckung",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Materialfälle",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "50 % der Augenheilkunde",
+        "Ist": "75",
+        "Art": "Ziel",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      }
+    ],
+    "seed": 42,
+    "layouts": {
+      "statement": 100,
+      "ledger": 100,
+      "practice": 100,
+      "compact": 100,
+      "letter": 100,
+      "timeline": 100
+    },
+    "areas": {
+      "Augenheilkunde": 150,
+      "Hals-Nasen-Ohrenheilkunde": 150,
+      "Pneumologie": 150,
+      "Kardiologie": 150
+    },
+    "manifest": "a7935795b21209a7a3cfded39debc62296a6f0098418b573883b52ad1ca395c0"
+  },
+  {
+    "n": 600,
+    "strategy": {
+      "version": "sampling-v2",
+      "strategy": "Realitätsnah",
+      "saturday": false,
+      "sunday": false,
+      "holidays": [],
+      "delay": [
+        0,
+        10
+      ],
+      "deadline": [
+        10,
+        30
+      ],
+      "issue": null,
+      "due": null,
+      "min_gap": 1,
+      "factors": [
+        "1.0",
+        "1.8",
+        "2.3"
+      ],
+      "weights": {},
+      "intervention_percent": 50,
+      "target": 0,
+      "layout_counts": {}
+    },
+    "requirements": {
+      "count": 600,
+      "quotas": {
+        "Kardiologie": 150,
+        "Pneumologie": 150,
+        "Hals-Nasen-Ohrenheilkunde": 150,
+        "Augenheilkunde": 150
+      },
+      "minimum": 1,
+      "maximum": 5,
+      "dates": [
+        "2026-01-01",
+        "2026-03-03"
+      ]
+    },
+    "checked": 600,
+    "errors": 0,
+    "eligible": {
+      "codes": [
+        "1",
+        "1200",
+        "1201",
+        "1202",
+        "1203",
+        "1204",
+        "1209",
+        "1216",
+        "1217",
+        "1225",
+        "1226",
+        "1227",
+        "1228",
+        "1229",
+        "1233",
+        "1234",
+        "1235",
+        "1236",
+        "1240",
+        "1241",
+        "1244",
+        "1303",
+        "1304",
+        "1306",
+        "1311",
+        "1400",
+        "1401",
+        "1407",
+        "1409",
+        "1412",
+        "1413",
+        "200",
+        "2007",
+        "34",
+        "440",
+        "444",
+        "491",
+        "5",
+        "6",
+        "602",
+        "603",
+        "605",
+        "606",
+        "607",
+        "608",
+        "610",
+        "650",
+        "651",
+        "652",
+        "653"
+      ],
+      "profiles": [
+        "diag_1200",
+        "diag_1201",
+        "diag_1202",
+        "diag_1203",
+        "diag_1203_serie",
+        "diag_1204",
+        "diag_1209",
+        "diag_1209_serie",
+        "diag_1216",
+        "diag_1217",
+        "diag_1225",
+        "diag_1226",
+        "diag_1226_serie",
+        "diag_1227",
+        "diag_1228",
+        "diag_1229",
+        "diag_1233",
+        "diag_1234",
+        "diag_1235",
+        "diag_1236",
+        "diag_1241",
+        "diag_1244",
+        "diag_1400",
+        "diag_1400_serie",
+        "diag_1401",
+        "diag_1407",
+        "diag_1407_serie",
+        "diag_1409",
+        "diag_1412",
+        "diag_1412_serie",
+        "diag_1413",
+        "diag_602",
+        "diag_602_serie",
+        "diag_603",
+        "diag_603_serie",
+        "diag_605",
+        "diag_605_serie",
+        "diag_606",
+        "diag_607",
+        "diag_608",
+        "diag_610",
+        "diag_650",
+        "diag_650_serie",
+        "diag_651",
+        "diag_651_serie",
+        "diag_652",
+        "diag_652_serie",
+        "diag_653",
+        "dermatochalasis_bds",
+        "entropium",
+        "ptosis_bds"
+      ]
+    },
+    "evidence": {
+      "profile": {
+        "passed": 600
+      },
+      "required_fields": {
+        "passed": 600
+      },
+      "chronology": {
+        "passed": 600
+      },
+      "invoice_amounts": {
+        "passed": 600
+      },
+      "goae_catalog_and_rules": {
+        "passed": 600
+      },
+      "official": {
+        "passed": 600
+      },
+      "metadata": {
+        "passed": 600
+      },
+      "hash": {
+        "passed": 600
+      },
+      "printed_fields": {
+        "passed": 600
+      },
+      "printed_lines": {
+        "passed": 600
+      },
+      "printed_total": {
+        "passed": 600
+      },
+      "files": {
+        "passed": 1
+      },
+      "manifest": {
+        "passed": 1
+      },
+      "archive": {
+        "passed": 1
+      }
+    },
+    "metrics": {
+      "Menge": {
+        "n": 2290,
+        "distinct": 2,
+        "mode": 1.0,
+        "share": 0.9563318777292577,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.25886471822126444,
+        "top5": 1.0,
+        "min": 1.0,
+        "q25": 1.0,
+        "median": 1.0,
+        "q75": 1.0,
+        "max": 2.0,
+        "sd": 0.20435561496589677,
+        "mean": 1.0436681222707425
+      },
+      "Faktor": {
+        "n": 2290,
+        "distinct": 4,
+        "mode": 1.0,
+        "share": 0.6838427947598253,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.5608992531332888,
+        "top5": 1.0,
+        "min": 1.0,
+        "q25": 1.0,
+        "median": 1.0,
+        "q75": 2.3,
+        "max": 3.5,
+        "sd": 0.596385809706421,
+        "mean": 1.395240174672489
+      },
+      "GOÄ": {
+        "n": 2290,
+        "distinct": 50,
+        "mode": "1",
+        "share": 0.15807860262008733,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 1,
+        "evenness": 0.877546438739836,
+        "top5": 0.35240174672489083
+      },
+      "Zeilenbetrag": {
+        "n": 2290,
+        "distinct": 40,
+        "mode": 14.75,
+        "share": 0.09213973799126637,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 1,
+        "evenness": 0.8881403360105925,
+        "top5": 0.36681222707423583,
+        "min": 1.17,
+        "q25": 6.03,
+        "median": 10.72,
+        "q75": 23.31,
+        "max": 452.9,
+        "sd": 50.84429773049626,
+        "mean": 24.127008733624454
+      },
+      "Leistungstag": {
+        "n": 2290,
+        "distinct": 44,
+        "mode": "2026-01-28",
+        "share": 0.031004366812227076,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.9941966246831486,
+        "top5": 0.1497816593886463
+      },
+      "Fachrichtung": {
+        "n": 600,
+        "distinct": 4,
+        "mode": "Kardiologie",
+        "share": 0.25,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 1.0,
+        "top5": 1.0
+      },
+      "Layout": {
+        "n": 600,
+        "distinct": 6,
+        "mode": "statement",
+        "share": 0.19333333333333333,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.9981896405481425,
+        "top5": 0.85
+      },
+      "Rechnungsdatum": {
+        "n": 600,
+        "distinct": 69,
+        "mode": "2026-02-27",
+        "share": 0.03833333333333333,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 10,
+        "evenness": 0.944286806592614,
+        "top5": 0.17
+      },
+      "Zahlungsziel": {
+        "n": 600,
+        "distinct": 81,
+        "mode": "2026-03-10",
+        "share": 0.03666666666666667,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 22,
+        "evenness": 0.9405942692988877,
+        "top5": 0.15666666666666668
+      },
+      "Alter": {
+        "n": 600,
+        "distinct": 73,
+        "mode": 35,
+        "share": 0.028333333333333332,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.9896166441550974,
+        "top5": 0.11666666666666667,
+        "min": 18,
+        "q25": 35.0,
+        "median": 53.0,
+        "q75": 71.0,
+        "max": 90,
+        "sd": 21.104908328527646,
+        "mean": 53.053333333333335
+      },
+      "Anlass": {
+        "n": 600,
+        "distinct": 49,
+        "mode": "Telemetrische Rhythmusbeobachtung",
+        "share": 0.06,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 4,
+        "evenness": 0.914789003101053,
+        "top5": 0.25
+      },
+      "Positionen": {
+        "n": 600,
+        "distinct": 9,
+        "mode": 3,
+        "share": 0.2733333333333333,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.8805439129301325,
+        "top5": 0.83,
+        "min": 1,
+        "q25": 2.0,
+        "median": 3.0,
+        "q75": 4.0,
+        "max": 10,
+        "sd": 2.3607319957071695,
+        "mean": 3.816666666666667
+      },
+      "Besuche": {
+        "n": 600,
+        "distinct": 5,
+        "mode": 2,
+        "share": 0.265,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.9721076776969938,
+        "top5": 1.0,
+        "min": 1,
+        "q25": 2.0,
+        "median": 3.0,
+        "q75": 4.0,
+        "max": 5,
+        "sd": 1.2622455739232714,
+        "mean": 2.7083333333333335
+      },
+      "Fallprofil": {
+        "n": 600,
+        "distinct": 49,
+        "mode": "diag_653",
+        "share": 0.06,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 4,
+        "evenness": 0.914789003101053,
+        "top5": 0.25
+      },
+      "Ablauf": {
+        "n": 600,
+        "distinct": 411,
+        "mode": "Augenheilkunde 1+6 / 1240 / 34 / 1304+440+444+491 / 2007",
+        "share": 0.013333333333333334,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 370,
+        "evenness": 0.9720186425045932,
+        "top5": 0.055
+      },
+      "Gesamtbetrag": {
+        "n": 600,
+        "distinct": 326,
+        "mode": 8.86,
+        "share": 0.016666666666666666,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 258,
+        "evenness": 0.9597411235830572,
+        "top5": 0.07,
+        "min": 1.17,
+        "q25": 19.27,
+        "median": 36.8,
+        "q75": 63.947500000000005,
+        "max": 708.6,
+        "sd": 161.71800654815777,
+        "mean": 94.7803
+      }
+    },
+    "extras": {
+      "Wochenendtermine": 0,
+      "Mehrere Behandlungstage": 476,
+      "Wiederholte Untersuchung": 176,
+      "Wiederholte Ziffer": 176,
+      "Material": 75,
+      "Begründung": 12,
+      "Beschreibung über 120 Zeichen": 295,
+      "Mindestens vier Positionen": 251
+    },
+    "duplicates": 32,
+    "core": 186,
+    "repeated": 521,
+    "correlations": {
+      "Fachrichtung × Layout": 0.0,
+      "Fachrichtung × Besuche": 0.20151752656914948,
+      "Fachrichtung × Komplex": 0.2734709564584778,
+      "Fachrichtung × Betragsklasse": null,
+      "Fachrichtung × Material": 0.6513611753805411,
+      "Layout × Anlass": null,
+      "Layout × Höchstfaktor": null,
+      "Layout × Wochentag": 0.06989772385615617,
+      "Nummernblock × Fachrichtung": 0.0,
+      "Nummernblock × Fallprofil": null,
+      "Patientenkennung × Fachrichtung": 0.0,
+      "Patientenkennung × Layout": 0.04967163580752199,
+      "Patientenkennung × Fallprofil": null,
+      "Rechnungskennung × Fachrichtung": 0.0,
+      "Rechnungskennung × Layout": 0.04967163580752199,
+      "Rechnungskennung × Fallprofil": null
+    },
+    "comparison": [
+      {
+        "Merkmal": "Dokumente",
+        "Anforderung": "600",
+        "Plan": "600",
+        "Ist": "600",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Augenheilkunde",
+        "Anforderung": "150",
+        "Plan": "150",
+        "Ist": "150",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Hals-Nasen-Ohrenheilkunde",
+        "Anforderung": "150",
+        "Plan": "150",
+        "Ist": "150",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Kardiologie",
+        "Anforderung": "150",
+        "Plan": "150",
+        "Ist": "150",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Pneumologie",
+        "Anforderung": "150",
+        "Plan": "150",
+        "Ist": "150",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "compact",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "95",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "ledger",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "90",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "letter",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "103",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "practice",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "98",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "statement",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "116",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "timeline",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "98",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Fachrichtungen",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "['Kardiologie', 'Pneumologie', 'Hals-Nasen-Ohrenheilkunde', 'Augenheilkunde']",
+        "Ist": "['Augenheilkunde', 'Hals-Nasen-Ohrenheilkunde', 'Kardiologie', 'Pneumologie']",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Layouts",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "['letter', 'practice', 'statement', 'compact', 'ledger', 'timeline']",
+        "Ist": "['compact', 'ledger', 'letter', 'practice', 'statement', 'timeline']",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Besuche",
+        "Anforderung": "[1, 5]",
+        "Plan": "5",
+        "Ist": "[1, 5]",
+        "Art": "Grenzen",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Alter",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "[18, 90]",
+        "Ist": "[18, 90]",
+        "Art": "Grenzen",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Leistungstag",
+        "Anforderung": "['2026-01-01', '2026-03-03']",
+        "Plan": "['2026-01-01', '2026-03-03']",
+        "Ist": "['2026-01-01', '2026-03-03']",
+        "Art": "Grenzen",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "GOÄ-Ziffern",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "50",
+        "Ist": "50",
+        "Art": "Mindestens",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Fallprofile",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "51",
+        "Ist": "49",
+        "Art": "Abdeckung",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Materialfälle",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "50 % der Augenheilkunde",
+        "Ist": "75",
+        "Art": "Ziel",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      }
+    ],
+    "seed": 42,
+    "layouts": {
+      "statement": 116,
+      "compact": 95,
+      "timeline": 98,
+      "practice": 98,
+      "ledger": 90,
+      "letter": 103
+    },
+    "areas": {
+      "Kardiologie": 150,
+      "Hals-Nasen-Ohrenheilkunde": 150,
+      "Augenheilkunde": 150,
+      "Pneumologie": 150
+    },
+    "manifest": "d3c810523fb05d09249c8182660f71d0c4c90dcdb0e93c316e71f377c795bb85"
+  },
+  {
+    "n": 600,
+    "strategy": {
+      "version": "sampling-v2",
+      "strategy": "Ausgewogen",
+      "saturday": false,
+      "sunday": false,
+      "holidays": [],
+      "delay": [
+        0,
+        10
+      ],
+      "deadline": [
+        10,
+        30
+      ],
+      "issue": null,
+      "due": null,
+      "min_gap": 1,
+      "factors": [
+        "1.0",
+        "1.8",
+        "2.3"
+      ],
+      "weights": {},
+      "intervention_percent": 50,
+      "target": 80,
+      "layout_counts": {}
+    },
+    "requirements": {
+      "count": 600,
+      "quotas": {
+        "Kardiologie": 150,
+        "Pneumologie": 150,
+        "Hals-Nasen-Ohrenheilkunde": 150,
+        "Augenheilkunde": 150
+      },
+      "minimum": 1,
+      "maximum": 5,
+      "dates": [
+        "2026-01-01",
+        "2026-03-03"
+      ]
+    },
+    "checked": 600,
+    "errors": 0,
+    "eligible": {
+      "codes": [
+        "1",
+        "1200",
+        "1201",
+        "1202",
+        "1203",
+        "1204",
+        "1209",
+        "1216",
+        "1217",
+        "1225",
+        "1226",
+        "1227",
+        "1228",
+        "1229",
+        "1233",
+        "1234",
+        "1235",
+        "1236",
+        "1240",
+        "1241",
+        "1244",
+        "1303",
+        "1304",
+        "1306",
+        "1311",
+        "1400",
+        "1401",
+        "1407",
+        "1409",
+        "1412",
+        "1413",
+        "200",
+        "2007",
+        "34",
+        "440",
+        "444",
+        "491",
+        "5",
+        "6",
+        "602",
+        "603",
+        "605",
+        "606",
+        "607",
+        "608",
+        "610",
+        "650",
+        "651",
+        "652",
+        "653"
+      ],
+      "profiles": [
+        "diag_1200",
+        "diag_1201",
+        "diag_1202",
+        "diag_1203",
+        "diag_1203_serie",
+        "diag_1204",
+        "diag_1209",
+        "diag_1209_serie",
+        "diag_1216",
+        "diag_1217",
+        "diag_1225",
+        "diag_1226",
+        "diag_1226_serie",
+        "diag_1227",
+        "diag_1228",
+        "diag_1229",
+        "diag_1233",
+        "diag_1234",
+        "diag_1235",
+        "diag_1236",
+        "diag_1241",
+        "diag_1244",
+        "diag_1400",
+        "diag_1400_serie",
+        "diag_1401",
+        "diag_1407",
+        "diag_1407_serie",
+        "diag_1409",
+        "diag_1412",
+        "diag_1412_serie",
+        "diag_1413",
+        "diag_602",
+        "diag_602_serie",
+        "diag_603",
+        "diag_603_serie",
+        "diag_605",
+        "diag_605_serie",
+        "diag_606",
+        "diag_607",
+        "diag_608",
+        "diag_610",
+        "diag_650",
+        "diag_650_serie",
+        "diag_651",
+        "diag_651_serie",
+        "diag_652",
+        "diag_652_serie",
+        "diag_653",
+        "dermatochalasis_bds",
+        "entropium",
+        "ptosis_bds"
+      ]
+    },
+    "evidence": {
+      "profile": {
+        "passed": 600
+      },
+      "required_fields": {
+        "passed": 600
+      },
+      "chronology": {
+        "passed": 600
+      },
+      "invoice_amounts": {
+        "passed": 600
+      },
+      "goae_catalog_and_rules": {
+        "passed": 600
+      },
+      "official": {
+        "passed": 600
+      },
+      "metadata": {
+        "passed": 600
+      },
+      "hash": {
+        "passed": 600
+      },
+      "printed_fields": {
+        "passed": 600
+      },
+      "printed_lines": {
+        "passed": 600
+      },
+      "printed_total": {
+        "passed": 600
+      },
+      "files": {
+        "passed": 1
+      },
+      "manifest": {
+        "passed": 1
+      },
+      "archive": {
+        "passed": 1
+      }
+    },
+    "metrics": {
+      "Menge": {
+        "n": 2833,
+        "distinct": 2,
+        "mode": 1.0,
+        "share": 0.9647017296152488,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.22030308589825498,
+        "top5": 1.0,
+        "min": 1.0,
+        "q25": 1.0,
+        "median": 1.0,
+        "q75": 1.0,
+        "max": 2.0,
+        "sd": 0.1845326596908963,
+        "mean": 1.035298270384751
+      },
+      "Faktor": {
+        "n": 2833,
+        "distinct": 4,
+        "mode": 1.0,
+        "share": 0.7500882456759619,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.4873305855696366,
+        "top5": 1.0,
+        "min": 1.0,
+        "q25": 1.0,
+        "median": 1.0,
+        "q75": 1.0,
+        "max": 3.5,
+        "sd": 0.5574038138198274,
+        "mean": 1.3147899752912107
+      },
+      "GOÄ": {
+        "n": 2833,
+        "distinct": 50,
+        "mode": "1",
+        "share": 0.12177903282739146,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.8974366693733488,
+        "top5": 0.3201553123896929
+      },
+      "Zeilenbetrag": {
+        "n": 2833,
+        "distinct": 40,
+        "mode": 14.75,
+        "share": 0.09283445111189552,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.8881392563754589,
+        "top5": 0.3660430638898694,
+        "min": 1.17,
+        "q25": 5.36,
+        "median": 10.72,
+        "q75": 22.09,
+        "max": 452.9,
+        "sd": 46.06624310654002,
+        "mean": 22.04604306388987
+      },
+      "Leistungstag": {
+        "n": 2833,
+        "distinct": 44,
+        "mode": "2026-01-28",
+        "share": 0.03635721849629368,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.9937618286938866,
+        "top5": 0.1570773032121426
+      },
+      "Fachrichtung": {
+        "n": 600,
+        "distinct": 4,
+        "mode": "Kardiologie",
+        "share": 0.25,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 1.0,
+        "top5": 1.0
+      },
+      "Layout": {
+        "n": 600,
+        "distinct": 6,
+        "mode": "statement",
+        "share": 0.16666666666666666,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 1.0,
+        "top5": 0.8333333333333334
+      },
+      "Rechnungsdatum": {
+        "n": 600,
+        "distinct": 63,
+        "mode": "2026-03-02",
+        "share": 0.051666666666666666,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 15,
+        "evenness": 0.9162005918853753,
+        "top5": 0.22
+      },
+      "Zahlungsziel": {
+        "n": 600,
+        "distinct": 75,
+        "mode": "2026-03-22",
+        "share": 0.04666666666666667,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 23,
+        "evenness": 0.9202566808531472,
+        "top5": 0.19
+      },
+      "Alter": {
+        "n": 600,
+        "distinct": 73,
+        "mode": 18,
+        "share": 0.023333333333333334,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.9847179995580054,
+        "top5": 0.115,
+        "min": 18,
+        "q25": 34.0,
+        "median": 53.0,
+        "q75": 73.0,
+        "max": 90,
+        "sd": 21.65094275596844,
+        "mean": 53.00333333333333
+      },
+      "Anlass": {
+        "n": 600,
+        "distinct": 51,
+        "mode": "Abklärung des pulmonalen Restvolumens",
+        "share": 0.06333333333333334,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 5,
+        "evenness": 0.9172998876198738,
+        "top5": 0.25666666666666665
+      },
+      "Positionen": {
+        "n": 600,
+        "distinct": 9,
+        "mode": 5,
+        "share": 0.25,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.8887725846032629,
+        "top5": 0.8433333333333334,
+        "min": 1,
+        "q25": 3.0,
+        "median": 5.0,
+        "q75": 6.0,
+        "max": 10,
+        "sd": 2.1073357323618107,
+        "mean": 4.721666666666667
+      },
+      "Besuche": {
+        "n": 600,
+        "distinct": 5,
+        "mode": 5,
+        "share": 0.3016666666666667,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 0,
+        "evenness": 0.9219499073037093,
+        "top5": 1.0,
+        "min": 1,
+        "q25": 3.0,
+        "median": 4.0,
+        "q75": 5.0,
+        "max": 5,
+        "sd": 1.1957970377767104,
+        "mean": 3.6416666666666666
+      },
+      "Fallprofil": {
+        "n": 600,
+        "distinct": 51,
+        "mode": "diag_607",
+        "share": 0.06333333333333334,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 5,
+        "evenness": 0.9172998876198738,
+        "top5": 0.25666666666666665
+      },
+      "Ablauf": {
+        "n": 600,
+        "distinct": 543,
+        "mode": "Augenheilkunde 1+6 / 1240 / 34 / 1304+440+444+491 / 2007",
+        "share": 0.013333333333333334,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 528,
+        "evenness": 0.9861365656433714,
+        "top5": 0.05
+      },
+      "Gesamtbetrag": {
+        "n": 600,
+        "distinct": 424,
+        "mode": 527.61,
+        "share": 0.013333333333333334,
+        "missing": 0.0,
+        "constant": false,
+        "rare": 394,
+        "evenness": 0.9750571409275065,
+        "top5": 0.058333333333333334,
+        "min": 2.91,
+        "q25": 32.47,
+        "median": 53.855000000000004,
+        "q75": 78.08999999999999,
+        "max": 708.6,
+        "sd": 157.67801742269927,
+        "mean": 106.78961666666666
+      }
+    },
+    "extras": {
+      "Wochenendtermine": 0,
+      "Mehrere Behandlungstage": 567,
+      "Wiederholte Untersuchung": 296,
+      "Wiederholte Ziffer": 296,
+      "Material": 75,
+      "Begründung": 12,
+      "Beschreibung über 120 Zeichen": 316,
+      "Mindestens vier Positionen": 425
+    },
+    "duplicates": 20,
+    "core": 274,
+    "repeated": 444,
+    "correlations": {
+      "Fachrichtung × Layout": 0.07884938776416084,
+      "Fachrichtung × Besuche": 0.08266176530714041,
+      "Fachrichtung × Komplex": 0.050652580708546835,
+      "Fachrichtung × Betragsklasse": null,
+      "Fachrichtung × Material": 0.6513611753805411,
+      "Layout × Anlass": null,
+      "Layout × Höchstfaktor": null,
+      "Layout × Wochentag": 0.0,
+      "Nummernblock × Fachrichtung": 0.03818658484654144,
+      "Nummernblock × Fallprofil": null,
+      "Patientenkennung × Fachrichtung": 0.0,
+      "Patientenkennung × Layout": 0.03791745027093027,
+      "Patientenkennung × Fallprofil": null,
+      "Rechnungskennung × Fachrichtung": 0.0,
+      "Rechnungskennung × Layout": 0.03791745027093027,
+      "Rechnungskennung × Fallprofil": null
+    },
+    "comparison": [
+      {
+        "Merkmal": "Dokumente",
+        "Anforderung": "600",
+        "Plan": "600",
+        "Ist": "600",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Augenheilkunde",
+        "Anforderung": "150",
+        "Plan": "150",
+        "Ist": "150",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Hals-Nasen-Ohrenheilkunde",
+        "Anforderung": "150",
+        "Plan": "150",
+        "Ist": "150",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Kardiologie",
+        "Anforderung": "150",
+        "Plan": "150",
+        "Ist": "150",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Pneumologie",
+        "Anforderung": "150",
+        "Plan": "150",
+        "Ist": "150",
+        "Art": "Exakt",
+        "Differenz": 0,
+        "Prozentpunkte": 0.0,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "compact",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "100",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "ledger",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "100",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "letter",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "100",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "practice",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "100",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "statement",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "100",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "timeline",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "Nicht angegeben",
+        "Ist": "100",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Fachrichtungen",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "['Kardiologie', 'Pneumologie', 'Hals-Nasen-Ohrenheilkunde', 'Augenheilkunde']",
+        "Ist": "['Augenheilkunde', 'Hals-Nasen-Ohrenheilkunde', 'Kardiologie', 'Pneumologie']",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Layouts",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "['letter', 'practice', 'statement', 'compact', 'ledger', 'timeline']",
+        "Ist": "['compact', 'ledger', 'letter', 'practice', 'statement', 'timeline']",
+        "Art": "Exakt",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Besuche",
+        "Anforderung": "[1, 5]",
+        "Plan": "5",
+        "Ist": "[1, 5]",
+        "Art": "Grenzen",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "Alter",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "[18, 90]",
+        "Ist": "[18, 90]",
+        "Art": "Grenzen",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Leistungstag",
+        "Anforderung": "['2026-01-01', '2026-03-03']",
+        "Plan": "['2026-01-01', '2026-03-03']",
+        "Ist": "['2026-01-01', '2026-03-03']",
+        "Art": "Grenzen",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Erfüllt"
+      },
+      {
+        "Merkmal": "GOÄ-Ziffern",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "50",
+        "Ist": "50",
+        "Art": "Mindestens",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Fallprofile",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "51",
+        "Ist": "51",
+        "Art": "Abdeckung",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      },
+      {
+        "Merkmal": "Materialfälle",
+        "Anforderung": "Nicht angegeben",
+        "Plan": "50 % der Augenheilkunde",
+        "Ist": "75",
+        "Art": "Ziel",
+        "Differenz": null,
+        "Prozentpunkte": null,
+        "Bewertung": "Nicht geprüft"
+      }
+    ],
+    "seed": 42,
+    "layouts": {
+      "statement": 100,
+      "ledger": 100,
+      "practice": 100,
+      "compact": 100,
+      "letter": 100,
+      "timeline": 100
+    },
+    "areas": {
+      "Kardiologie": 150,
+      "Hals-Nasen-Ohrenheilkunde": 150,
+      "Pneumologie": 150,
+      "Augenheilkunde": 150
+    },
+    "manifest": "c08f0aa10d9631a7fc8691493afef9cb9edc5c2016c2d390747e07e10fa62403"
+  }
+]

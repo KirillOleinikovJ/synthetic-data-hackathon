@@ -1,3 +1,5 @@
+**Frühere Oberfläche.** Für die aktuelle Version bitte die [Hochschuldemo](university-demo.md) verwenden.
+
 # Sechs Minuten für die Hochschuldemo
 
 **Vorbereitung.** Windows-Installation laut [README](../README.md) abschließen. Streamlit lokal starten und ein frisches Browserfenster öffnen. Regelbasiert, Digital und Gemischt sind die Voreinstellungen für Erzeugung, Bildqualität und Komplexität. Ein laufendes Sprachmodell ist entbehrlich. Bei wenig Zeit das [geprüfte Archiv](../examples/university/invoices.zip) bereithalten.

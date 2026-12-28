@@ -1,0 +1,151 @@
+{
+  "model": "qwen2.5:3b",
+  "provider": "Ollama",
+  "seed": 42,
+  "source": "Ausgewogen 600, Digital",
+  "scope": "invoice_number, gross_eur, ordered service_date/code/quantity/factor/line_total_eur",
+  "runs": {
+    "model": {
+      "attempted": 5,
+      "success": 1,
+      "failed": {
+        "Ungültige Ausgabe oder fehlender Text": 3,
+        "Modell nicht erreichbar oder Zeitlimit": 1
+      },
+      "seconds": 356.147,
+      "calls": 8,
+      "counts": {
+        "correct": 0,
+        "incorrect": 4,
+        "missing": 0,
+        "extra": 0
+      },
+      "code_precision": 1.0,
+      "code_recall": 1.0,
+      "code_f1": 1.0,
+      "exact_lines": 0.0,
+      "field_accuracy": {
+        "service_date": 0.0,
+        "code": 1.0,
+        "quantity": 1.0,
+        "factor": 0.0,
+        "line_total_eur": 1.0
+      },
+      "exact": 0.0,
+      "number": 1.0,
+      "total": 1.0,
+      "sets": 1.0,
+      "exact_documents": 0,
+      "ids": [
+        "RE-82F9B1ABFF-0091",
+        "RE-82F9B1ABFF-004C",
+        "RE-82F9B1ABFF-0155",
+        "RE-82F9B1ABFF-0232",
+        "RE-82F9B1ABFF-0008"
+      ],
+      "aligned": {
+        "train": 585,
+        "aligned": 4,
+        "results": [
+          {
+            "field": "quantity",
+            "mode": "1",
+            "baseline": 1.0,
+            "actual": 1.0,
+            "delta_pp": 0.0,
+            "macro": 1,
+            "rare": null,
+            "rare_n": 0,
+            "recall": {
+              "1": 1
+            }
+          },
+          {
+            "field": "factor",
+            "mode": "1.0",
+            "baseline": 1.0,
+            "actual": 0.0,
+            "delta_pp": -100.0,
+            "macro": 0,
+            "rare": null,
+            "rare_n": 0,
+            "recall": {
+              "1.0": 0
+            }
+          }
+        ]
+      }
+    },
+    "hybrid": {
+      "attempted": 5,
+      "success": 4,
+      "failed": {
+        "Ungültige Ausgabe oder fehlender Text": 1
+      },
+      "seconds": 17.063,
+      "calls": 4,
+      "counts": {
+        "correct": 13,
+        "incorrect": 1,
+        "missing": 0,
+        "extra": 0
+      },
+      "code_precision": 0.9285714285714286,
+      "code_recall": 0.9285714285714286,
+      "code_f1": 0.9285714285714286,
+      "exact_lines": 0.9285714285714286,
+      "field_accuracy": {
+        "service_date": 1.0,
+        "code": 0.9285714285714286,
+        "quantity": 1.0,
+        "factor": 1.0,
+        "line_total_eur": 1.0
+      },
+      "exact": 0.75,
+      "number": 1.0,
+      "total": 1.0,
+      "sets": 0.75,
+      "exact_documents": 3,
+      "ids": [
+        "RE-82F9B1ABFF-0091",
+        "RE-82F9B1ABFF-004C",
+        "RE-82F9B1ABFF-0155",
+        "RE-82F9B1ABFF-0232",
+        "RE-82F9B1ABFF-0008"
+      ],
+      "aligned": {
+        "train": 585,
+        "aligned": 14,
+        "results": [
+          {
+            "field": "quantity",
+            "mode": "1",
+            "baseline": 1.0,
+            "actual": 1.0,
+            "delta_pp": 0.0,
+            "macro": 1,
+            "rare": null,
+            "rare_n": 0,
+            "recall": {
+              "1": 1
+            }
+          },
+          {
+            "field": "factor",
+            "mode": "1.0",
+            "baseline": 0.9285714285714286,
+            "actual": 1.0,
+            "delta_pp": 7.14,
+            "macro": 1,
+            "rare": null,
+            "rare_n": 0,
+            "recall": {
+              "1.0": 1,
+              "1.8": 1
+            }
+          }
+        ]
+      }
+    }
+  }
+}

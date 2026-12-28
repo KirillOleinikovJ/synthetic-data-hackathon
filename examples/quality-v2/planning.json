@@ -1,0 +1,114 @@
+[
+  {
+    "request": "5 Rechnungen Kardiologie mit 1 Besuch",
+    "seed": 42,
+    "method": "Regelbasiert",
+    "model": null,
+    "calls": 0,
+    "tokens": null,
+    "cost": null,
+    "repairs": 0,
+    "valid": true,
+    "generated": true,
+    "fulfilled": true,
+    "render_s": 0.234,
+    "plan": {
+      "pools": [
+        {
+          "specialty": "Kardiologie",
+          "visits": [
+            {
+              "codes": [
+                "650",
+                "651",
+                "652",
+                "653"
+              ]
+            }
+          ],
+          "consultation": false
+        },
+        {
+          "specialty": "Kardiologie",
+          "visits": [
+            {
+              "codes": [
+                "650",
+                "651",
+                "652",
+                "653"
+              ]
+            }
+          ],
+          "consultation": true
+        }
+      ]
+    },
+    "planning_s": 0.011,
+    "issue_dates": 5,
+    "checked": 5,
+    "per_second": 21.37,
+    "eligible_codes": 5,
+    "strategy": "Ausgewogen",
+    "status": "Erzeugt",
+    "checks": {
+      "Mengen": true,
+      "Besuche": true
+    },
+    "scenarios": 4,
+    "combinations": 5,
+    "structures": 5,
+    "codes": 5,
+    "documents": 5,
+    "revision": null
+  },
+  {
+    "request": "5 Rechnungen Kardiologie mit 1 Besuch",
+    "seed": 42,
+    "method": "KI-gestützt",
+    "model": "qwen2.5:3b",
+    "calls": 1,
+    "tokens": 469,
+    "cost": null,
+    "repairs": 0,
+    "valid": true,
+    "generated": true,
+    "fulfilled": true,
+    "render_s": 0.102,
+    "plan": {
+      "pools": [
+        {
+          "specialty": "Kardiologie",
+          "visits": [
+            {
+              "codes": [
+                "650",
+                "651",
+                "652",
+                "653"
+              ]
+            }
+          ],
+          "consultation": false
+        }
+      ]
+    },
+    "planning_s": 13.87,
+    "issue_dates": 5,
+    "checked": 5,
+    "per_second": 49.02,
+    "eligible_codes": 4,
+    "strategy": "Ausgewogen",
+    "status": "Erzeugt",
+    "checks": {
+      "Mengen": true,
+      "Besuche": true
+    },
+    "scenarios": 4,
+    "combinations": 4,
+    "structures": 4,
+    "codes": 4,
+    "documents": 5,
+    "revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+  }
+]
