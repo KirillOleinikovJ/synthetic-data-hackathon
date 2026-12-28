@@ -125,7 +125,9 @@ def test_fixed_and_corrupt(config):
     assert any(x["Stufe"] == "Hinweis" and x["Feld"] == "Rechnungsdatum" for x in a["findings"])
     (folder / "manifest.jsonl").unlink()
     (folder / "invoices.zip").write_bytes(b"bad")
-    q = audit_batch(folder, r, config["catalog"])
+    progress = []
+    q = audit_batch(folder, r, config["catalog"], on_check=lambda done, total: progress.append((done, total)))
+    assert progress[-1] == (16, 16)
     assert q["evidence"]["manifest"]["failed"] == q["evidence"]["archive"]["failed"] == 1
 
 

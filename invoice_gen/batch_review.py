@@ -281,6 +281,8 @@ def audit_batch(folder, report, catalog, *, cancel=None, on_check=None):
     if any(r.get("indication") for r in rows):
         findings.append(dict(rule="S00",severity="Annahme",field="Anlass",message="Synthetischer Anlass ohne klinische Bestätigung.",resolution="Fachlich prüfen."))
     findings.extend(dict(rule="W01",severity="Hinweis",field="Abdeckung",message=w,resolution="Stichprobe prüfen.") for w in warnings)
+    if on_check:
+        on_check(len(rows),len(rows))
     return {"evidence":dict(evidence),"findings":findings,"checked": len(rows), "errors": errors, "warnings": warnings,
             "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
 
