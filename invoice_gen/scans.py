@@ -57,8 +57,22 @@ def degrade(blob,quality,seed):
     return data,meta
 
 
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def ocr_command():
+    modules = ROOT/"output/ocr/node_modules"
+    if (shutil.which("node") and (modules/"tesseract.js").is_dir()
+            and (modules/"@tesseract.js-data/deu/4.0.0/deu.traineddata.gz").is_file()):
+        return ["node", str(ROOT/"scripts/ocr.cjs")]
+    if shutil.which("tesseract"):
+        return ["tesseract","stdin","stdout","-l","deu"]
+    return None
+
+
 def ocr(blob):
-    if not shutil.which("tesseract"):
+    command=ocr_command()
+    if not command:
         raise ValueError("Bitte Tesseract mit deutschem Sprachpaket installieren.")
-    return "\n".join(subprocess.run(["tesseract","stdin","stdout","-l","deu"],input=image,
-                     capture_output=True,check=True,timeout=60).stdout.decode("utf-8") for image in raster(blob,220))
+    return "\n".join(subprocess.run(command,input=image,capture_output=True,check=True,
+                                     timeout=60).stdout.decode("utf-8") for image in raster(blob,220))

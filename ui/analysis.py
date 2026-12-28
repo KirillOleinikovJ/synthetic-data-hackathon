@@ -134,14 +134,14 @@ def analyse(root,catalog,quality_view=False):
     if report.get("request_mode")=="experimental":
         st.warning("Experimentelle Daten · Die Anwendbarkeit der GOÄ ist nicht bestätigt.")
     if valid==len(rows):
-        st.success("Alle technischen Prüfungen des letzten Prüflaufs bestanden.")
+        st.info("Letzte technische Prüfung ohne Befund. Wiederholungen unter Qualität & Evaluation → Datenqualität prüfen. Die medizinische Plausibilität und Extraktion wurden hier nicht bewertet.")
     elif errors:
         st.error("Der letzte Prüflauf enthält Fehler.")
     else:
         st.info("Keine vollständige Prüfung dokumentiert.")
     shapes={tuple(map(len,r["service_codes_by_visit"])) for r in rows if r.get("service_codes_by_visit")}
     duration=report.get("generation_seconds")
-    values=[("Rechnungen",len(rows)),("Gültige Rechnungen",valid),("Validierungsquote",f"{valid/len(rows):.1%}" if valid is not None else None),
+    values=[("Rechnungen",len(rows)),("Ohne technischen Befund",valid),("Technische Prüfung",f"{valid/len(rows):.1%}" if valid is not None else None),
             ("Validierungsfehler",len(errors) if quality else None),("GOÄ-Ziffern",len(cov["billed_codes"])),
             ("Rechnungsstrukturen",cov["unique_structures"]),("Besuchsstrukturen",len(shapes) if shapes else None),
             ("Fachrichtungen",len(cov["specialties"])),("Generierungsdauer",f"{duration:.1f} s" if duration is not None else None),

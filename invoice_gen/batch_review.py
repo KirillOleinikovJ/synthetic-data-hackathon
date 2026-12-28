@@ -92,6 +92,16 @@ def inspect_pair(record, pdf, label, catalog, seen_patients):
     reader = PdfReader(BytesIO(pdf))
     body = " ".join(page.extract_text() for page in reader.pages)
     if record.get("line_audit_version") == 1:
+        from invoice_gen.export_pdf import _t
+        normalized = " ".join(body.split())
+        for field, value in [
+            ("Anlass",invoice.diagnosis),
+            ("Patientenname",invoice.patient.full_name),
+            ("Geburtsdatum","geb. "+invoice.patient.birth_date.strftime("%d.%m.%Y")),
+            ("Zahlungsziel","Zahlungsfrist (Beispieldaten): "+invoice.payment_due_date.strftime("%d.%m.%Y")),
+        ]:
+            if " ".join(_t(value).split()) not in normalized:
+                errors.append(f"{field} im PDF weicht von der JSON-Referenz ab.")
         if printed_lines(reader, record["layout"]) != expected_lines(invoice, record["layout"]):
             errors.append("Gedruckte Positionen im PDF weichen von der JSON-Referenz ab (Datum, Ziffer, Menge, Faktor, Betrag oder Besuch).")
     total = f"{invoice.totals.gross_eur:.2f}".replace(".", ",") + " EUR"

@@ -1,0 +1,63 @@
+{
+  "n": 100,
+  "errors": {
+    "Original": 0,
+    "Summe": 100,
+    "Datum": 100,
+    "Ziffer": 100,
+    "Anlass": 100,
+    "Name": 100,
+    "Zahlungsziel": 100
+  },
+  "diversity": {
+    "ordered": 100,
+    "combinations": 99,
+    "core": 76,
+    "singletons": 60,
+    "repeated_documents": 40,
+    "extra_copies": 24,
+    "shapes": 10,
+    "common": [
+      {
+        "codes": "650",
+        "count": 5,
+        "examples": "RE-42386C91BB-0002, RE-42386C91BB-0003, RE-42386C91BB-0008"
+      },
+      {
+        "codes": "650 + 651 + 653",
+        "count": 4,
+        "examples": "RE-42386C91BB-0010, RE-42386C91BB-0012, RE-42386C91BB-0018"
+      },
+      {
+        "codes": "650 + 651 + 652 + 653",
+        "count": 3,
+        "examples": "RE-42386C91BB-0001, RE-42386C91BB-0007, RE-42386C91BB-000B"
+      },
+      {
+        "codes": "651 + 652 + 653",
+        "count": 3,
+        "examples": "RE-42386C91BB-0004, RE-42386C91BB-0006, RE-42386C91BB-0011"
+      },
+      {
+        "codes": "607",
+        "count": 3,
+        "examples": "RE-42386C91BB-001B, RE-42386C91BB-0021, RE-42386C91BB-0023"
+      },
+      {
+        "codes": "651 + 652",
+        "count": 2,
+        "examples": "RE-42386C91BB-000C, RE-42386C91BB-000D"
+      },
+      {
+        "codes": "650 + 652",
+        "count": 2,
+        "examples": "RE-42386C91BB-0016, RE-42386C91BB-0017"
+      },
+      {
+        "codes": "602 + 606 + 610",
+        "count": 2,
+        "examples": "RE-42386C91BB-001D, RE-42386C91BB-001F"
+      }
+    ]
+  }
+}

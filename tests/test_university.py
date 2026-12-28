@@ -123,7 +123,7 @@ def test_demo_and_research_tabs():
     a.selectbox[0].select("Offline-Beispiel").run()
     assert a.metric[0].value=="10 / 10" and not a.exception
     a.radio[0].set_value("Qwen2.5:3B · 5 PDF").run()
-    assert a.metric[0].value=="2 / 5" and not a.exception
+    assert a.metric[0].value=="1 / 5" and not a.exception
     a.get("segmented_control")[1].set_value("Experimente").run()
     assert not a.exception and not a.error
 

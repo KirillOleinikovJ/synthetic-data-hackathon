@@ -1,5 +1,7 @@
 # Gemessene Ergebnisse
 
+Ergänzung zur ursprünglichen Studie: [48 Profile, separate Kontrollauszüge, Fehlerproben und OCR](ROBUSTHEIT.md).
+
 ## Digitaler Text und Trainingsvielfalt
 
 [Messdaten](../examples/extraction-study/study-v2.json) aus dem unveränderten Archiv examples/extraction-study/dataset.zip. 600 digitale Rechnungen, TF-IDF und logistische Regression pro Ziffer, C = 8, ausgeglichene Klassengewichte. Die Katalogregel sucht eigenständige Zifferntokens im Text und benötigt kein Training. Die Testmengen sind fest. A verwendet eine Ziehung mit Startwert 143 über bekannte Layouts. B hält alle Leistungsübersichten zurück. Aus dem Training entfallen identische Dokumentkennungen, identische Texte und alle Ziffernkombinationen des Tests, unabhängig von der Reihenfolge, einschließlich der Wiederholungszahlen. Das ist eine technische Näherung für gleiche Fälle.

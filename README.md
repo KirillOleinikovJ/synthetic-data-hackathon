@@ -6,6 +6,8 @@ Das Studio erzeugt medizinische Rechnungen mit dem bestehenden GOÄ-Modul und we
 
 ## Hochschuldemo v2
 
+[Neue Belastungstests, OCR-Installation und Profilstudie](docs/ROBUSTHEIT.md). Unter **Qualität & Evaluation → Datenqualität** zeigt das Studio, wie viele Rechnungen dieselben Leistungen enthalten. **Experimente** vergleicht 9 und 48 Profile sowie separat gesetzte Kontrollauszüge.
+
 [Sechs Minuten mit genauen Klicks](docs/DEMO_GUIDE.md) · [Architektur](docs/ARCHITECTURE.md) · [Medizinische Abdeckung](docs/MEDICAL_COVERAGE.md) · [Messverfahren](docs/EVALUATION.md) · [Versuchsergebnisse](docs/EXPERIMENT_RESULTS.md) · [Grenzen](docs/LIMITATIONS.md)
 
 **Startseite → Beispiel ausprobieren → Generierungsplan erstellen → Datensatz generieren → Ergebnisse analysieren** erzeugt zehn synthetische Rechnungen. Unter **Qualität & Evaluation** stehen **Datenqualität**, **Modellbewertung** und **Experimente** bereit. Das [Offline-Beispiel](examples/university/) enthält PDF, JSON, Plan und gespeicherte Messwerte. Für exakt diesen Zeitraum die Datei `replay.json` unter **Erweiterte Einstellungen → Gespeicherten Generierungsplan laden** öffnen.
@@ -120,7 +122,7 @@ Für eine OpenAI-kompatible API `OPENAI_API_KEY`, `OPENAI_MODEL` und bei Bedarf 
 
 Unter `output/training-…` liegen PDF und JSON in `pairs/`, das Archiv `invoices.zip`, das Dateiverzeichnis `manifest.jsonl`, der Plan und der Bericht. Im Bereich **Validierung** lassen sich die Dateien erneut prüfen. Bei aktuellen Datensätzen prüft das Studio unter anderem die gedruckten Positionen, Beträge, Zuordnungen und Prüfsummen. Ein Strich steht für einen fehlenden Messwert. Warnungen zur Abdeckung getrennt von Dateifehlern beurteilen.
 
-Verschiedene PDF-Prüfsummen können allein durch andere Namen entstehen. Für strukturelle Vielfalt zählen Fachrichtung und geordnete Ziffernfolgen je Besuch. Die technische Prüfung umfasst den implementierten Ausschnitt der GOÄ. Sie belegt weder vollständige medizinische oder rechtliche Korrektheit noch eine Verbesserung eines trainierten Modells. Die experimentellen Fachrichtungen haben eingeschränkte Prüfungen. Die PDFs enthalten digitalen Text. Für Scans gibt es einen optionalen, noch nicht vollständig getesteten OCR-Adapter.
+Verschiedene PDF-Prüfsummen können allein durch andere Namen entstehen. Für strukturelle Vielfalt zählen Fachrichtung und geordnete Ziffernfolgen je Besuch. Die technische Prüfung umfasst den implementierten Ausschnitt der GOÄ. Sie belegt weder vollständige medizinische oder rechtliche Korrektheit noch eine Verbesserung eines trainierten Modells. Die experimentellen Fachrichtungen haben eingeschränkte Prüfungen. Die PDFs enthalten digitalen Text. Für Scans gibt es einen optionalen, mit 18 synthetischen Varianten getesteten OCR-Adapter.
 
 ## Modellbewertung
 
@@ -148,7 +150,7 @@ Für die lokale Planung Ollama wie oben starten und das Modell laden. Der Kurzve
 .\.venv\Scripts\python.exe -m invoice_gen.benchmark --model qwen2.5:3b --cases 1 2 3 4 5 6 7 8 9 10 11 12 --seeds 42
 ```
 
-Für Bildvarianten muss Poppler mit `pdftoppm` im Suchpfad stehen. Für den experimentellen OCR-Versuch zusätzlich Tesseract mit deutschem Sprachpaket installieren und per `tesseract --list-langs` prüfen. Unter **Modellbewertung → Automatische Auswertung** die Methode wählen. Nur **PDF-Text · Tabellenregeln** läuft ohne Modell. Die Auswertung speichert Teilergebnisse lokal. Sie kann bei gleicher Auswahl fortgesetzt werden.
+Für Bildvarianten muss Poppler mit `pdftoppm` im Suchpfad stehen. Für OCR die lokale Node-Variante aus [Robustheit](docs/ROBUSTHEIT.md) installieren oder Tesseract mit deutschem Sprachpaket verwenden. Unter **Modellbewertung → Automatische Auswertung** die Methode wählen. Nur **PDF-Text · Tabellenregeln** läuft ohne Modell. Die Auswertung speichert Teilergebnisse lokal. Sie kann bei gleicher Auswahl fortgesetzt werden.
 
 ## Tests und technische Dokumentation
 

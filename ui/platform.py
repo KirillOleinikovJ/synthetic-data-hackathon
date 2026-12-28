@@ -211,9 +211,15 @@ def workspace(root,catalog,quality=False,library=None):
             if task=="Bewertungen vergleichen":
                 return show_history(root)
             if task=="Offline-Beispiel":
-                example=st.radio("Gespeichertes Ergebnis",["Tabellenregeln · 10 PDF","Qwen2.5:3B · 5 PDF"],horizontal=True)
-                file="evaluation.json" if example.startswith("Tabellen") else "qwen-batch.json"
-                st.caption("Gespeichertes Ergebnis · digitale Beispielrechnungen, kein Live-Aufruf.")
+                saved={"Tabellenregeln · 10 PDF":"evaluation.json","Qwen2.5:3B · 5 PDF":"qwen-batch.json",
+                       "Qwen liest Ziffern · 10 PDF":"hybrid.json","Qwen wählt Spalte · 10 PDF":"columns.json","OCR + Qwen · 1 Scan":"ocr-qwen.json"}
+                example=st.radio("Gespeichertes Ergebnis",list(saved),horizontal=True)
+                file=saved[example]
+                st.caption("Gespeichertes Ergebnis · kein Live-Aufruf. Die Tabellenregeln kennen die Studio-Layouts.")
+                if file=="columns.json":
+                    st.caption("Die KI unterscheidet Ziffer und Menge anhand der Überschriften. Python liest die Werte. Nur für bekannte Studio-Tabellen.")
+                if file=="hybrid.json":
+                    st.caption("Qwen liest die Ziffernfolge. Die übrigen Werte kommen aus dem Tabellenparser. Die ersten fünf Dokumente entsprechen dem reinen Qwen-Test.")
                 return research.show_score(json.loads((research.DEMO/file).read_bytes()))
             return research.automatic(root)
     st.session_state.setdefault("workspace",MED)

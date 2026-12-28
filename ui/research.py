@@ -10,11 +10,14 @@ from uuid import uuid4
 
 import streamlit as st
 from invoice_gen import benchmark, batch_extract
+from invoice_gen.diversity import diversity, outcomes, sample_rows
+from invoice_gen.scans import ocr_command
 from invoice_gen.medical_v2 import coverage
 from invoice_gen.request_planner import installed_models
 from invoice_gen.training_plan import _ollama_training_planner
 from invoice_gen.llm_client import LLMUnavailable
 from invoice_gen.line_evaluation import FIELDS
+from ui import evidence
 from ui.labels import LAYOUTS, case_name, finding
 from ui.analysis import metrics,read_report
 
@@ -73,11 +76,34 @@ def quality(root,catalog,library):
     scenario=Counter(i.get("indication") or i["scenario"] for i in rows)
     cap=coverage(catalog,library)
     used=set(c["billed_codes"])
-    metrics([("Dokumente",n),("Validierungsquote",percent(valid)),("Unterschiedliche Szenarien",len(scenario)),
-             ("Verwendete GOÄ-Ziffern",len(used))])
-    st.caption("Anteil technisch gültiger Rechnungen an allen Dokumenten im letzten vollständigen Prüflauf. Ein Strich bedeutet fehlende Messwerte.")
+    detail=diversity(rows)
+    st.subheader("Wie verschieden sind die Rechnungen?")
+    metrics([("Dokumente",n),("Leistungssets",detail["core"] if detail else None),
+             ("Nur einmal enthalten",detail["singletons"] if detail else None),
+             ("Mit gleichem Set",detail["repeated_documents"] if detail else None)])
+    if detail:
+        st.write(f"**{detail['repeated_documents']} von {n}** Rechnungen teilen ihre Leistungen mit mindestens einer weiteren Rechnung. "
+                 f"Bei einer Rechnung pro Set blieben **{detail['core']}** übrig.")
+        st.caption("Ein Set zählt jede GOÄ-Ziffer einmal, ohne Beratung (1), Reihenfolge, Patientendaten oder Layout. Wiederholte Leistungen können für das Training trotzdem wertvoll sein.")
+        with st.expander("Welche Rechnungen ähneln sich?"):
+            st.dataframe([{"GOÄ-Ziffern":x["codes"],"Häufigkeit":x["count"],"Beispiele":x["examples"]}
+                          for x in detail["common"]],hide_index=True)
+            st.write(f"{detail['ordered']} Abläufe mit Fachrichtung und Reihenfolge → "
+                     f"{detail['combinations']} Kombinationen mit Wiederholungen → {detail['core']} Sets.")
+            st.caption(f"{detail['shapes']} verschiedene Folgen von Positionszahlen pro Termin. Keine Aussage über die klinische Gleichheit.")
+    else:
+        st.info("Keine vollständigen Besuchsdaten für den Vergleich verfügbar.")
+    st.subheader("Was wurde geprüft?")
+    metrics([("Ohne technischen Befund",f"{n-len(bad)} / {n}" if valid is not None else None),
+             ("Szenarien",len(scenario)),("GOÄ-Ziffern",len(used)),("Layouts",len(c["layouts"]))])
+    st.caption("Letzter gespeicherter Prüflauf · "+str(q.get("at","Zeitpunkt unbekannt"))+
+               ". Die Prüfung vergleicht Dateien und Abrechnungsregeln. Sie misst weder Modellgenauigkeit noch medizinische Plausibilität. Abgebrochene Läufe fehlen.")
+    if q.get("errors"):
+        st.error(f"{len(q['errors'])} Befunde im letzten Prüflauf. Details unter Prüfumfang und Vielfalt.")
+    st.caption("Für die Erkennungsleistung unter Modellbewertung eine Auswertung starten. Medizinische Freigabe ausstehend.")
     if r.get("request_mode")=="experimental":
         st.warning("Experimentelle Fachrichtungen · Anwendbarkeit der GOÄ ungeprüft.")
+    evidence.review(rows)
     amounts=Counter()
     for row in rows:
         if row.get("gross"):
@@ -102,6 +128,9 @@ def quality(root,catalog,library):
         "Kataloganteil":len(used&set(cap["checked"]))/len(cap["checked"]),
         "Abgelehnte Generierungsversuche":None,
         "Dokumente mit Zeilenprüfung":sum(i.get("line_audit_version")==1 for i in rows) if q.get("checked")==n else None}
+    if detail:
+        summary.update({"Verschiedene Leistungssets":detail["core"],"Rechnungen mit einmaligem Set":detail["singletons"],
+                        "Rechnungen mit geteiltem Set":detail["repeated_documents"],"Weitere Belege je Set gesamt":detail["extra_copies"]})
     with st.expander("Prüfumfang und Vielfalt"):
         st.table([{"Kennzahl":k,"Wert":str(v) if v is not None else "–"} for k,v in summary.items()])
         st.caption(f"Kataloganteil bezieht sich auf {len(cap['checked'])} Ziffern in Diagnose- und Eingriffsprofilen. Die amtliche Momentaufnahme enthält {cap['snapshot']} Einträge. {cap['priced']} Tarifwerte sind im lokalen Katalog hinterlegt.")
@@ -139,20 +168,30 @@ def models():
 
 def show_score(s):
     n=s["attempted"]
-    metrics([("Erfolgreiche Ausgaben",f"{s['success']} / {n}"),("Erfolgsquote",percent(s["success"]/n)),
-             ("Ungültige Ausgaben",percent(s["failed"].get("Ungültige Ausgabe oder fehlender Text",0)/n)),
-             ("Laufzeit",f"{s['seconds']:.1f} s")])
+    exact,wrong,failed=outcomes(s)
+    st.subheader("Wie viele Rechnungen wurden vollständig erkannt?")
+    metrics([("Vollständig richtig",f"{exact} / {n}"),("Mit Abweichung",wrong),
+             ("Nicht auswertbar",failed),("Laufzeit",f"{s['seconds']:.1f} s")])
+    st.write(f"**{percent(exact/n)}** aller Versuche stimmen bei Nummer, Summe und allen Leistungszeilen überein. "
+             f"{s['success']} von {n} Antworten waren auswertbar.")
+    if failed:
+        st.caption("Fehlgeschlagene Versuche bleiben im Nenner. Die Detailwerte darunter beziehen sich nur auf auswertbare Antworten.")
     for name,value in s["failed"].items():
         st.warning(f"{name} · {value}")
+    failed_ids=[{"Rechnung":a["id"],"Problem":a["failure"]} for a in s.get("attempts",[]) if a.get("failure")]
+    if failed_ids:
+        with st.expander("Nicht auswertbare Rechnungen"):
+            st.dataframe(failed_ids,hide_index=True)
     if not s["success"]:
         st.download_button("Fehlerbericht herunterladen",json.dumps(s,ensure_ascii=False),file_name="fehler.json")
         return
+    st.markdown(f"**Detailwerte für {s['success']} auswertbare Antworten**")
     metrics([(label,percent(s[k])) for k,label in [("code_precision","Präzision"),("code_recall","Trefferquote"),
          ("code_f1","Mikro-F1"),("sets","Ziffernmenge exakt"),("exact_lines","Positionen exakt"),("exact","Rechnung exakt"),
          ("number","Rechnungsnummer"),("total","Gesamtbetrag")]])
     st.caption("Qualitätswerte nur für auswertbare Antworten. Exakt bedeutet korrekte Nummer, Summe und alle Leistungszeilen. Auslagen werden nicht einzeln bewertet.")
     st.write(f"Fehlend · {s['counts']['missing']}   |   Zusätzlich · {s['counts']['extra']}   |   Abweichend · {s['counts']['incorrect']}")
-    item=st.selectbox("Rechnung im Vergleich",s["details"],format_func=lambda d:d["id"])
+    item=st.selectbox("Rechnung im Vergleich",sorted(s["details"],key=lambda d:d["correct"]),format_func=lambda d:d["id"]+(" · korrekt" if d["correct"] else " · Fehler"))
     labels=dict(zip(FIELDS,("Datum","Ziffer","Menge","Faktor","Betrag")))
     def pair(k,a,b):
         return {"Feld":k,"Referenz":str(a),"Modellantwort":str(b),"Abweichung":"✓" if a==b else "⚠"}
@@ -173,9 +212,9 @@ def number_value(value):
 
 def automatic(root):
     folder,report=select_folder(root,"extraction_folder")
-    methods=["PDF-Text · Tabellenregeln","PDF-Text · Ollama","OCR · Tesseract und Ollama"]
+    methods=["PDF-Text · Tabellenregeln","PDF-Text · Ollama","OCR · Tesseract und Ollama","PDF-Text · Tabellenregeln + Ollama"]
     method=st.selectbox("Extraktionsverfahren",methods)
-    if method==methods[2] and not (shutil.which("tesseract") and shutil.which("pdftoppm")):
+    if method==methods[2] and not (ocr_command() and shutil.which("pdftoppm")):
         st.warning("Für OCR bitte Tesseract mit deutschem Sprachpaket und Poppler installieren.")
         return
     model=None
@@ -188,8 +227,11 @@ def automatic(root):
     variant=report.get("quality_mode","Digital")!="Digital" and st.checkbox("Dokumentvarianten verwenden",True)
     options=sorted({min(report["count"],n) for n in (5,20,50,100,200)})
     count=st.selectbox("Anzahl der Dokumente",options)
-    rows=report["invoices"][:count]
-    key=hashlib.sha256(str((folder.name,method,model,count,variant)).encode()).hexdigest()[:16]
+    if method==methods[3]:
+        st.caption("Die KI wählt die Ziffernspalte anhand der Überschriften. Tabellenregeln lesen die Werte. Nur für digitale Studio-Layouts.")
+    st.caption("Feste Zufallsstichprobe ohne Zurücklegen · Startwert 42")
+    rows=sample_rows(report["invoices"],count)
+    key=hashlib.sha256(str(("sample42",folder.name,method,model,count,variant)).encode()).hexdigest()[:16]
     base=root/"extractions"/key
     state=st.session_state
     jobs=sorted(base.glob("lauf-*"),key=lambda p:p.stat().st_mtime_ns,reverse=True)
@@ -212,14 +254,14 @@ def automatic(root):
     if active and done<count:
         st.progress(done/count,text=f"Live-Auswertung · {done} von {count}")
         select=benchmark._ollama_training_planner(model)[0] if model else None
-        batch_extract.step(folder,rows[done],job/f"{done:04}.json",select,method==methods[2],variant)
+        batch_extract.step(folder,rows[done],job/f"{done:04}.json",select,method==methods[2],variant,hybrid=method==methods[3])
         st.rerun()
     if done:
         state.running=None
         st.caption("Live-Auswertung" if state.get("live")==job else "Gespeichertes Ergebnis")
         attempts=[json.loads(p.read_bytes()) for p in sorted(job.glob("*.json"))]
         result=batch_extract.score(folder,rows,attempts)
-        show_score(dict(result,method=method,model=model,dataset=folder.name))
+        show_score(dict(result,method=method,model=model,dataset=folder.name,attempts=attempts,seed=42))
 
 
 def comparison(rows):
@@ -246,6 +288,7 @@ def comparison(rows):
 
 
 def experiments(root):
+    evidence.experiments()
     with st.expander("Generierungsmethoden vergleichen"):
         preset=st.selectbox("Versuch",["Kurzvergleich · Kardiologie","Alle zwölf Aufgaben","Drei Durchläufe · Kurzvergleich"])
         available=models()
@@ -262,7 +305,7 @@ def experiments(root):
         if result or (DEMO/"benchmark.json").exists():
             st.caption("Live-Auswertung" if result else "Gespeichertes Ergebnis · Qwen2.5:3B")
             comparison(json.loads((result or DEMO/"benchmark.json").read_bytes()))
-    st.subheader("Einfluss der Trainingsdaten")
+    st.subheader("Frühere Studie mit 600 Rechnungen")
     st.caption("Gespeichertes Ergebnis · Klassifikation der Ziffern aus digitalem PDF-Text. Keine OCR oder vollständige Zeilenextraktion.")
     mode=st.radio("Test",["Bekannte Layouts","Unbekanntes Layout","Unabhängige Dokumente"],horizontal=True)
     if mode.startswith("Unabhängige"):

@@ -12,7 +12,7 @@ N bezeichnet die Anzahl der Rechnungen im ausgewählten Bericht. Die Validierung
 
 ## Automatische Extraktion
 
-Die ersten N Einträge des Manifests werden ausgewählt. Dadurch können Fachrichtungen ungleich vertreten sein. Ausgaben werden nach jedem Versuch unter output/extractions gesichert. Mit denselben Optionen fortsetzen. Ein Stopp wirkt zwischen Dokumenten. Lokale Modellaufrufe haben ein Zeitlimit von 120 Sekunden, bei ungültiger Struktur ist ein zweiter Versuch möglich.
+Die Live-Auswertung zieht N Belege ohne Zurücklegen mit Startwert 42. Ältere gespeicherte Läufe verwendeten die ersten N Einträge. Dadurch können Fachrichtungen ungleich vertreten sein. Ausgaben werden nach jedem Versuch unter output/extractions gesichert. Mit denselben Optionen fortsetzen. Ein Stopp wirkt zwischen Dokumenten. Lokale Modellaufrufe haben ein Zeitlimit von 120 Sekunden, bei ungültiger Struktur ist ein zweiter Versuch möglich.
 
 Erfolgsquote = auswertbare Antworten / versuchte Dokumente. Ungültige Ausgabe oder fehlender Text wird ebenfalls durch alle Versuche geteilt. Dienst- und Lesefehler separat beachten. Die übrigen Metriken beziehen sich ausschließlich auf auswertbare Antworten. Das ist eine bedingte Bewertung.
 

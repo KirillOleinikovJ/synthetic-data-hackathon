@@ -1,0 +1,55 @@
+{
+  "checked": 3000,
+  "errors": [],
+  "diversity": {
+    "ordered": 3000,
+    "combinations": 1968,
+    "core": 814,
+    "singletons": 542,
+    "repeated_documents": 2458,
+    "extra_copies": 2186,
+    "shapes": 10,
+    "common": [
+      {
+        "codes": "651 + 652 + 653",
+        "count": 102,
+        "examples": "RE-9DD251542A-0004, RE-9DD251542A-0006, RE-9DD251542A-0011"
+      },
+      {
+        "codes": "650 + 652 + 653",
+        "count": 101,
+        "examples": "RE-9DD251542A-001B, RE-9DD251542A-0034, RE-9DD251542A-0039"
+      },
+      {
+        "codes": "650 + 651 + 652",
+        "count": 99,
+        "examples": "RE-9DD251542A-000E, RE-9DD251542A-0022, RE-9DD251542A-0046"
+      },
+      {
+        "codes": "650 + 651 + 652 + 653",
+        "count": 92,
+        "examples": "RE-9DD251542A-0001, RE-9DD251542A-0007, RE-9DD251542A-000B"
+      },
+      {
+        "codes": "650 + 651 + 653",
+        "count": 89,
+        "examples": "RE-9DD251542A-0010, RE-9DD251542A-0012, RE-9DD251542A-0018"
+      },
+      {
+        "codes": "650 + 653",
+        "count": 45,
+        "examples": "RE-9DD251542A-001F, RE-9DD251542A-0025, RE-9DD251542A-0029"
+      },
+      {
+        "codes": "650 + 651",
+        "count": 43,
+        "examples": "RE-9DD251542A-000F, RE-9DD251542A-002A, RE-9DD251542A-002B"
+      },
+      {
+        "codes": "651 + 653",
+        "count": 39,
+        "examples": "RE-9DD251542A-0005, RE-9DD251542A-0032, RE-9DD251542A-0033"
+      }
+    ]
+  }
+}

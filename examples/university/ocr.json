@@ -1,0 +1,131 @@
+{
+  "engine": "node",
+  "results": [
+    {
+      "id": "RE-8F92D24208-0001",
+      "layout": "letter",
+      "level": "Leicht beeintr\u00e4chtigt",
+      "number": true,
+      "total": true
+    },
+    {
+      "id": "RE-8F92D24208-0002",
+      "layout": "compact",
+      "level": "Leicht beeintr\u00e4chtigt",
+      "number": true,
+      "total": true
+    },
+    {
+      "id": "RE-8F92D24208-0003",
+      "layout": "ledger",
+      "level": "Leicht beeintr\u00e4chtigt",
+      "number": true,
+      "total": true
+    },
+    {
+      "id": "RE-8F92D24208-0004",
+      "layout": "statement",
+      "level": "Leicht beeintr\u00e4chtigt",
+      "number": true,
+      "total": true
+    },
+    {
+      "id": "RE-8F92D24208-0005",
+      "layout": "timeline",
+      "level": "Leicht beeintr\u00e4chtigt",
+      "number": true,
+      "total": true
+    },
+    {
+      "id": "RE-8F92D24208-0006",
+      "layout": "practice",
+      "level": "Leicht beeintr\u00e4chtigt",
+      "number": true,
+      "total": true
+    },
+    {
+      "id": "RE-8F92D24208-0001",
+      "layout": "letter",
+      "level": "Scan",
+      "number": true,
+      "total": true
+    },
+    {
+      "id": "RE-8F92D24208-0002",
+      "layout": "compact",
+      "level": "Scan",
+      "number": true,
+      "total": true
+    },
+    {
+      "id": "RE-8F92D24208-0003",
+      "layout": "ledger",
+      "level": "Scan",
+      "number": true,
+      "total": true
+    },
+    {
+      "id": "RE-8F92D24208-0004",
+      "layout": "statement",
+      "level": "Scan",
+      "number": true,
+      "total": true
+    },
+    {
+      "id": "RE-8F92D24208-0005",
+      "layout": "timeline",
+      "level": "Scan",
+      "number": true,
+      "total": true
+    },
+    {
+      "id": "RE-8F92D24208-0006",
+      "layout": "practice",
+      "level": "Scan",
+      "number": true,
+      "total": true
+    },
+    {
+      "id": "RE-8F92D24208-0001",
+      "layout": "letter",
+      "level": "Stark beeintr\u00e4chtigt",
+      "number": false,
+      "total": true
+    },
+    {
+      "id": "RE-8F92D24208-0002",
+      "layout": "compact",
+      "level": "Stark beeintr\u00e4chtigt",
+      "number": true,
+      "total": true
+    },
+    {
+      "id": "RE-8F92D24208-0003",
+      "layout": "ledger",
+      "level": "Stark beeintr\u00e4chtigt",
+      "number": true,
+      "total": true
+    },
+    {
+      "id": "RE-8F92D24208-0004",
+      "layout": "statement",
+      "level": "Stark beeintr\u00e4chtigt",
+      "number": false,
+      "total": true
+    },
+    {
+      "id": "RE-8F92D24208-0005",
+      "layout": "timeline",
+      "level": "Stark beeintr\u00e4chtigt",
+      "number": true,
+      "total": false
+    },
+    {
+      "id": "RE-8F92D24208-0006",
+      "layout": "practice",
+      "level": "Stark beeintr\u00e4chtigt",
+      "number": false,
+      "total": true
+    }
+  ]
+}
