@@ -47,7 +47,11 @@ def _patient_greeting(invoice: Invoice) -> str:
 
 
 def _fit_lines(pdf: FPDF, width: float, text: str, line_h: float) -> list[str]:
-    lines = pdf.multi_cell(width, line_h, _t(text), align="L", dry_run=True, output="LINES")
+    value = _t(text)
+    parts = value.split("\n")
+    if all(pdf.get_string_width(p) <= width-2*pdf.c_margin for p in parts):
+        return parts
+    lines = pdf.multi_cell(width, line_h, value, align="L", dry_run=True, output="LINES")
     return lines or [""]
 
 
@@ -82,7 +86,9 @@ def _paint_row(
         else:
             pdf.rect(x, y0, width, height)
         pdf.set_xy(x + 0.4, y0 + 0.3)
-        pdf.multi_cell(width - 1, line_h, "\n".join(lines), align="L")
+        for i,line in enumerate(lines):
+            pdf.set_xy(x+0.4,y0+0.3+i*line_h)
+            pdf.cell(width-1,line_h,line,align="L")
         x += width
     pdf.set_xy(x0, y0 + height)
 
@@ -103,6 +109,11 @@ def write_invoice_pdf(
     """Render a German-style GOÄ invoice PDF from the same Invoice model as JSON."""
     out = Path(path)
     out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_bytes(render_pdf(invoice, reproducible=reproducible, layout=layout))
+    return out
+
+
+def render_pdf(invoice, *, reproducible=False, layout=None):
 
     if layout is not None and layout not in ALL_LAYOUTS:
         raise ValueError(f"Unknown training layout: {layout}")
@@ -299,8 +310,7 @@ def write_invoice_pdf(
         pdf.set_font("Helvetica", "I", 8)
         pdf.multi_cell(0, 4, _t(invoice.notes))
 
-    pdf.output(str(out))
-    return out
+    return bytes(pdf.output())
 
 
 def _training_heading(pdf: FPDF, invoice: Invoice, layout: str) -> None:

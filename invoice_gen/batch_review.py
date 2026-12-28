@@ -3,6 +3,7 @@ import hashlib
 import json
 import re
 from collections import Counter, defaultdict
+from itertools import zip_longest
 from datetime import datetime, timezone
 from io import BytesIO
 from pathlib import Path
@@ -29,7 +30,7 @@ for variant in ("compact","ledger","timeline"):
     _HEADERS[variant]=("Datum","Ziffer","Menge","Faktor","Betrag")
 
 
-def printed_lines(reader, layout):
+def printed_lines(reader, layout, page_text=None):
     headers = _HEADERS[layout]
     result = []
     columns = {}
@@ -39,7 +40,9 @@ def printed_lines(reader, layout):
         def capture(text, cm, tm, font, size):
             if text.strip():
                 cells.append((round(tm[4]), round(tm[5]), text.strip()))
-        page.extract_text(visitor_text=capture)
+        text = page.extract_text(visitor_text=capture)
+        if page_text is not None:
+            page_text.append(text)
         for _,header_y,t in cells:
             if t == headers[1]:
                 candidate = {value:x for x,y,value in cells if y == header_y and value in headers}
@@ -67,9 +70,13 @@ def expected_lines(invoice, layout):
              line.encounter_id) for line in invoice.line_items]
 
 
-def inspect_pair(record, pdf, label, catalog, seen_patients):
-    invoice = Invoice.model_validate_json(label)
-    errors = validate_invoice(invoice, catalog, raise_on_error=False) + check_official_positions(invoice)
+def inspect_pair(record, pdf, label, catalog, seen_patients, *, invoice=None, checks=None):
+    invoice = invoice or Invoice.model_validate_json(label)
+    checks = {} if checks is None else checks
+    errors = validate_invoice(invoice, catalog, raise_on_error=False,check_results=checks)
+    checks["official"]=check_official_positions(invoice)
+    errors = errors + checks["official"]
+    base=len(errors)
     ident = record["invoice_number"]
     if invoice.invoice_number != ident or invoice.patient_number != invoice.patient.patient_number:
         errors.append("Die Kennungen der Referenzdaten stimmen nicht überein.")
@@ -86,11 +93,20 @@ def inspect_pair(record, pdf, label, catalog, seen_patients):
         errors.append("Die Besuchsfolge weicht vom Dateiverzeichnis ab.")
     if record["line_count"] != len(invoice.line_items) or record["specialty"] != invoice.provider.specialty or record.get("scenario",invoice.scenario_id) != invoice.scenario_id:
         errors.append("Die Rechnungsdaten weichen von der Referenz ab.")
+    checks["metadata"]=errors[base:]
+    base=len(errors)
     for kind, blob in (("pdf",pdf),("json",label)):
         if record["sha256"][kind] != hashlib.sha256(blob).hexdigest():
             errors.append(f"{kind}: abweichende Prüfsumme.")
+    checks["hash"]=errors[base:]
+    base=len(errors)
     reader = PdfReader(BytesIO(pdf))
-    body = " ".join(page.extract_text() for page in reader.pages)
+    texts=[]
+    if record.get("line_audit_version")==1:
+        lines=printed_lines(reader,record["layout"],texts)
+    else:
+        texts=[page.extract_text() for page in reader.pages]
+    body=" ".join(texts)
     if record.get("line_audit_version") == 1:
         from invoice_gen.export_pdf import _t
         normalized = " ".join(body.split())
@@ -102,15 +118,20 @@ def inspect_pair(record, pdf, label, catalog, seen_patients):
         ]:
             if " ".join(_t(value).split()) not in normalized:
                 errors.append(f"{field} im PDF weicht von der JSON-Referenz ab.")
-        if printed_lines(reader, record["layout"]) != expected_lines(invoice, record["layout"]):
+        checks["printed_fields"]=errors[base:]
+        base=len(errors)
+        if lines != expected_lines(invoice, record["layout"]):
             errors.append("Gedruckte Positionen im PDF weichen von der JSON-Referenz ab (Datum, Ziffer, Menge, Faktor, Betrag oder Besuch).")
+        checks["printed_lines"]=errors[base:]
+    base=len(errors)
     total = f"{invoice.totals.gross_eur:.2f}".replace(".", ",") + " EUR"
     if ident not in body or "Rechnungsbetrag gesamt: " + total not in body:
         errors.append("Rechnungsnummer oder Gesamtbetrag weicht von der JSON-Referenz ab.")
+    checks["printed_total"]=errors[base:]
     return errors
 
 
-def audit_batch(folder, report, catalog):
+def audit_batch(folder, report, catalog, *, cancel=None, on_check=None):
     errors, warnings = [], []
     if report.get("request_mode") == "experimental":
         from invoice_gen.request_planner import experimental_catalog
@@ -134,7 +155,13 @@ def audit_batch(folder, report, catalog):
                    or not {"layout","specialty","line_count"} <= row.keys() for row in rows)):
         return {"checked":0, "errors":[{"invoice":"—", "issue":"Ungültiger Aufbau des Datensatzberichts."}],
                 "warnings":[], "at":datetime.now(timezone.utc).isoformat(timespec="seconds")}
-    for row in rows:
+    evidence=defaultdict(Counter)
+    for idx,row in enumerate(rows):
+        if cancel and cancel():
+            raise ValueError("Erstellung abgebrochen.")
+        if on_check and idx%25==0:
+            on_check(idx,len(rows))
+        checks={}
         ident = row["invoice_number"]
         try:
             if ident in ids or Path(ident).name != ident:
@@ -143,24 +170,33 @@ def audit_batch(folder, report, catalog):
             if row["files"] != {k: ident+"."+k for k in ("pdf","json")}:
                 raise ValueError("Dateinamen passen nicht zur Rechnungsnummer.")
             pair = folder / "pairs"
+            raw=(pair/row["files"]["json"]).read_bytes()
+            invoice=Invoice.model_validate_json(raw)
             if row.get("age_range"):
                 from .medical_v2 import findings as review
-                invoice=Invoice.model_validate_json((pair/row["files"]["json"]).read_bytes())
-                for finding in review(invoice,row):
+                checks["profile"]=review(invoice,row)
+                for finding in checks["profile"]:
                     findings.append(dict(invoice=ident,**finding))
                     errors.append({"invoice":ident,"issue":finding["message"]})
             for issue in inspect_pair(row, (pair/row["files"]["pdf"]).read_bytes(),
-                                      (pair/row["files"]["json"]).read_bytes(), catalog, patients):
+                                      raw, catalog, patients, invoice=invoice,checks=checks):
                 errors.append({"invoice": ident, "issue": issue})
-        except (ValueError, KeyError, OSError, PdfReadError) as exc:
+        except (ValueError, KeyError, OSError, PdfReadError, TypeError, IndexError) as exc:
             errors.append({"invoice": ident, "issue": str(exc)})
+        for name,issues in checks.items():
+            evidence[name]["failed" if issues else "passed"]+=1
+    file_start=len(errors)
     expected = {name for row in rows for name in row["files"].values()}
     if report.get("count") != len(rows) or expected != {p.name for p in (folder/"pairs").glob("*")}:
         errors.append({"invoice": "—", "issue": "Dateibestand oder Rechnungsanzahl weicht vom Bericht ab."})
+    evidence["files"]["failed" if len(errors)>file_start else "passed"]=1
     try:
         with (folder/"manifest.jsonl").open(encoding="utf-8") as manifest:
-            if [json.loads(line) for line in manifest] != rows:
+            matches=all(json.loads(line)==row for line,row in zip_longest(manifest,rows,fillvalue="null"))
+            evidence["manifest"]["passed" if matches else "failed"]=1
+            if not matches:
                 errors.append({"invoice":"—", "issue":"Das Dateiverzeichnis weicht vom Bericht ab."})
+        zip_start=len(errors)
         with ZipFile(folder/"invoices.zip") as archive:
             names = archive.namelist()
             if len(names) != len(expected) or set(names) != expected:
@@ -170,6 +206,7 @@ def audit_batch(folder, report, catalog):
                     for kind,name in row["files"].items():
                         if hashlib.sha256(archive.read(name)).hexdigest() != row["sha256"][kind]:
                             errors.append({"invoice":row["invoice_number"], "issue":f"ZIP: Datei verändert · {name}"})
+        evidence["archive"]["failed" if len(errors)>zip_start else "passed"]=1
     except (OSError, ValueError, BadZipFile, KeyError) as exc:
         errors.append({"invoice":"—", "issue":str(exc)})
     if any(row.get("line_audit_version") != 1 for row in rows):
@@ -236,7 +273,7 @@ def audit_batch(folder, report, catalog):
     if any(r.get("indication") for r in rows):
         findings.append(dict(rule="S00",severity="Annahme",field="Anlass",message="Synthetischer Anlass ohne klinische Bestätigung.",resolution="Fachlich prüfen."))
     findings.extend(dict(rule="W01",severity="Hinweis",field="Abdeckung",message=w,resolution="Stichprobe prüfen.") for w in warnings)
-    return {"findings":findings,"checked": len(rows), "errors": errors, "warnings": warnings,
+    return {"evidence":dict(evidence),"findings":findings,"checked": len(rows), "errors": errors, "warnings": warnings,
             "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
 
 

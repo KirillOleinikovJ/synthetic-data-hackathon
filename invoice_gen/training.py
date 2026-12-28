@@ -23,8 +23,8 @@ from faker import Faker
 
 from invoice_gen.assemble import assemble_invoice
 from invoice_gen.catalog import ServiceCatalog
-from invoice_gen.export_json import write_invoice_json
-from invoice_gen.export_pdf import ALL_LAYOUTS, TRAINING_LAYOUTS, write_invoice_pdf
+from invoice_gen.render_jobs import render_ordered
+from invoice_gen.export_pdf import ALL_LAYOUTS, TRAINING_LAYOUTS
 from invoice_gen.models import Invoice
 from invoice_gen.medical_v2 import checked_offerings, match, scenarios as indication_library
 from invoice_gen.official_schedule import check_official_positions, official_schedule
@@ -159,7 +159,7 @@ def run_training_dataset(
     specialties: list[str] | None = None, max_visits: int = 5, age_min: int = 18, age_max: int = 90,
     request: str = "", select=None, model_name: str | None = None, plan: TrainingPlan | CaseSelection | Recipe | None = None,
     progress=None, balance_specialties=False, complex_visits=False, case_ids=None, document_layouts=None,
-    quotas=None, planning_stats=None, preview_limit=0, quality_mode="Digital",
+    quotas=None, planning_stats=None, preview_limit=0, quality_mode="Digital", workers=1, cancel=None, on_check=None,
 ) -> dict:
     from .scans import degrade
     samples = []
@@ -264,58 +264,70 @@ def run_training_dataset(
         ).open("w", encoding="utf-8", newline="\n") as manifest:
             eligible_index = 0
             complex_count = 0
-            for index, (specialty, consultation, codes, case_id) in enumerate(stream):
-                position = index % len(layouts)
-                if position == 0:
-                    layout_rng.shuffle(layouts)
-                layout = layouts[position]
-                profile = profiles.get(case_id, {})
-                use_pathway = profile.get('surgery', False)
-                if complex_visits and specialty == catalog.specialty:
-                    use_pathway = eligible_index % 2 == 0
-                    eligible_index += 1
-                indication=None
-                if use_pathway:
-                    pathway = library.by_id(case_id) if case_id else pathways[complex_count % len(pathways)]
-                    case = rule_based_plan(pathway, invoice_rng, variation=case_counts[case_id] if case_id else complex_count // len(pathways))
-                    case = case.model_copy(update={"materials": list(dict.fromkeys(case.materials))})
-                    if len({event.day_offset for event in case.events}) > max_visits:
-                        raise ValueError("Increase maximum visits to fit the selected surgical pathway.")
-                    invoice = assemble_invoice(case, pathway, catalog, period_start=period_start,
-                        period_end=period_end, age_min=age_min, age_max=age_max,
-                        seed=invoice_rng.getrandbits(64), stable_ids=True, mode="training", fake=fake)
-                    if errors := check_official_positions(invoice):
-                        raise ValidationError(errors)
-                    complex_count += 1
-                else:
-                    scenario = scenarios[specialty]
-                    if case_id:
-                        scenario = replace(scenario, id=case_id, label=profile['label'])
-                    if specialty in {v["specialty"] for v in indication_library().values()}:
-                        indication=match(specialty,codes)
-                        scenario=replace(scenario,id=case_id or indication["id"],label=indication["label"])
-                    invoice = _compose(scenario, codes, consultation, period_start, period_end,
-                                       invoice_rng, catalog, age_min, age_max, fake, profile.get('days'), profile.get('visits'))
-                if dynamic and plan.mode=="experimental":
-                    invoice = invoice.model_copy(update={"notes":"EXPERIMENTELL: synthetischer Testbeleg. GOAE-Anwendbarkeit ungeprueft.",
-                                                        "billing_rule":"Experimentelle GOAE-Testdaten (ungeprueft)"})
-                case_counts[invoice.scenario_id] += 1
-                visits = {}
-                for line in invoice.line_items:
-                    visits.setdefault((line.service_date, line.encounter_id), []).append(line.code)
-                grouped_codes = tuple(tuple(items) for items in visits.values())
-                visit_count = len(visits)
-                consultation = any("1" in items for items in grouped_codes)
-                patient_number = f"P-{namespace}-{index + 1:04X}"
-                invoice = invoice.model_copy(update={
-                    "invoice_number": f"RE-{namespace}-{index + 1:04X}",
-                    "patient_number": patient_number,
-                    "patient": invoice.patient.model_copy(update={"patient_number": patient_number}),
-                })
+            timing=Counter()
+            def documents():
+                nonlocal eligible_index,complex_count
+                for index, (specialty, consultation, codes, case_id) in enumerate(stream):
+                    position = index % len(layouts)
+                    if position == 0:
+                        layout_rng.shuffle(layouts)
+                    layout = layouts[position]
+                    profile = profiles.get(case_id, {})
+                    use_pathway = profile.get('surgery', False)
+                    if complex_visits and specialty == catalog.specialty:
+                        use_pathway = eligible_index % 2 == 0
+                        eligible_index += 1
+                    indication=None
+                    if use_pathway:
+                        pathway = library.by_id(case_id) if case_id else pathways[complex_count % len(pathways)]
+                        case = rule_based_plan(pathway, invoice_rng, variation=case_counts[case_id] if case_id else complex_count // len(pathways))
+                        case = case.model_copy(update={"materials": list(dict.fromkeys(case.materials))})
+                        if len({event.day_offset for event in case.events}) > max_visits:
+                            raise ValueError("Increase maximum visits to fit the selected surgical pathway.")
+                        invoice = assemble_invoice(case, pathway, catalog, period_start=period_start,
+                            period_end=period_end, age_min=age_min, age_max=age_max,
+                            seed=invoice_rng.getrandbits(64), stable_ids=True, mode="training", fake=fake)
+                        if errors := check_official_positions(invoice):
+                            raise ValidationError(errors)
+                        complex_count += 1
+                    else:
+                        scenario = scenarios[specialty]
+                        if case_id:
+                            scenario = replace(scenario, id=case_id, label=profile['label'])
+                        if specialty in {v["specialty"] for v in indication_library().values()}:
+                            indication=match(specialty,codes)
+                            scenario=replace(scenario,id=case_id or indication["id"],label=indication["label"])
+                        invoice = _compose(scenario, codes, consultation, period_start, period_end,
+                                           invoice_rng, catalog, age_min, age_max, fake, profile.get('days'), profile.get('visits'))
+                    if dynamic and plan.mode=="experimental":
+                        invoice = invoice.model_copy(update={"notes":"EXPERIMENTELL: synthetischer Testbeleg. GOAE-Anwendbarkeit ungeprueft.",
+                                                            "billing_rule":"Experimentelle GOAE-Testdaten (ungeprueft)"})
+                    case_counts[invoice.scenario_id] += 1
+                    visits = {}
+                    for line in invoice.line_items:
+                        visits.setdefault((line.service_date, line.encounter_id), []).append(line.code)
+                    grouped_codes = tuple(tuple(items) for items in visits.values())
+                    visit_count = len(visits)
+                    consultation = any("1" in items for items in grouped_codes)
+                    patient_number = f"P-{namespace}-{index + 1:04X}"
+                    invoice = invoice.model_copy(update={
+                        "invoice_number": f"RE-{namespace}-{index + 1:04X}",
+                        "patient_number": patient_number,
+                        "patient": invoice.patient.model_copy(update={"patient_number": patient_number}),
+                    })
+                    yield (index,invoice,layout,specialty,consultation,codes,indication,use_pathway,visits,grouped_codes,visit_count)
+            prepared=perf_counter()
+            planning=prepared-started
+            jobs=render_ordered(documents(),1 if preview_limit else workers,cancel)
+            for item,rendered,active_workers in jobs:
+                index,invoice,layout,specialty,consultation,codes,indication,use_pathway,visits,grouped_codes,visit_count=item
+                pdf_bytes,json_bytes,pdf_s,json_s=rendered
+                timing["pdf_worker_s"]+=pdf_s
+                timing["json_worker_s"]+=json_s
+                writing=perf_counter()
                 filenames = {kind: f"{invoice.invoice_number}.{kind}" for kind in ("pdf", "json")}
-                pdf_path = write_invoice_pdf(invoice, pairs / filenames["pdf"], reproducible=True, layout=layout)
-                json_path = write_invoice_json(invoice, pairs / filenames["json"])
-                pdf_bytes, json_bytes = pdf_path.read_bytes(), json_path.read_bytes()
+                (pairs/filenames["pdf"]).write_bytes(pdf_bytes)
+                (pairs/filenames["json"]).write_bytes(json_bytes)
                 if (not pdf_bytes.startswith(b"%PDF-") or not pdf_bytes.rstrip().endswith(b"%%EOF")
                         or Invoice.model_validate_json(json_bytes) != invoice):
                     raise ValueError(f"Training export failed verification for {invoice.invoice_number}.")
@@ -358,6 +370,7 @@ def run_training_dataset(
                 structure_counts[specialty, grouped_codes] += 1
                 composition_counts[specialty, tuple(sorted(line.code for line in invoice.line_items))] += 1
                 table_counts[layout, visit_count, consultation] += 1
+                timing["write_s"]+=perf_counter()-writing
                 if progress and ((index + 1) % 25 == 0 or index + 1 == count):
                     progress(index + 1, count)
         missing = []
@@ -437,11 +450,17 @@ def run_training_dataset(
             report["studio_settings"] = dict(quality_mode=quality_mode,quotas=quotas,layouts=document_layouts,ages=[age_min,age_max],
                                             start=period_start.isoformat(),end=period_end.isoformat(),seed=seed,
                                             max_visits=max_visits)
-        quality = audit_batch(staged, report, catalog)
+        verifying=perf_counter()
+        quality = audit_batch(staged, report, catalog,cancel=cancel,on_check=on_check)
+        timing.update(dict(workers=active_workers,prepare_s=planning,validation_s=perf_counter()-verifying,
+                           generation_s=verifying-prepared-timing["write_s"],archive_bytes=(staged/"invoices.zip").stat().st_size))
+        report["timing"]=dict(timing)
         if quality["errors"]:
             raise ValueError(str(quality["errors"][:3]))
         report["quality"] = quality
         report["generation_seconds"] = round(perf_counter()-started,3)
         (staged / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+        if cancel and cancel():
+            raise ValueError("Erstellung abgebrochen.")
         staged.rename(run_dir)
     return {**report, "run_dir": str(run_dir)}
