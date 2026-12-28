@@ -30,7 +30,7 @@ def main():
     c=load_catalog(Path("data/service_catalog.json"))
     lib=load_scenarios(Path("data/demo_scenarios.json"))
     start=time.perf_counter()
-    report=run_training_dataset(count=args.count,workers=args.workers,seed=42,period_start=date(2025,1,1),period_end=date(2025,2,1),
+    report=run_training_dataset(count=args.count,sampling="legacy",workers=args.workers,seed=42,period_start=date(2025,1,1),period_end=date(2025,2,1),
         catalog=c,library=lib,output_root=Path("output"),document_layouts=list(ALL_LAYOUTS),
         quotas=distribute(args.count,list(training_offerings(c,lib))))
     print(json.dumps(dict(count=args.count,timing=report["timing"],seconds=round(time.perf_counter()-start,2),peak_mib=round(peak(),2) if peak() else None,

@@ -118,6 +118,9 @@ def inspect_pair(record, pdf, label, catalog, seen_patients, *, invoice=None, ch
         ]:
             if " ".join(_t(value).split()) not in normalized:
                 errors.append(f"{field} im PDF weicht von der JSON-Referenz ab.")
+        issue_date=invoice.issue_date.strftime("%d.%m.%Y")
+        if not any(prefix+issue_date in normalized for prefix in ("Ausgestellt am ","Rechnungsdatum: ")):
+            errors.append("Rechnungsdatum weicht von der JSON-Referenz ab.")
         checks["printed_fields"]=errors[base:]
         base=len(errors)
         if lines != expected_lines(invoice, record["layout"]):
@@ -196,6 +199,10 @@ def audit_batch(folder, report, catalog, *, cancel=None, on_check=None):
             evidence["manifest"]["passed" if matches else "failed"]=1
             if not matches:
                 errors.append({"invoice":"—", "issue":"Das Dateiverzeichnis weicht vom Bericht ab."})
+    except (OSError,ValueError) as exc:
+        evidence["manifest"]["failed"]=1
+        errors.append({"invoice":"—", "issue":str(exc)})
+    try:
         zip_start=len(errors)
         with ZipFile(folder/"invoices.zip") as archive:
             names = archive.namelist()
@@ -208,6 +215,7 @@ def audit_batch(folder, report, catalog, *, cancel=None, on_check=None):
                             errors.append({"invoice":row["invoice_number"], "issue":f"ZIP: Datei verändert · {name}"})
         evidence["archive"]["failed" if len(errors)>zip_start else "passed"]=1
     except (OSError, ValueError, BadZipFile, KeyError) as exc:
+        evidence["archive"]["failed"]=1
         errors.append({"invoice":"—", "issue":str(exc)})
     if any(row.get("line_audit_version") != 1 for row in rows):
         warnings.append("Älterer Datensatz ohne dokumentierte Prüfung der gedruckten Einzelpositionen.")
@@ -305,3 +313,37 @@ def save_score(root, model, batch, refs, metadata, report):
     write_json(path.parent/"summaries"/path.name, {k:v for k,v in result.items() if k not in {"rows","invoices"}})
     write_json(path, result)
     return path
+
+
+def audit_historical(path,report,catalog):
+    """Check the bundled legacy archive in place without extracting any files."""
+    evidence=defaultdict(Counter)
+    errors=[]
+    patients=set()
+    rows=report["invoices"]
+    with ZipFile(path) as archive:
+        def check(name,ok,label):
+            evidence[name]["passed" if ok else "failed"]=1
+            if not ok:
+                errors.append(dict(invoice="—",issue=label))
+
+        check("archive",archive.testzip() is None,"Fehler im Archiv.")
+        files=[f"pairs/{r['invoice_number']}.{ext}" for r in rows for ext in ("pdf","json")]
+        check("files",len(rows)==report["count"] and sorted(files)==sorted(
+            x for x in archive.namelist() if x.startswith("pairs/") and not x.endswith("/")),
+            "Unerwarteter Dateibestand.")
+        check("manifest",[json.loads(line) for line in archive.read("manifest.jsonl").splitlines()]==rows,
+              "Manifest weicht ab.")
+        for row in rows:
+            checks={}
+            number=row["invoice_number"]
+            try:
+                issues=inspect_pair(row,archive.read(f"pairs/{number}.pdf"),
+                    archive.read(f"pairs/{number}.json"),catalog,patients,checks=checks)
+            except (ValueError, KeyError, OSError, PdfReadError, TypeError, IndexError) as exc:
+                issues=[str(exc)]
+            errors.extend(dict(invoice=number,issue=issue) for issue in issues)
+            for name,problems in checks.items():
+                evidence[name]["failed" if problems else "passed"]+=1
+    return dict(checked=len(rows),errors=errors,evidence=dict(evidence),
+                at=datetime.now(timezone.utc).isoformat(timespec="seconds"))

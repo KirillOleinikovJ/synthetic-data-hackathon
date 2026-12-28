@@ -95,6 +95,20 @@ def invalidate(key):
 
 
 def create(catalog,library,root):
+    from ui import generation
+    from .strategy import STRATEGIES
+    if st.session_state.get("export_job"):
+        generation.monitor()
+        return
+    if st.session_state.get("completed_export"):
+        def resume(analyse):
+            folder=st.session_state.pop("completed_export")
+            if analyse:
+                st.session_state.update(current=folder,page="Qualität & Evaluation",quality_tab="Übersicht")
+        st.success("Datensatz erstellt und technisch geprüft.")
+        st.button("Ergebnisse analysieren",type="primary",on_click=resume,args=(True,))
+        st.button("Weiteren Datensatz erstellen",on_click=resume,args=(False,))
+        return
     registry = capabilities(catalog,library)
     pools = training.training_offerings(catalog,library)
     profiles = case_profiles(catalog,library,pools)
@@ -103,6 +117,7 @@ def create(catalog,library,root):
     st.session_state.setdefault("total",24)
     total=st.number_input("Anzahl der Rechnungen",1,10000,key="total")
     mode=st.radio("Generierung",["Regelbasiert","KI-gestützt"],horizontal=True)
+    strategy=st.radio("Strategie",STRATEGIES,horizontal=True,help="Ausgewogen verteilt die Fälle. Realitätsnah nutzt Beispielgewichte. Grenzfälle bevorzugt lange und wiederholte Folgen.")
     advanced=st.expander("Erweiterte Einstellungen")
     with advanced:
         ai = mode.startswith("KI")
@@ -179,11 +194,14 @@ def create(catalog,library,root):
                           format_func={"both":"PDF + JSON","pdf":"PDF","json":"JSON"}.get) if ai and not families else "both"
         saved=st.file_uploader("Gespeicherten Generierungsplan laden",type="json")
         demo=st.checkbox("Gespeicherten Qwen-Plan mit fünf Fachrichtungen verwenden")
+    can_surgery=not ai and not selected and catalog.specialty in areas and maximum>=5 and not info["codes"] and not info["maximum"] and info["minimum"]==1 and style=="Gemischt"
+    with advanced:
+        sampling,workers=generation.settings(strategy,layouts,can_surgery,total)
     if saved and saved.size>50000000:
         st.error("Bitte eine Plandatei bis 50 MB laden.")
         return
     blob = (root.parent/"examples/request-planning/qwen-five-areas.json").read_bytes() if demo else saved.getvalue() if saved else None
-    invalidate((quality_mode,families,mode,text,provider,model,rev,experimental,tuple(quotas.items()),total,period,ages,maximum,seed,layouts,style,selected,delivery,blob))
+    invalidate((sampling,workers,quality_mode,families,mode,text,provider,model,rev,experimental,tuple(quotas.items()),total,period,ages,maximum,seed,layouts,style,selected,delivery,blob))
     issues=list(info["issues"])
     if info["dates"] and [d.isoformat() for d in period]!=info["dates"] or info["layouts"] and set(layouts)!=set(info["layouts"]):
         issues.append("Zeitraum oder Layout weicht ab. Bitte Angaben übernehmen oder den Text anpassen.")
@@ -223,19 +241,22 @@ def create(catalog,library,root):
     ready = st.session_state.get("proposal")
     if st.button("Plan neu erstellen" if ready else "Generierungsplan erstellen",type="primary" if not ready else "secondary",disabled=bool(issues)):
         started=perf_counter()
-        options=dict(count=total,quality_mode=quality_mode,period_start=period[0] if period else date.today(),period_end=period[-1] if period else date.today(),
+        options=dict(sampling=sampling,workers=workers,requirements=dict(info,minimum=info["minimum"] if info["minimum"]>1 or info["maximum"] else None,free_text=bool(text.strip())),count=total,quality_mode=quality_mode,period_start=period[0] if period else date.today(),period_end=period[-1] if period else date.today(),
                      age_min=ages[0],age_max=ages[1],max_visits=high,seed=seed,document_layouts=layouts)
         with st.spinner("Generierungsplan wird erstellt …"):
             if blob:
+                options.update(sampling="legacy",requirements=None)
                 data=json.loads(blob)
                 if not isinstance(data,dict):
                     raise ValueError("Bitte einen gespeicherten medizinischen Generierungsplan laden.")
                 if "studio_settings" in data:
                     settings=data["studio_settings"]
                     quotas=settings["quotas"]
-                    options.update(quality_mode=settings.get("quality_mode","Digital"),quotas=quotas,count=sum(quotas.values()),period_start=date.fromisoformat(settings["start"]),
+                    options.update(sampling=settings.get("sampling","legacy"),requirements=settings.get("requirements"),quality_mode=settings.get("quality_mode","Digital"),count=sum(quotas.values()) if quotas else total,period_start=date.fromisoformat(settings["start"]),
                                    period_end=date.fromisoformat(settings["end"]),seed=settings["seed"],max_visits=settings["max_visits"],
                                    age_min=settings["ages"][0],age_max=settings["ages"][1],document_layouts=settings["layouts"])
+                    if quotas:
+                        options["quotas"]=quotas
                     data=data["plan"]
                 plan=read_plan(json.dumps(data))
             elif families:
@@ -291,6 +312,8 @@ def create(catalog,library,root):
     options,summary=st.session_state.proposal
     plan=options["plan"]
     st.subheader("2 · Generierungsplan prüfen")
+    cfg=options["sampling"]
+    st.caption("Früherer Plan · ursprüngliche Terminregeln" if cfg=="legacy" else cfg["strategy"]+" · Synthetische Fallannahmen ohne klinische Freigabe")
     if isinstance(plan,Recipe) and plan.mode=="experimental":
         st.warning("Experimenteller Datensatz. Die Anwendbarkeit der GOÄ ist nicht bestätigt.")
     st.success(f"Struktur geprüft · {options['count']} Rechnungen · {options['planning_stats']['provider']} {getattr(plan,'model','')}")
@@ -340,6 +363,9 @@ def create(catalog,library,root):
         st.subheader("4 · Plan bestätigen")
         st.caption("Mit der Generierung bestätigen Sie die gezeigten Regeln. Die vollständige technische Prüfung erfolgt beim Export.")
     if "created" not in st.session_state and st.button("Datensatz generieren",type="primary"):
+        if options["count"]>=100:
+            generation.start(options,catalog,library,root)
+            st.rerun()
         progress=st.progress(0,text="Rechnungen werden generiert …")
         def update(done,count):
             progress.progress(done/count,text=f"Rechnungen werden generiert … {done}/{count}" if done<count else "PDF- und JSON-Dateien werden geprüft …")

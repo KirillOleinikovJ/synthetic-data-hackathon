@@ -125,13 +125,29 @@ def preview(options,catalog,library):
         else:
             validate_training_plan(plan,pools,maximum)
         if options.get("quotas"):
-            stream = quota_stream(plan,profiles,options["quotas"],options["seed"])
+            from .strategy import Settings, allocations
+            from .training_plan import TrainingPlan
+            sampling=options.get("sampling")
+            if sampling and sampling!="legacy" and isinstance(plan,TrainingPlan):
+                stream=allocations(plan,options["quotas"],options["seed"],Settings.model_validate(sampling))
+            else:
+                stream = quota_stream(plan,profiles,options["quotas"],options["seed"])
         else:
             from invoice_gen.case_profiles import schedule_cases
             if isinstance(plan,CaseSelection):
                 stream = schedule_cases(plan,profiles,options["count"],options["seed"],False)
             else:
                 stream = ((*row,None) for row in _structures(plan,Random(options["seed"]),options["count"]))
+    sampling=options.get("sampling")
+    if isinstance(sampling,dict) and sampling.get("intervention_percent"):
+        stream=list(stream)
+        slots=[i for i,row in enumerate(stream) if row[0]==catalog.specialty]
+        from .strategy import select_slots
+        chosen=sorted(select_slots(stream,slots,options["seed"],sampling["intervention_percent"]))
+        paths=[p for p in library.scenarios if p.materials and (p.specialty or catalog.specialty)==catalog.specialty]
+        for j,i in enumerate(chosen):
+            path=paths[j%len(paths)]
+            stream[i]=(catalog.specialty,False,tuple(sorted(path.allowed_codes())),path.id)
     summary = {}
     for area,consult,codes,key in stream:
         group = summary.setdefault(area,dict(count=0,codes=set(),patterns=Counter(),repeated=0,multiple=0))

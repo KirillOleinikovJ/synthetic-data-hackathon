@@ -82,6 +82,8 @@ def check_date_order(invoice: Invoice) -> list[str]:
     if invoice.payment_due_date < invoice.issue_date:
         errors.append("payment_due_date must be on or after issue_date")
     for i, item in enumerate(invoice.line_items):
+        if item.service_date < invoice.patient.birth_date:
+            errors.append("Geburtsdatum liegt nach der Behandlung.")
         if item.service_date < invoice.service_period_start:
             errors.append(f"line_items[{i}].service_date before service period")
         if item.service_date > invoice.service_period_end:

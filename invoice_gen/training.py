@@ -24,6 +24,7 @@ from faker import Faker
 from invoice_gen.assemble import assemble_invoice
 from invoice_gen.catalog import ServiceCatalog
 from invoice_gen.render_jobs import render_ordered
+from .strategy import Settings, offsets as schedule_offsets, allocations, eligible
 from invoice_gen.export_pdf import ALL_LAYOUTS, TRAINING_LAYOUTS
 from invoice_gen.models import Invoice
 from invoice_gen.medical_v2 import checked_offerings, match, scenarios as indication_library
@@ -126,8 +127,10 @@ def _composition_scenario(specialty: str, codes: dict[str, str]) -> DemoScenario
     )
 
 
-def _compose(scenario, codes, consultation, start, end, rng, catalog, age_min, age_max, fake, days=None, visits=None):
-    if days is not None:
+def _compose(scenario, codes, consultation, start, end, rng, catalog, age_min, age_max, fake, days=None, visits=None, calendar=None,policy=None):
+    if policy:
+        offsets=schedule_offsets(days,calendar,rng,len(codes))
+    elif days is not None:
         shift = rng.randrange((end-start).days - max(days) + 1)
         offsets = [day + shift for day in days]
     else:
@@ -140,7 +143,7 @@ def _compose(scenario, codes, consultation, start, end, rng, catalog, age_min, a
                   for slot,(day,visit) in enumerate(zip(offsets,visits),1) for line in visit["services"]]
     elif consultation:
         events.append(TreatmentEvent(day_offset=offsets[0], encounter_id="V1", code="1",
-                                     factor=rng.choice((Decimal("1.0"), Decimal("1.8"), Decimal("2.3")))))
+                                     factor=Decimal(rng.choice(policy.factors if policy else ("1.0","1.8","2.3")))))
     plan = CasePlan(
         diagnosis_id=scenario.diagnosis_id, laterality="not_applicable",
         case_summary="Synthetische Leistungsaufstellung zur Dokumentextraktion.", events=events,
@@ -159,7 +162,7 @@ def run_training_dataset(
     specialties: list[str] | None = None, max_visits: int = 5, age_min: int = 18, age_max: int = 90,
     request: str = "", select=None, model_name: str | None = None, plan: TrainingPlan | CaseSelection | Recipe | None = None,
     progress=None, balance_specialties=False, complex_visits=False, case_ids=None, document_layouts=None,
-    quotas=None, planning_stats=None, preview_limit=0, quality_mode="Digital", workers=1, cancel=None, on_check=None,
+    quotas=None, planning_stats=None, preview_limit=0, quality_mode="Digital", workers=1, cancel=None, on_check=None, sampling=None, requirements=None, purpose="Eigene Datensätze",
 ) -> dict:
     from .scans import degrade
     samples = []
@@ -182,6 +185,8 @@ def run_training_dataset(
     if not 0 <= span <= 180 or not 1 <= max_visits <= MAX_VISITS:
         raise ValueError("Choose a period of 0–180 days and a maximum of 1–8 visits.")
     max_visits = min(max_visits, span + 1)
+    policy=None if sampling=="legacy" else Settings.model_validate(sampling or {})
+    calendar=policy.calendar(period_start,period_end) if policy else None
     offerings = training_offerings(catalog, library)
     profiles = case_profiles(catalog, library, offerings)
     if specialties is not None:
@@ -227,7 +232,30 @@ def run_training_dataset(
         if (dynamic or complex_visits or sum(quotas.values())!=count or set(quotas)-offerings.keys()
                 or any(type(n) is not int or n<1 for n in quotas.values())):
             raise ValueError("Die Verteilung muss genau der Rechnungsanzahl entsprechen.")
-        stream = quota_stream(plan,profiles,quotas,seed)
+        stream = (allocations(plan,quotas,seed,policy) if policy and isinstance(plan,TrainingPlan)
+                  else quota_stream(plan,profiles,quotas,seed))
+    elif policy and not dynamic and not case_ids and not complex_visits and isinstance(plan,TrainingPlan):
+        from .studio import distribute
+        areas=list(dict.fromkeys(p.specialty for p in plan.pools))
+        if count>=len(areas) and not attempts and (count>=50 or policy.strategy!="Ausgewogen"):
+            stream=allocations(plan,distribute(count,areas),seed,policy)
+    if policy and (case_ids or dynamic):
+        stream=list(stream)
+        Random(seed+321).shuffle(stream)
+    choices=eligible(plan,profiles,quotas or offerings,library)
+    surgical_slots=set()
+    if policy and policy.intervention_percent:
+        if dynamic or case_ids or complex_visits or not quotas or catalog.specialty not in quotas or max_visits<5 or span<21 or not pathways:
+            raise ValueError("Für Eingriffe Augenheilkunde, fünf Termine und mindestens 21 Tage vorsehen.")
+        stream=list(stream)
+        slots=[i for i,item in enumerate(stream) if item[0]==catalog.specialty]
+        from .strategy import select_slots
+        surgical_slots=select_slots(stream,slots,seed,policy.intervention_percent)
+        if len(slots)==len(surgical_slots):
+            choices=eligible(plan,profiles,set(quotas)-{catalog.specialty},library)
+    if complex_visits or surgical_slots:
+        choices["codes"]=sorted(set(choices["codes"]).union(*(p.allowed_codes() for p in pathways)))
+        choices["profiles"]+=[p.id for p in pathways]
     source = "ai" if attempts else "saved" if saved else "rule-based"
     scenarios = {name: _composition_scenario(name, codes) for name, codes in offerings.items()}
     fake = Faker("de_DE")
@@ -236,11 +264,13 @@ def run_training_dataset(
     layouts = list(TRAINING_LAYOUTS if document_layouts is None else dict.fromkeys(document_layouts))
     if not layouts or set(layouts) - set(ALL_LAYOUTS):
         raise ValueError('Выберите поддерживаемые макеты.')
+    layout_order=policy.layouts(layouts,count,layout_rng) if policy else None
     case_counts = Counter()
     layout_counts, visit_counts, line_counts, code_counts = Counter(), Counter(), Counter(), Counter()
     specialty_counts, structure_counts, composition_counts, table_counts = Counter(), Counter(), Counter(), Counter()
     plan_identity = plan.model_dump(mode="json",exclude={"history","delivery","ages","layouts"}) if dynamic else plan.model_dump(mode="json")
     namespace = hashlib.sha256(json.dumps([
+        *([policy.model_dump(mode="json")] if policy else []),
         PLAN_VERSION, seed, period_start.isoformat(), period_end.isoformat(), count,
         age_min, age_max, library.catalog_version, plan_identity,
         *([layouts] if document_layouts is not None else []),
@@ -248,6 +278,9 @@ def run_training_dataset(
         *(["balanced"] if balance_specialties else []),
         *(["complex-visits-v1"] if complex_visits else []),
     ], sort_keys=True).encode()).hexdigest()[:10].upper()
+    numbers=list(range(1,count+1))
+    if policy:
+        Random(seed+2029).shuffle(numbers)
     invoice_files = []
     multipage = 0
     output_root.mkdir(parents=True, exist_ok=True)
@@ -266,14 +299,16 @@ def run_training_dataset(
             complex_count = 0
             timing=Counter()
             def documents():
-                nonlocal eligible_index,complex_count
+                nonlocal eligible_index,complex_count,invoice_rng
                 for index, (specialty, consultation, codes, case_id) in enumerate(stream):
                     position = index % len(layouts)
-                    if position == 0:
+                    if not policy and position == 0:
                         layout_rng.shuffle(layouts)
-                    layout = layouts[position]
+                    layout = layout_order[index] if policy else layouts[position]
+                    if policy:
+                        invoice_rng=Random((seed<<32)+index+0xDC412)
                     profile = profiles.get(case_id, {})
-                    use_pathway = profile.get('surgery', False)
+                    use_pathway = profile.get('surgery', False) or index in surgical_slots
                     if complex_visits and specialty == catalog.specialty:
                         use_pathway = eligible_index % 2 == 0
                         eligible_index += 1
@@ -284,6 +319,11 @@ def run_training_dataset(
                         case = case.model_copy(update={"materials": list(dict.fromkeys(case.materials))})
                         if len({event.day_offset for event in case.events}) > max_visits:
                             raise ValueError("Increase maximum visits to fit the selected surgical pathway.")
+                        if policy:
+                            days=sorted({e.day_offset for e in case.events})
+                            mapped=schedule_offsets(days,calendar,invoice_rng,len(days))
+                            dates=dict(zip(days,mapped))
+                            case=case.model_copy(update={"events":[e.model_copy(update={"day_offset":dates[e.day_offset]}) for e in case.events]})
                         invoice = assemble_invoice(case, pathway, catalog, period_start=period_start,
                             period_end=period_end, age_min=age_min, age_max=age_max,
                             seed=invoice_rng.getrandbits(64), stable_ids=True, mode="training", fake=fake)
@@ -298,7 +338,9 @@ def run_training_dataset(
                             indication=match(specialty,codes)
                             scenario=replace(scenario,id=case_id or indication["id"],label=indication["label"])
                         invoice = _compose(scenario, codes, consultation, period_start, period_end,
-                                           invoice_rng, catalog, age_min, age_max, fake, profile.get('days'), profile.get('visits'))
+                                           invoice_rng, catalog, age_min, age_max, fake, profile.get('days'), profile.get('visits'),calendar,policy)
+                    if policy:
+                        invoice=policy.invoice_dates(invoice,invoice_rng)
                     if dynamic and plan.mode=="experimental":
                         invoice = invoice.model_copy(update={"notes":"EXPERIMENTELL: synthetischer Testbeleg. GOAE-Anwendbarkeit ungeprueft.",
                                                             "billing_rule":"Experimentelle GOAE-Testdaten (ungeprueft)"})
@@ -309,9 +351,9 @@ def run_training_dataset(
                     grouped_codes = tuple(tuple(items) for items in visits.values())
                     visit_count = len(visits)
                     consultation = any("1" in items for items in grouped_codes)
-                    patient_number = f"P-{namespace}-{index + 1:04X}"
+                    patient_number = f"P-{namespace}-{numbers[index]:04X}"
                     invoice = invoice.model_copy(update={
-                        "invoice_number": f"RE-{namespace}-{index + 1:04X}",
+                        "invoice_number": f"RE-{namespace}-{numbers[index]:04X}",
                         "patient_number": patient_number,
                         "patient": invoice.patient.model_copy(update={"patient_number": patient_number}),
                     })
@@ -407,6 +449,10 @@ def run_training_dataset(
             ],
         }
         report = {
+            "created_at":datetime.now().astimezone().isoformat(timespec="seconds"),
+            "purpose":purpose,"generator_version":"quality-v2","rule_version":"profiles-v2",
+            "sampling":policy.model_dump(mode="json") if policy else "legacy",
+            "requirements":requirements,"eligible":choices,
             "dataset_version": PLAN_VERSION, "count": count, "seed": seed,
             "balance_specialties": balance_specialties, "max_visits": max_visits,
             "requested_cases": case_ids, "planned_cases": plan.case_ids if isinstance(plan, CaseSelection) else None,
@@ -446,8 +492,8 @@ def run_training_dataset(
         if planning_stats and planning_stats.get("model"):
             report.update(model=planning_stats["model"],provider=planning_stats["provider"],
                           planning_calls=planning_stats["calls"],source="ai")
-        if quotas:
-            report["studio_settings"] = dict(quality_mode=quality_mode,quotas=quotas,layouts=document_layouts,ages=[age_min,age_max],
+        if quotas or dynamic:
+            report["studio_settings"] = dict(quality_mode=quality_mode,sampling=report["sampling"],requirements=requirements,quotas=quotas,layouts=document_layouts,ages=[age_min,age_max],
                                             start=period_start.isoformat(),end=period_end.isoformat(),seed=seed,
                                             max_visits=max_visits)
         verifying=perf_counter()
@@ -462,5 +508,14 @@ def run_training_dataset(
         (staged / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
         if cancel and cancel():
             raise ValueError("Erstellung abgebrochen.")
-        staged.rename(run_dir)
+        # Antivirus and file indexers can briefly hold a new archive on Windows.
+        from time import sleep
+        for attempt in range(6):
+            try:
+                staged.rename(run_dir)
+                break
+            except PermissionError:
+                if attempt==5 or run_dir.exists():
+                    raise
+                sleep(.08*2**attempt)
     return {**report, "run_dir": str(run_dir)}
